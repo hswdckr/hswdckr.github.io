@@ -1,13 +1,13 @@
-# 화성시 서부 발전 협의회 (화서협)
+# 화성시 화옹지구 서부 발전 협의회 (화서협)
 (HWDC: Hwaseong-city WeStern Development Council)
 
 <p align="center">
   <img src="docs/assets/img/logo.png" alt="HWDC Logo" width="450">
 </p>
 
-[화성시 서부 발전 협의회 (화서협) 공식 웹사이트](https://hwaongwest.github.io/)
+[화성시 화옹지구 서부 발전 협의회 (화서협) 공식 웹사이트](https://hwaongwest.github.io/)
 
-경기남부권의 항공수요, 물류 경쟁력, 그리고 수도권 남부와 서해안권의 균형발전을 도모하기 위한 화성시 서부 발전 협의회 (화서협)(HWDC)의 공식 웹페이지 저장소입니다.
+경기남부권의 항공수요, 물류 경쟁력, 그리고 수도권 남부와 서해안권의 균형발전을 도모하기 위한 화성시 화옹지구 서부 발전 협의회 (화서협)(HWDC)의 공식 웹페이지 저장소입니다.
 
 ## 🔎 한눈에 보기 (At a Glance)
 

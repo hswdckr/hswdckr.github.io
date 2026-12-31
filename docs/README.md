@@ -1,6 +1,6 @@
 ﻿# 화성시 화옹지구 서부 발전 협의회 (화서협)
 
-**HWDC — Hwaseong-city WeStern Development Council**
+**HHWDC — Hwaseong City Hwaong District Western Development Council**
 
 🌐 https://hwaongwest.github.io
 

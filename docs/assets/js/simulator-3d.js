@@ -2343,8 +2343,9 @@
       holder.add(ac);
       const lights = [];
       // red left, green right, white tail, nose landing light
-      const lRed = makeGlowSprite(0xff4b4b, 0.2, 0.95); lRed.position.set(-0.58, 0.02, 0.04); holder.add(lRed); lights.push(lRed);
-      const lGreen = makeGlowSprite(0x4dff88, 0.2, 0.95); lGreen.position.set(0.58, 0.02, 0.04); holder.add(lGreen); lights.push(lGreen);
+      // 기수 +Z 기준 좌현(port) = +X, 우현(starboard) = -X → 좌현 적색, 우현 녹색
+      const lRed = makeGlowSprite(0xff4b4b, 0.2, 0.95); lRed.position.set(0.58, 0.02, 0.04); holder.add(lRed); lights.push(lRed);
+      const lGreen = makeGlowSprite(0x4dff88, 0.2, 0.95); lGreen.position.set(-0.58, 0.02, 0.04); holder.add(lGreen); lights.push(lGreen);
       const lTail = makeGlowSprite(0xffffff, 0.16, 0.9); lTail.position.set(0, 0.15, -0.58); holder.add(lTail); lights.push(lTail);
       const lNose = makeGlowSprite(0xfff3c4, 0.23, 0.85); lNose.position.set(0, 0.0, 0.6); holder.add(lNose); lights.push(lNose);
       // white anti-collision strobe (fast blink)
@@ -4853,7 +4854,8 @@
           const k = kiaAnim.trackers[i];
           const a = REDUCED ? k.phase : worldT * k.speed + k.phase;
           k.obj.position.set(k.cx + Math.cos(a) * k.rx, 0.042, k.cz + Math.sin(a) * k.rz);
-          k.obj.rotation.y = -a - Math.PI / 2;
+          // 타원 궤적의 접선 방향: d/da (cx + rx cos a, cz + rz sin a) = (-rx sin a, rz cos a)
+          k.obj.rotation.y = Math.atan2(-Math.sin(a) * k.rx, Math.cos(a) * k.rz);
         }
       }
       if (kiaAnim.corridorGroup) {
@@ -4894,9 +4896,9 @@
         let ph = (worldT * s.speed + s.phase) % 2;
         if (ph > 1) ph = 2 - ph;
         const x = s.x0 + (s.x1 - s.x0) * ph;
-        const prevX = s.obj.position.x;
         s.obj.position.x = x;
-        if (Math.abs(x - prevX) > 0.0001) s.obj.rotation.y = (x > prevX ? 1 : -1) * Math.PI / 2;
+        // 셔틀 모델의 긴 축은 로컬 X(진행 축과 동일) → 회전 없이 X축 주행 (π/2 회전 시 옆으로 미끄러짐)
+        s.obj.rotation.y = 0;
         s.obj.position.y = s.baseY + Math.sin(worldT * 4 + i) * 0.004;
       }
       // blinkers

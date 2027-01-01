@@ -6,13 +6,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ─── NAVBAR SCROLL ─── */
   const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 60) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
-  }, { passive: true });
+  if (navbar) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    }, { passive: true });
+  }
 
   /* ─── HAMBURGER MENU ─── */
   const hamburger = document.getElementById('hamburger');
@@ -23,34 +25,60 @@ document.addEventListener('DOMContentLoaded', () => {
     navLinks.classList.add('open');
     hamburger.classList.add('active');
     hamburger.setAttribute('aria-expanded', 'true');
+    hamburger.setAttribute('aria-label', '메뉴 닫기');
+    navLinks.setAttribute('aria-hidden', 'false');
     if (overlay) { overlay.classList.add('visible'); }
+    document.body.classList.add('nav-open');
     document.body.style.overflow = 'hidden';
+    const first = navLinks.querySelector('a');
+    if (first) { setTimeout(() => first.focus({ preventScroll: true }), 320); }
   }
 
-  function closeMenu() {
+  function closeMenu(restoreFocus) {
+    const wasOpen = navLinks.classList.contains('open');
     navLinks.classList.remove('open');
     hamburger.classList.remove('active');
     hamburger.setAttribute('aria-expanded', 'false');
+    hamburger.setAttribute('aria-label', '메뉴 열기');
+    navLinks.setAttribute('aria-hidden', 'true');
     if (overlay) { overlay.classList.remove('visible'); }
+    document.body.classList.remove('nav-open');
     document.body.style.overflow = '';
+    if (wasOpen && restoreFocus) { hamburger.focus({ preventScroll: true }); }
   }
 
-  hamburger.addEventListener('click', () => {
-    navLinks.classList.contains('open') ? closeMenu() : openMenu();
-  });
+  if (hamburger && navLinks) {
+    navLinks.setAttribute('aria-hidden', 'true');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.contains('open') ? closeMenu(true) : openMenu();
+    });
 
-  // 오버레이 클릭 시 닫기
-  if (overlay) overlay.addEventListener('click', closeMenu);
+    // 오버레이 클릭 시 닫기
+    if (overlay) overlay.addEventListener('click', () => closeMenu(true));
 
-  // 메뉴 항목 클릭 시 닫기
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', closeMenu);
-  });
+    // 메뉴 항목 클릭 시 닫기
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => closeMenu(false));
+    });
 
-  // ESC 키 닫기
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeMenu();
-  });
+    // ESC 키 닫기 + 드로어 내부 포커스 가둠
+    document.addEventListener('keydown', e => {
+      if (!navLinks.classList.contains('open')) return;
+      if (e.key === 'Escape') { closeMenu(true); return; }
+      if (e.key === 'Tab') {
+        const items = [...navLinks.querySelectorAll('a')];
+        if (!items.length) return;
+        const firstEl = items[0], lastEl = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === firstEl) { e.preventDefault(); lastEl.focus(); }
+        else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); firstEl.focus(); }
+      }
+    });
+
+    // 데스크톱 폭으로 돌아가면 자동 닫기
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 800 && navLinks.classList.contains('open')) closeMenu(false);
+    }, { passive: true });
+  }
 
 
   /* ─── SCROLL REVEAL ─── */
@@ -219,15 +247,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ─── HERO PARALLAX ─── */
-  window.addEventListener('scroll', () => {
-    const heroContent = document.querySelector('.hero-content');
-    if (heroContent) {
-      const scrollY = window.scrollY;
-      heroContent.style.transform = `translateY(${scrollY * 0.2}px)`;
-      heroContent.style.opacity = Math.max(0, 1 - scrollY / 600);
-    }
-  }, { passive: true });
+  /* ─── HERO PARALLAX (desktop only — avoids jank on touch devices) ─── */
+  const heroParallaxOK = !window.matchMedia('(max-width: 800px), (prefers-reduced-motion: reduce)').matches;
+  if (heroParallaxOK) {
+    window.addEventListener('scroll', () => {
+      const heroContent = document.querySelector('.hero-content');
+      if (heroContent) {
+        const scrollY = window.scrollY;
+        heroContent.style.transform = `translateY(${scrollY * 0.2}px)`;
+        heroContent.style.opacity = Math.max(0, 1 - scrollY / 600);
+      }
+    }, { passive: true });
+  }
 
   /* ─── PROGRESS BARS ANIMATION ─── */
   const barObserver = new IntersectionObserver(
@@ -249,6 +280,25 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.reason-card').forEach(card => {
     barObserver.observe(card);
   });
+
+  /* ─── BACK TO TOP BUTTON ─── */
+  (function () {
+    if (document.querySelector('.to-top-btn')) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'to-top-btn';
+    btn.setAttribute('aria-label', '맨 위로');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>';
+    document.body.appendChild(btn);
+    const toggle = () => {
+      btn.classList.toggle('visible', window.scrollY > Math.max(560, window.innerHeight * 0.8));
+    };
+    window.addEventListener('scroll', toggle, { passive: true });
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+    toggle();
+  })();
 
   /* ─── DYNAMIC YEAR ─── */
   document.querySelectorAll('.current-year').forEach(el => {
@@ -381,6 +431,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openSearch() {
     overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     loadIndex().then(function () {
       if (input.value.trim()) render(input.value);
@@ -389,8 +440,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function closeSearch() {
+    const wasOpen = overlay.classList.contains('open');
     overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (wasOpen && overlay._opener) { overlay._opener.focus({ preventScroll: true }); }
   }
 
   function buildUI() {
@@ -411,6 +465,8 @@ document.addEventListener('DOMContentLoaded', () => {
     overlay.id = 'searchOverlay';
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-hidden', 'true');
+    overlay._opener = btn;
     overlay.innerHTML =
       '<div class="search-panel">' +
         '<div class="search-box">' +

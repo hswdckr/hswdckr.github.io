@@ -2,11 +2,12 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#081B36" />
   <title>정책 백서 | 화성시 서부 발전 협의회 (화서협)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=202612211150" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=20270101m" />
   <style>
     .doc-page { max-width: 900px; margin: 0 auto; padding: 120px 24px 80px; }
     .doc-page-header { text-align: center; margin-bottom: 60px; padding-bottom: 40px; border-bottom: 2px solid var(--gold-pale); }
@@ -53,29 +54,29 @@
 <div id="nav-overlay" class="nav-overlay"></div>
 <nav class="navbar scrolled" id="navbar">
   <div class="nav-inner">
-    <a href="../index.html" class="nav-logo">
+    <a href="../index.html" class="nav-logo" aria-label="화서협 홈으로">
       <img src="../assets/img/logo.png?v=20270101g" alt="HSWDC 로고" class="logo-stamp" />
       <div class="logo-text">
         <span class="logo-ko">화서협</span>
         <span class="logo-en">HSWDC</span>
       </div>
     </a>
-    <button class="hamburger" id="hamburger" aria-label="메뉴 열기">
+    <button class="hamburger" id="hamburger" aria-label="메뉴 열기" aria-controls="navLinks" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
     <ul class="nav-links" id="navLinks">
-      <li><a href="intro.html">🏛️ 협의회 소개</a></li>
-      <li><a href="why.html">📍 화옹지구 당위성</a></li>
-      <li><a href="impact.html">📈 경제적 효과</a></li>
-      <li><a href="noise.html">🌿 소음·생태 공존</a></li>
-      <li><a href="winwin.html">🤝 상생 윈윈 방안</a></li>
-      <li><a href="policy.html">📋 정책 제안</a></li>
-      <li><a href="press.html">📰 언론 및 연구</a></li>
-      <li><a href="documents.html">📂 자료실</a></li>
-      <li><a href="gallery.html">📷 갤러리</a></li>
-      <li><a href="calendar.html">📅 협회일정</a></li>
-      <li><a href="contact.html">✉️ 문의하기</a></li>
-      <li><a href="petition.html" class="nav-cta">✍️ 청원 참여</a></li>
+      <li><a href="intro.html"><span class="nav-ico" aria-hidden="true">🏛️</span>협의회 소개</a></li>
+      <li><a href="why.html"><span class="nav-ico" aria-hidden="true">📍</span>화옹지구 당위성</a></li>
+      <li><a href="impact.html"><span class="nav-ico" aria-hidden="true">📈</span>경제적 효과</a></li>
+      <li><a href="noise.html"><span class="nav-ico" aria-hidden="true">🌿</span>소음·생태 공존</a></li>
+      <li><a href="winwin.html"><span class="nav-ico" aria-hidden="true">🤝</span>상생 윈윈 방안</a></li>
+      <li><a href="policy.html"><span class="nav-ico" aria-hidden="true">📋</span>정책 제안</a></li>
+      <li><a href="press.html"><span class="nav-ico" aria-hidden="true">📰</span>언론 및 연구</a></li>
+      <li><a href="documents.html" class="nav-active" aria-current="page"><span class="nav-ico" aria-hidden="true">📂</span>자료실</a></li>
+      <li><a href="gallery.html"><span class="nav-ico" aria-hidden="true">📷</span>갤러리</a></li>
+      <li><a href="calendar.html"><span class="nav-ico" aria-hidden="true">📅</span>협회일정</a></li>
+      <li><a href="contact.html"><span class="nav-ico" aria-hidden="true">✉️</span>문의하기</a></li>
+      <li><a href="petition.html" class="nav-cta"><span class="nav-ico" aria-hidden="true">✍️</span>청원 참여</a></li>
     </ul>
   </div>
 </nav>
@@ -138,7 +139,8 @@
     <h2>2. 사업 추진의 당위성</h2>
 
     <h3>2.1 단일 공항 집중 구조와 다중 관문 체계 비교</h3>
-    <table class="wp-table">
+    <div class="table-scroll" role="region" aria-label="표 내용 가로 스크롤" tabindex="0">
+<table class="wp-table">
       <thead>
         <tr><th>구분</th><th>단일 공항 체계 (현 구조)</th><th>다중 관문 체계 (경기국제공항 포함)</th></tr>
       </thead>
@@ -149,9 +151,11 @@
         <tr><td>국가 운영 리스크</td><td class="bad-cell">단일 실패 지점 (SPOF)</td><td class="highlight-cell">다중 허브로 회복탄력성 강화</td></tr>
       </tbody>
     </table>
+</div>
 
     <h3>2.2 경기남부 주요 산업지에서 국제공항까지 이동거리 비교</h3>
-    <table class="wp-table">
+    <div class="table-scroll" role="region" aria-label="표 내용 가로 스크롤" tabindex="0">
+<table class="wp-table">
       <thead>
         <tr><th>지역</th><th>인천공항 거리 (km)</th><th>화옹지구 거리 (km)</th></tr>
       </thead>
@@ -162,6 +166,7 @@
         <tr><td>평택 (항만·산업단지)</td><td>약 110 km</td><td class="highlight-cell">약 30 km</td></tr>
       </tbody>
     </table>
+</div>
   </div>
 
   <!-- Section 3 -->
@@ -169,7 +174,8 @@
     <h2>3. 배경 및 현황</h2>
 
     <h3>3.1 경기국제공항 후보지 비교 평가</h3>
-    <table class="wp-table">
+    <div class="table-scroll" role="region" aria-label="표 내용 가로 스크롤" tabindex="0">
+<table class="wp-table">
       <thead>
         <tr><th>평가 항목</th><th>화옹지구</th><th>서탄면</th><th>모가면</th></tr>
       </thead>
@@ -183,6 +189,7 @@
         <tr><td>종합 경쟁력</td><td class="highlight-cell">🏆 1위</td><td>2위</td><td>3위</td></tr>
       </tbody>
     </table>
+</div>
 
     <div class="region-img-box">
       <img src="../assets/img/hwaong_region.png" alt="화옹지구 위치도" />
@@ -193,7 +200,8 @@
   <!-- Section 7 -->
   <div class="wp-section">
     <h2>4. 화옹지구 국제공항 도입 경제적 효과</h2>
-    <table class="wp-table">
+    <div class="table-scroll" role="region" aria-label="표 내용 가로 스크롤" tabindex="0">
+<table class="wp-table">
       <thead>
         <tr><th>항목</th><th>예상 규모</th><th>비고</th></tr>
       </thead>
@@ -206,9 +214,11 @@
         <tr><td>관광객 증가</td><td class="highlight-cell">연 150만~300만 명</td><td>서해안 관광벨트 연계</td></tr>
       </tbody>
     </table>
+</div>
 
     <h3>국제공항 개항 전후 자산가치 변화 사례</h3>
-    <table class="wp-table">
+    <div class="table-scroll" role="region" aria-label="표 내용 가로 스크롤" tabindex="0">
+<table class="wp-table">
       <thead>
         <tr><th>지역</th><th>개항 연도</th><th>가치 상승률</th><th>특징</th></tr>
       </thead>
@@ -219,6 +229,7 @@
         <tr><td>하네다 (확장)</td><td>2010</td><td class="highlight-cell">30~50%</td><td>관광·비즈니스 수요 급증</td></tr>
       </tbody>
     </table>
+</div>
   </div>
 
   <!-- Noise section -->
@@ -226,7 +237,8 @@
     <h2>5. 소음 영향 및 해결 전략</h2>
 
     <h3>군용기 소음과 민항기 소음의 구조적 차이</h3>
-    <table class="wp-table">
+    <div class="table-scroll" role="region" aria-label="표 내용 가로 스크롤" tabindex="0">
+<table class="wp-table">
       <thead>
         <tr><th>구분</th><th>군용기 (전투기)</th><th>민항기 (여객·화물)</th></tr>
       </thead>
@@ -238,6 +250,7 @@
         <tr><td>민가 영향</td><td class="bad-cell">광범위, 고주파·충격음</td><td class="highlight-cell">활주로 방향 설계로 최소화</td></tr>
       </tbody>
     </table>
+</div>
 
     <div class="noise-img-box">
       <figure>
@@ -274,7 +287,7 @@
     </div>
   </div>
 </footer>
-<script src="../assets/js/main.js"></script>
+<script src="../assets/js/main.js?v=20270101m"></script>
 </body>
 </html>
 

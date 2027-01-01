@@ -2,7 +2,8 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#081B36" />
   <title>화성시 서부 발전 협의회 (화서협) | HSWDC</title>
   <meta name="description" content="화성시 서부 발전 협의회 (화서협)(HSWDC)는 화성 서부 지역의 균형발전과 경기남부 국제공항의 화옹지구 건설을 추진하는 시민 협의회입니다." />
   <meta property="og:title" content="화성시 서부 발전 협의회 (화서협) | HSWDC" />
@@ -13,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=202612211150" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20270101m" />
 </head>
 <body>
 
@@ -21,29 +22,29 @@
 <div id="nav-overlay" class="nav-overlay"></div>
 <nav class="navbar" id="navbar">
   <div class="nav-inner">
-    <a href="#" class="nav-logo">
+    <a href="#" class="nav-logo" aria-label="화서협 홈으로">
       <img src="assets/img/logo.png?v=20270101g" alt="HSWDC 로고" class="logo-stamp" />
       <div class="logo-text">
         <span class="logo-ko">화서협</span>
         <span class="logo-en">HSWDC</span>
       </div>
     </a>
-    <button class="hamburger" id="hamburger" aria-label="메뉴 열기">
+    <button class="hamburger" id="hamburger" aria-label="메뉴 열기" aria-controls="navLinks" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
     <ul class="nav-links" id="navLinks">
-      <li><a href="pages/intro.html">🏛️ 협의회 소개</a></li>
-      <li><a href="pages/why.html">📍 화옹지구 당위성</a></li>
-      <li><a href="pages/impact.html">📈 경제적 효과</a></li>
-      <li><a href="pages/noise.html">🌿 소음·생태 공존</a></li>
-      <li><a href="pages/winwin.html">🤝 상생 윈윈 방안</a></li>
-      <li><a href="pages/policy.html">📋 정책 제안</a></li>
-      <li><a href="pages/press.html">📰 언론 및 연구</a></li>
-      <li><a href="pages/documents.html">📂 자료실</a></li>
-      <li><a href="pages/gallery.html">📷 갤러리</a></li>
-      <li><a href="pages/calendar.html">📅 협회일정</a></li>
-      <li><a href="pages/contact.html">✉️ 문의하기</a></li>
-      <li><a href="pages/petition.html" class="nav-cta">✍️ 청원 참여</a></li>
+      <li><a href="pages/intro.html"><span class="nav-ico" aria-hidden="true">🏛️</span>협의회 소개</a></li>
+      <li><a href="pages/why.html"><span class="nav-ico" aria-hidden="true">📍</span>화옹지구 당위성</a></li>
+      <li><a href="pages/impact.html"><span class="nav-ico" aria-hidden="true">📈</span>경제적 효과</a></li>
+      <li><a href="pages/noise.html"><span class="nav-ico" aria-hidden="true">🌿</span>소음·생태 공존</a></li>
+      <li><a href="pages/winwin.html"><span class="nav-ico" aria-hidden="true">🤝</span>상생 윈윈 방안</a></li>
+      <li><a href="pages/policy.html"><span class="nav-ico" aria-hidden="true">📋</span>정책 제안</a></li>
+      <li><a href="pages/press.html"><span class="nav-ico" aria-hidden="true">📰</span>언론 및 연구</a></li>
+      <li><a href="pages/documents.html"><span class="nav-ico" aria-hidden="true">📂</span>자료실</a></li>
+      <li><a href="pages/gallery.html"><span class="nav-ico" aria-hidden="true">📷</span>갤러리</a></li>
+      <li><a href="pages/calendar.html"><span class="nav-ico" aria-hidden="true">📅</span>협회일정</a></li>
+      <li><a href="pages/contact.html"><span class="nav-ico" aria-hidden="true">✉️</span>문의하기</a></li>
+      <li><a href="pages/petition.html" class="nav-cta"><span class="nav-ico" aria-hidden="true">✍️</span>청원 참여</a></li>
     </ul>
   </div>
 </nav>
@@ -1022,7 +1023,7 @@
           </p>
           
           <!-- 경제적 유익 그리드 -->
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 30px 0;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 20px; margin: 30px 0;">
             
             <div style="background: rgba(255, 255, 255, 0.04); border-left: 3px solid var(--gold); padding: 20px; border-radius: 4px;">
               <h4 style="color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px;">💰 공항비용 우려 해소: 압도적 비용 절감</h4>
@@ -1234,7 +1235,7 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=20270101m"></script>
 </body>
 </html>
 

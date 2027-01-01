@@ -8,7 +8,10 @@
   <meta name="description" content="왜 화옹지구여야 하는가? 경기남부 국제공항이 화옹지구 주민에게 주는 6가지 핵심 혜택과 당위성." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20270101m" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=20270101e" />
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="../assets/js/charts.js?v=20270101e" defer></script>
 </head>
 <body>
 <div id="nav-overlay" class="nav-overlay"></div>
@@ -27,6 +30,7 @@
     <ul class="nav-links" id="navLinks">
       <li><a href="intro.html"><span class="nav-ico" aria-hidden="true">🏛️</span>협의회 소개</a></li>
       <li><a href="why.html" class="nav-active" aria-current="page"><span class="nav-ico" aria-hidden="true">📍</span>화옹지구 당위성</a></li>
+      <li><a href="evidence.html"><span class="nav-ico" aria-hidden="true">📊</span>데이터 근거</a></li>
       <li><a href="impact.html"><span class="nav-ico" aria-hidden="true">📈</span>경제적 효과</a></li>
       <li><a href="noise.html"><span class="nav-ico" aria-hidden="true">🌿</span>소음·생태 공존</a></li>
       <li><a href="winwin.html"><span class="nav-ico" aria-hidden="true">🤝</span>상생 윈윈 방안</a></li>
@@ -46,6 +50,98 @@
     <div class="section-tag light">📍 화옹지구 당위성</div>
     <h1>왜 화옹지구여야 하는가?</h1>
     <p>6가지 핵심 근거로 보는 화옹지구 국제공항의 필요성</p>
+  </div>
+</section>
+
+
+<!-- ─── DATA: WHY (source-verified) ─── -->
+<section class="section section-gray" id="data-why">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">📊 데이터로 본 당위성</div>
+      <h2 class="section-title">수도권 공항 여건과 경기남부 수요</h2>
+      <p class="section-desc">인천공항은 2030년대 후반 수용 한계에 도달합니다. 경기도에는 국제공항이 없고, 국제선 이용객 4명 중 1명 이상이 경기도민입니다.</p>
+    </div>
+    <div class="data-kpi-grid reveal">
+      <div class="data-kpi">
+        <span class="dk-badge">확정 통계</span>
+        <div class="dk-num">26.8<em>%</em></div>
+        <div class="dk-label">국제선 이용객 중 경기도민 비중 (서울 29.4%)</div>
+        <div class="dk-src"><b>국토부 자료 · 경기도 용역</b> 2024</div>
+      </div>
+      <div class="data-kpi">
+        <span class="dk-badge">조사 결과</span>
+        <div class="dk-num">82.1<em>분</em></div>
+        <div class="dk-label">경기도민 평균 공항 접근시간 (도내 공항 0개)</div>
+        <div class="dk-src"><b>경기도 연구용역</b> 2024</div>
+      </div>
+      <div class="data-kpi">
+        <span class="dk-badge">확정 통계</span>
+        <div class="dk-num">1억 600<em>만 명</em></div>
+        <div class="dk-label">인천공항 4단계 확장 후 연간 수용능력</div>
+        <div class="dk-src"><b>인천공항공사 · 국토부</b> 2024.11.29</div>
+      </div>
+      <div class="data-kpi">
+        <span class="dk-badge">전망</span>
+        <div class="dk-num">2033~2038<em>년</em></div>
+        <div class="dk-label">인천공항 포화 예상 시점 (공사 2033 · 정부 2038)</div>
+        <div class="dk-src"><b>인천공항공사 · 국토교통부</b> 2026.12</div>
+      </div>
+    </div>
+
+    <div class="chart-card reveal" style="margin-top:16px;">
+      <div class="chart-head">
+        <h4>인천공항 수용능력 vs 수요 전망 (연간, 만 명)</h4>
+        <p>4단계 수용능력은 1억 600만 명. 2033년 공사 전망(1억 1,100만)과 2035년 제7차 계획 전망(1억 181만) 모두 이를 넘어섭니다.</p>
+      </div>
+      <div class="chart-box chart-compact" data-chart="capacity-gap">
+        <canvas aria-label="인천공항 수용능력과 2033·2035년 수요, 5단계 완료 시 수용능력 비교 차트" role="img"></canvas>
+        <div class="chart-fallback">차트를 표시할 수 없습니다. 아래 표로 보기를 확인해 주세요.</div>
+      </div>
+      <div class="chart-src">출처: <b>인천국제공항공사</b> 2024.12·2026.12 · <b>국토교통부</b> 제7차 공항개발 종합계획 2026.12.29 · 연합뉴스 2026.12.07(5단계 1억 3,100만 명).</div>
+      <details class="chart-data">
+        <summary>표로 보기 — 수치와 출처</summary>
+        <div class="table-scroll" tabindex="0">
+          <table class="data-table compact fit">
+            <thead><tr><th>구분</th><th class="num">연간 여객(만 명)</th><th>근거</th></tr></thead>
+            <tbody>
+              <tr><th>4단계 수용능력</th><td class="num">10,600</td><td>인천공항공사 2024 (2024.12.03 운영)</td></tr>
+              <tr><th>2033년 수요 (공사)</th><td class="num">11,100</td><td>인천공항공사, 경기일보 2026.12.29</td></tr>
+              <tr><th>2035년 수요 (7차 중립)</th><td class="num">10,181</td><td>국토교통부 제7차 계획 2026.12.29</td></tr>
+              <tr><th>5단계 완료 시 수용능력</th><td class="num">13,100</td><td>연합뉴스 2026.12.07 (사업비 약 6조 원)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+
+    <div class="ev-table-wrap reveal">
+      <div class="table-scroll" tabindex="0">
+        <table class="data-table">
+          <thead><tr><th>구분</th><th>확인된 수치</th><th>출처</th></tr></thead>
+          <tbody>
+            <tr><th>2025년 인천공항 여객</th><td class="num">7,407만 명 (수용능력의 약 70%, 역대 최다)</td><td>인천국제공항공사 2026.01.25</td></tr>
+            <tr><th>제7차 계획 중립 전망</th><td class="num">2030년 8,914만 / 2035년 1억 181만 명 (포화 2038년)</td><td>국토교통부 2026.12.29</td></tr>
+            <tr><th>인천공항 5단계</th><td>완료 시 1억 3,100만 명 · 사업비 약 6조 원 — 제7차 계획엔 추진 시기 '검토'</td><td>연합뉴스 2026.12.07 · 경기일보 2026.12.29</td></tr>
+            <tr><th>경기도 내 국제공항</th><td class="num">0개 · 경기도민 평균 접근 82.1분</td><td>경기도 용역 2024</td></tr>
+            <tr><th>국제선 이용객 중 경기도 비중</th><td class="num">26.8% (서울 29.4% · 부산 6.3% · 인천 5.6%)</td><td>국토부 자료, 경기도 용역 2024</td></tr>
+            <tr><th>김포공항의 대체 한계</th><td>야간운항 제한 23:00~06:00 · 약 2,000km 이상 장거리 노선 제한 → 화물·장거리 대체 어려움</td><td>인천일보 2026.01.25</td></tr>
+            <tr><th>제7차 계획 내 경기국제공항</th><td>'장래 수도권 항공수요, 공역 상황, 지역 간 협의 상황, 주민 수용성 등 제반 여건을 종합 검토'로 명시</td><td>국토교통부 2026.12.29</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-hint">← 좌우로 밀어 표 전체 보기 →</div>
+      <div class="ev-table-src">표의 모든 수치는 공식 자료·보도 원문과 대조했습니다. 2033년(공사)과 2035년(정부) 전망은 발표 주체가 달라 직접 합산하지 않았습니다.</div>
+    </div>
+
+    <div class="ev-callout reveal">
+      <span class="ev-callout-title">정부 계획에 처음으로 이름을 올렸지만, 여전히 '검토' 단계입니다</span>
+      제7차 공항개발 종합계획(2026.12.28 확정)에 '경기국제공항 건설'이 단독 검토 과제로 명시됐고, 국토부 사전타당성 조사 용역비 5억 원이 2027년 예산으로 이월 편성됐습니다. 경기도의 후보지 분석·배후지 개발전략 용역은 2027년 2월 말 완료 목표입니다. 확정된 사업이 아니므로, 지금 필요한 것은 <strong>수요·공역·주민 수용성을 데이터로 검증하는 절차</strong>입니다.
+    </div>
+    <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;" class="reveal">
+      <a class="btn-ev dark" href="evidence.html#demand">📊 데이터 대시보드 — 포화 전망·출처 전체 보기 →</a>
+      <a class="btn-ev dark" href="evidence.html#rail">🚆 광역철도·경제지구 비전 보기 →</a>
+    </div>
   </div>
 </section>
 
@@ -378,7 +474,7 @@
     </div>
   </div>
 </footer>
-<script src="../assets/js/main.js?v=20270101m"></script>
+<script src="../assets/js/main.js?v=20270101e"></script>
 </body>
 </html>
 

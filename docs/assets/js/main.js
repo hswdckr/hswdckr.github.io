@@ -385,7 +385,7 @@ document.addEventListener('DOMContentLoaded', () => {
     '/pages/gallery.html': '갤러리', '/pages/calendar.html': '협회일정',
     '/pages/contact.html': '문의하기', '/pages/petition.html': '청원 참여',
     '/pages/vision.html': '위기와 비전', '/pages/whitepaper.html': '정책 백서',
-    '/pages/strategy.html': '설득 전략'
+    '/pages/strategy.html': '설득 전략', '/pages/evidence.html': '데이터 근거'
   };
 
   function render(q) {

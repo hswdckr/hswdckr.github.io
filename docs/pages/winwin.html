@@ -7,7 +7,7 @@
   <title>수원·병점 & 화성 윈윈 실현 방안 | 화성시 서부 발전 협의회 (화서협)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20270101m" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=20270101e" />
   <style>
     .doc-page { max-width: 1000px; margin: 0 auto; padding: 120px 24px 80px; }
     .doc-page-header { text-align: center; margin-bottom: 60px; padding-bottom: 40px; border-bottom: 2px solid var(--gold-pale); }
@@ -148,6 +148,9 @@
     .opinion-source { margin-top: 24px; font-size: 0.8rem; color: var(--text-light); line-height: 1.7; background: rgba(0,0,0,0.02); border-left: 3px solid var(--gray-light); padding: 14px 18px; border-radius: 0 var(--radius) var(--radius) 0; }
     .opinion-source a { color: var(--gold); word-break: break-all; }
   </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="../assets/js/charts.js?v=20270101e" defer></script>
 </head>
 <body>
 <div id="nav-overlay" class="nav-overlay"></div>
@@ -166,6 +169,7 @@
     <ul class="nav-links" id="navLinks">
       <li><a href="intro.html"><span class="nav-ico" aria-hidden="true">🏛️</span>협의회 소개</a></li>
       <li><a href="why.html"><span class="nav-ico" aria-hidden="true">📍</span>화옹지구 당위성</a></li>
+      <li><a href="evidence.html"><span class="nav-ico" aria-hidden="true">📊</span>데이터 근거</a></li>
       <li><a href="impact.html"><span class="nav-ico" aria-hidden="true">📈</span>경제적 효과</a></li>
       <li><a href="noise.html"><span class="nav-ico" aria-hidden="true">🌿</span>소음·생태 공존</a></li>
       <li><a href="winwin.html" class="nav-active" aria-current="page"><span class="nav-ico" aria-hidden="true">🤝</span>상생 윈윈 방안</a></li>
@@ -188,6 +192,64 @@
     <h1>수원·병점 군공항 이전 및 경기남부 국제공항 건설<br />두 지역의 상생을 위한 윈윈(Win-Win) 실현 방안</h1>
     <p class="meta">화성시 서부 발전 협의회 (화서협) (HSWDC)</p>
   </div>
+  <!-- ─── DATA PANEL: 공론조사 (source-verified) ─── -->
+  <div class="ev-doc-panel" id="data-consensus">
+    <div class="ev-panel-head">
+      <span class="ev-num">📊 DATA · 공론조사</span>
+      <h3>숙의할수록 동의가 높아졌습니다 — 51% → 64% → 72%</h3>
+      <p class="ev-lead">경기도가 2024년 4~8월 실시한 「경기국제공항 건설 도민 숙의공론조사」 결과입니다. 단순 찬반 여론조사가 아니라, 숙의토론을 거치며 도민 인식이 어떻게 변했는지 보여줍니다.</p>
+    </div>
+    <div class="grid-2-data">
+      <div class="chart-card">
+        <div class="chart-head">
+          <h4>경기국제공항 건설 필요성 동의율</h4>
+          <p>1차 도민 3,000명 → 2·3차 도민참여단 206명(숙의토론 전후)</p>
+        </div>
+        <div class="chart-box chart-compact" data-chart="consensus">
+          <canvas aria-label="경기국제공항 건설 필요성 동의율 변화 차트" role="img"></canvas>
+          <div class="chart-fallback">차트를 표시할 수 없습니다. 아래 표로 보기를 확인해 주세요.</div>
+        </div>
+        <div class="chart-src">출처: <b>경기도</b> 보도자료 2024.09.04(숙의공론조사 백서).</div>
+        <details class="chart-data">
+          <summary>표로 보기</summary>
+          <div class="table-scroll" tabindex="0">
+            <table class="data-table compact fit">
+              <thead><tr><th>구분</th><th>대상</th><th class="num">동의율</th></tr></thead>
+              <tbody>
+                <tr><th>1차 조사</th><td>도민 3,000명</td><td class="num">51%</td></tr>
+                <tr><th>2차 조사</th><td>참여단 206명</td><td class="num">64%</td></tr>
+                <tr><th>3차 조사</th><td>숙의토론 후</td><td class="num">72%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+      <div class="ev-table-wrap" style="margin-top:0;">
+        <div class="table-scroll" tabindex="0">
+          <table class="data-table compact fit">
+            <thead><tr><th>항목</th><th class="num">응답</th></tr></thead>
+            <tbody>
+              <tr><th>기대 — 첨단산업 해외수출·항공화물 등 국가경제 기여</th><td class="num">84%</td></tr>
+              <tr><th>기대 — 교통·관광·일자리 등 지역경제 활성화</th><td class="num">75%</td></tr>
+              <tr><th>기대 — 공항 이용 접근성·편리성 향상</th><td class="num">75%</td></tr>
+              <tr><th>우려 — 인근지역 환경문제 및 소음</th><td class="num">89%</td></tr>
+              <tr><th>우려 — 공항 건설 예산 부담</th><td class="num">87%</td></tr>
+              <tr><th>1순위 건설 방향 — 글로벌 경제공항</th><td class="num">41%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-hint">← 좌우로 밀어 표 전체 보기 →</div>
+        <div class="ev-table-src">출처: 경기도 2024.09.04. 2·3차는 참여단 206명 대상 조사로 표본이 작아 해석에 주의가 필요합니다.</div>
+      </div>
+    </div>
+    <div class="ev-callout" style="margin-top:14px;">
+      <span class="ev-callout-title">숫자가 말하는 것 — 기대만큼 우려도 큽니다</span>
+      도민은 경제·접근성 기대(75~84%)와 동시에 환경·소음(89%)·예산(87%) 우려를 가장 크게 표했습니다. '조건부 찬성'과 선제적 소음·환경 대책, 투명한 예산 공개가 필요한 이유를 데이터가 그대로 보여줍니다.
+      <br/><span style="font-size:.78rem;opacity:.8;">전체 근거: <a href="evidence.html#refs" style="color:#1a5aa8;text-decoration:underline;">데이터 근거 페이지 출처 라이브러리</a></span>
+    </div>
+  </div>
+
+
 
   <div class="distrust-box">
     <h2>⚠️ 화옹지구 시민들의 깊은 불신과 상처에 대한 직시</h2>
@@ -589,7 +651,7 @@
     </div>
   </div>
 </footer>
-<script src="../assets/js/main.js?v=20270101m"></script>
+<script src="../assets/js/main.js?v=20270101e"></script>
 <script>
   /* 여론 그래프 진입 시 막대 애니메이션 */
   (function () {

@@ -14,7 +14,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=20270101m" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20270101e" />
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="assets/js/charts.js?v=20270101e" defer></script>
 </head>
 <body>
 
@@ -35,6 +38,7 @@
     <ul class="nav-links" id="navLinks">
       <li><a href="pages/intro.html"><span class="nav-ico" aria-hidden="true">🏛️</span>협의회 소개</a></li>
       <li><a href="pages/why.html"><span class="nav-ico" aria-hidden="true">📍</span>화옹지구 당위성</a></li>
+      <li><a href="pages/evidence.html"><span class="nav-ico" aria-hidden="true">📊</span>데이터 근거</a></li>
       <li><a href="pages/impact.html"><span class="nav-ico" aria-hidden="true">📈</span>경제적 효과</a></li>
       <li><a href="pages/noise.html"><span class="nav-ico" aria-hidden="true">🌿</span>소음·생태 공존</a></li>
       <li><a href="pages/winwin.html"><span class="nav-ico" aria-hidden="true">🤝</span>상생 윈윈 방안</a></li>
@@ -73,6 +77,7 @@
     <div class="hero-actions reveal delay-3">
       <a href="pages/why.html" class="btn btn-primary">청원 근거 보기</a>
       <a href="pages/petition.html" class="btn btn-outline">청원서 전문 보기</a>
+      <a href="pages/evidence.html" class="btn btn-outline">📊 데이터 근거 보기</a>
     </div>
     <div class="hero-recipients reveal delay-4">
       <span class="recipient-label">수신</span>
@@ -364,6 +369,83 @@
 </section>
 
 <!-- ─── CANDIDATE SITES ─── -->
+
+<!-- ─── DATA EVIDENCE PREVIEW ─── -->
+<section class="section" id="evidence-preview">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">📊 데이터 근거</div>
+      <h2 class="section-title">숫자로 검증한<br />경기국제공항의 필요성</h2>
+      <p class="section-desc">공식 통계·정부 계획·연구용역 원문을 대조한 핵심 수치만 담았습니다.</p>
+    </div>
+    <div class="data-kpi-grid reveal">
+      <div class="data-kpi">
+        <span class="dk-badge">확정 통계</span>
+        <div class="dk-num">7,407<em>만 명</em></div>
+        <div class="dk-label">2025년 인천공항 여객 (개항 이래 최다)</div>
+        <div class="dk-src"><b>인천국제공항공사</b> 2026.01.25</div>
+      </div>
+      <div class="data-kpi">
+        <span class="dk-badge">확정 통계</span>
+        <div class="dk-num">1억 600<em>만 명</em></div>
+        <div class="dk-label">4단계 확장 후 연간 여객 수용능력</div>
+        <div class="dk-src"><b>인천공항공사 · 국토부</b> 2024.11.29</div>
+      </div>
+      <div class="data-kpi">
+        <span class="dk-badge">전망</span>
+        <div class="dk-num">2033~2038<em>년</em></div>
+        <div class="dk-label">인천공항 포화 예상 시점 (공사 2033 · 정부 2038)</div>
+        <div class="dk-src"><b>인천공항공사 · 국토교통부</b> 2026.12</div>
+      </div>
+      <div class="data-kpi">
+        <span class="dk-badge">확정 통계</span>
+        <div class="dk-num">26.8<em>%</em></div>
+        <div class="dk-label">국제선 이용객 중 경기도민 비중</div>
+        <div class="dk-src"><b>국토부 자료 · 경기도 용역</b> 2024</div>
+      </div>
+    </div>
+
+    <div class="grid-2-data reveal" style="margin-top:18px;">
+      <div class="chart-card">
+        <div class="chart-head">
+          <h4>인천공항 여객 실적·전망 vs 수용능력</h4>
+          <p>2024년 4단계 확장으로 수용능력은 1억 600만 명이 됐지만, 2030·2035년 전망은 이를 넘어섭니다.</p>
+        </div>
+        <div class="chart-box chart-compact" data-chart="mini-capacity">
+          <canvas aria-label="인천공항 여객 실적과 전망, 수용능력 비교 차트" role="img"></canvas>
+          <div class="chart-fallback">차트를 표시할 수 없습니다. 아래 표로 보기를 확인해 주세요.</div>
+        </div>
+        <div class="chart-src">출처: <b>인천국제공항공사</b> 2026.01.25 · <b>국토교통부</b> 제7차 공항개발 종합계획 2026.12.29.</div>
+        <details class="chart-data">
+          <summary>표로 보기</summary>
+          <div class="table-scroll" tabindex="0">
+            <table class="data-table compact fit">
+              <thead><tr><th>연도</th><th class="num">여객(만 명)</th><th>구분</th></tr></thead>
+              <tbody>
+                <tr><th>2019</th><td class="num">7,117</td><td>실적</td></tr>
+                <tr><th>2024</th><td class="num">7,116</td><td>실적</td></tr>
+                <tr><th>2025</th><td class="num">7,407</td><td>실적 (역대 최다)</td></tr>
+                <tr><th>2030</th><td class="num">8,914</td><td>제7차 계획 중립 전망</td></tr>
+                <tr><th>2035</th><td class="num">10,181</td><td>제7차 계획 중립 전망</td></tr>
+                <tr><th>수용능력</th><td class="num">10,600</td><td>2024.12 4단계 운영</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+      <div class="mini-link-card">
+        <div class="section-tag light" style="align-self:flex-start;">데이터 대시보드</div>
+        <h3>포화 전망부터 광역철도 비전까지,<br />출처와 한계를 함께 확인하세요</h3>
+        <p>인천공항 여객 추이 · 경기남부 이용 규모(모델 추정) · 인구 역설 · 접근시간 비교 · 연구별 경제효과 · 서울–경기 통합 경제지구 철도 비전 · 40여 건의 공식 출처를 한 페이지에 정리했습니다.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a href="pages/evidence.html" class="btn-ev">📊 데이터 근거 전체 보기</a>
+          <a href="pages/evidence.html#rail" class="btn-ev outline">🚆 철도·경제지구 비전 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section section-gray" id="candidates">
   <div class="container">
     <div class="section-header reveal">
@@ -1207,6 +1289,7 @@
         <ul>
           <li><a href="pages/intro.html">🏛️ 협의회 소개</a></li>
           <li><a href="pages/why.html">📍 화옹지구 당위성</a></li>
+          <li><a href="pages/evidence.html">📊 데이터 근거</a></li>
           <li><a href="pages/impact.html">📈 경제적 효과</a></li>
           <li><a href="pages/noise.html">🌿 소음·생태 공존</a></li>
           <li><a href="pages/winwin.html">🤝 상생 윈윈 방안</a></li>
@@ -1235,7 +1318,7 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=20270101m"></script>
+<script src="assets/js/main.js?v=20270101e"></script>
 </body>
 </html>
 

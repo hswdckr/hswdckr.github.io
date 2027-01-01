@@ -457,70 +457,114 @@
      ═══════════════════════════════════════════════════════════════════ */
   const SC_PHASES = [
     {
-      id: 0, name: '현재', sub: '2027 · 출발점', pill: '0단계 · 현재 (2027)',
+      id: 0, name: '현재', sub: '2027 · 만세구', pill: '0단계 · 현재 (2027) · 만세구',
       badge: '현재 (2027)', virtual: false,
-      title: '0단계 · 현재의 화성 서부',
-      desc: '서해안 화옹지구는 농어촌·간척지 중심의 조용한 지역입니다. 공항이 없어 주민들은 인천국제공항까지 장거리 이동이 필요합니다.',
-      points: ['농어촌·간척지 중심', '인천공항까지 장거리 이동', '광역철도·공항 인프라 부족']
+      title: '0단계 · 오늘의 만세구 (2027)',
+      desc: '화성특례시 서부권 만세구는 우정·향남·남양읍과 마도·송산·서신·팔탄·장안·양감면, 새솔동을 아우르는 넓은 농어촌·간척지 지역입니다. 공항이 없어 주민들은 인천국제공항까지 장거리 이동이 필요합니다.',
+      points: ['만세구 · 서부권 3읍 6면 1동', '화성시 면적 66.6% · 인구 23.8%의 서쪽 끝', '인천공항까지 장거리 이동']
     },
     {
-      id: 1, name: '광역철도 연결', sub: '봉담 ↔ 화옹', pill: '1단계 · 광역철도 연결 (가상)',
-      badge: '가상 시나리오', virtual: true,
-      title: '1단계 · 광역철도 연결',
-      desc: '봉담역에서 화옹지구로 이어지는 광역철도 축이 열립니다. 서울·수원·봉담 방향 접근성이 좋아지고 역세권이 형성되기 시작합니다.',
-      points: ['봉담역(연장) ↔ 화옹지구 철도 축', '역세권 형성·통근 여건 개선', '공항·산업단지의 기반 마련']
+      id: 1, name: '광역철도', sub: '2030 · 기반 연결', pill: '1단계 · 광역철도·기반 연결 (2030)',
+      badge: '개념 시나리오', virtual: true,
+      title: '1단계 · 광역철도·기반 연결 (2030)',
+      desc: '봉담역에서 만세구 화옹지구로 이어지는 광역철도와 도로망·기반 정비가 착수됩니다. 서울·수원·봉담 방향 접근성이 좋아지고 역세권이 형성되기 시작합니다.',
+      points: ['광역철도·도로망·기반 정비 착수', '봉담역(연장) ↔ 만세구 화옹지구 철도 축', '역세권 형성·통근 여건 개선']
     },
     {
-      id: 2, name: '공항 개항', sub: '활주로 · 터미널', pill: '2단계 · 공항 개항 (가상)',
-      badge: '가상 시나리오', virtual: true,
-      title: '2단계 · 공항 개항',
-      desc: '활주로·여객터미널·항공화물 물류단지가 문을 엽니다. 화성·수원·오산·평택 주민은 30~60분대에 공항에 닿는 경험을 하게 됩니다.',
-      points: ['활주로·여객터미널 가동', '항공화물 물류단지', '서남부 권역 출국 접근성 도약']
+      id: 2, name: '공항 착공', sub: '2033 · 활주로 기반', pill: '2단계 · 공항 착공·활주로 기반 (2033)',
+      badge: '개념 시나리오', virtual: true,
+      title: '2단계 · 공항 착공·활주로 기반 (2033)',
+      desc: '만세구 화옹지구에 활주로와 관제탑, 여객터미널 골조가 모습을 드러냅니다. 공항 주변으로 소음완충 녹지(생태완충벨트)가 함께 조성됩니다.',
+      points: ['활주로·관제탑·터미널 골조 공사', '생태완충벨트 조성', '공항 개항을 앞둔 기반 공사']
     },
     {
-      id: 3, name: '통합 경제권', sub: '서울–경기 통합', pill: '3단계 · 통합 경제권 (가상)',
-      badge: '가상 시나리오', virtual: true,
-      title: '3단계 · 서울–경기 통합 경제권',
-      desc: '첨단산업 클러스터, 친환경 배후도시, 소음완충 녹지, 복합문화지구가 어우러진 자족형 도시가 완성됩니다.',
-      points: ['첨단산업 클러스터·배후도시', '소음완충 녹지·생태공원', '복합문화지구·해양관광']
+      id: 3, name: '공항 개항', sub: '2037 · 여객기 이착륙', pill: '3단계 · 국제공항 개항 (2037)',
+      badge: '개념 시나리오', virtual: true,
+      title: '3단계 · 국제공항 개항 (2037)',
+      desc: '국제공항이 문을 열고 여객기가 이륙·착륙하기 시작합니다. 셔틀과 터미널, 1차 접근교통이 가동되며 서남부 권역의 출국 접근성이 도약합니다.',
+      points: ['여객기 이착륙 가동', '터미널·셔틀·1차 접근교통', '서남부 권역 출국 접근성 도약']
+    },
+    {
+      id: 4, name: '상업·물류 확장', sub: '2042 · 쇼핑·호텔·기아', pill: '4단계 · 상업·생활·기아 물류 확장 (2042)',
+      badge: '개념 시나리오', virtual: true,
+      title: '4단계 · 상업·생활·기아 물류 확장 (2042)',
+      desc: '국제 쇼핑몰·특급 호텔·국제 종합병원·대형마트가 터미널 옆에 들어서고, 기아 오토랜드 화성과 동북아 항공물류센터를 잇는 화물 회랑이 가동됩니다.',
+      points: ['국제 쇼핑몰·특급 호텔·국제 종합병원·대형마트', '기아 오토랜드 연계 화물허브·동북아 항공물류센터', '고용·혁신 오피스 캠퍼스']
+    },
+    {
+      id: 5, name: '통합 공항도시', sub: '2047+ · 완전 자족', pill: '5단계 · 동북아 통합 공항도시 완성 (2047+)',
+      badge: '개념 시나리오', virtual: true,
+      title: '5단계 · 동북아 통합 공항도시 완성 (2047+)',
+      desc: '국제교육 캠퍼스와 해외투자 비즈니스센터, 해양관광 풀세트, 친환경 배후도시가 어우러진 완전 자족형 만세구가 완성됩니다.',
+      points: ['국제교육 캠퍼스·해외투자 비즈니스센터', '해양관광 풀세트·복합문화 지구', '친환경 배후도시·완전 자족 만세구']
     }
   ];
 
   const SC_CHIPS = [
-    { id: 'eco',     icon: '🌳', name: '생태완충공원',       sub: '녹지·소음 완충' },
-    { id: 'hub',     icon: '🏭', name: '반도체 물류허브',    sub: '첨단산업·화물' },
-    { id: 'culture', icon: '⛵', name: '복합문화·해양관광',  sub: '문화·마리나' },
-    { id: 'gtx',     icon: '🚄', name: '광역급행철도 직결',  sub: '서울·봉담 직결' }
+    { id: 'eco',      icon: '🌳', name: '생태완충공원',         sub: '녹지·소음 완충' },
+    { id: 'hub',      icon: '🏭', name: '반도체 물류허브',      sub: '첨단산업·화물' },
+    { id: 'culture',  icon: '⛵', name: '복합문화·해양관광',    sub: '마리나·관람차·수변휴식' },
+    { id: 'gtx',      icon: '🚄', name: '광역급행철도 직결',    sub: 'GTX·KTX·서해선' },
+    { id: 'mall',     icon: '🛍️', name: '국제 쇼핑몰',         sub: '대형 복합몰·아트리움' },
+    { id: 'hotel',    icon: '🏨', name: '특급 호텔·MICE',      sub: '비즈니스·관광 숙박' },
+    { id: 'hospital', icon: '🏥', name: '국제 종합병원',        sub: '권역 의료·헬리패드' },
+    { id: 'mart',     icon: '🛒', name: '대형마트·리테일',     sub: '이마트·홈플러스급 상권' },
+    { id: 'edu',      icon: '🎓', name: '국제교육·산학캠퍼스', sub: '대학·자녀 글로벌 교육' },
+    { id: 'auto',     icon: '🚗', name: '기아 오토랜드 연계',  sub: 'EV·PBV 산단·수출 물류' },
+    { id: 'cargohub', icon: '📦', name: '동북아 항공물류센터', sub: '화물터미널·콜드체인' },
+    { id: 'global',   icon: '🌐', name: '해외투자 비즈니스센터', sub: '글로벌 오피스·R&D' }
   ];
 
   const SC_PRESETS = {
     0: [],
     1: [],
     2: ['eco'],
-    3: ['eco', 'hub', 'culture', 'gtx']
+    3: ['eco', 'gtx'],
+    4: ['eco', 'gtx', 'mall', 'hotel', 'hospital', 'mart', 'auto', 'hub', 'cargohub'],
+    5: ['eco', 'hub', 'culture', 'gtx', 'mall', 'hotel', 'hospital', 'mart', 'edu', 'auto', 'cargohub', 'global']
   };
 
   const SC_BASE = {
     0: { move: 22, econ: 18, eco: 74, link: 24 },
-    1: { move: 54, econ: 38, eco: 70, link: 46 },
-    2: { move: 72, econ: 66, eco: 58, link: 64 },
-    3: { move: 86, econ: 84, eco: 80, link: 84 }
+    1: { move: 46, econ: 30, eco: 70, link: 42 },
+    2: { move: 56, econ: 42, eco: 64, link: 52 },
+    3: { move: 70, econ: 56, eco: 58, link: 62 },
+    4: { move: 64, econ: 58, eco: 62, link: 56 },
+    5: { move: 66, econ: 56, eco: 72, link: 60 }
   };
 
   const SC_DELTAS = {
-    eco:     { move: 0,  econ: 2,  eco: 14, link: 0 },
-    hub:     { move: 3,  econ: 13, eco: -6, link: 5 },
-    culture: { move: 2,  econ: 9,  eco: 3,  link: 4 },
-    gtx:     { move: 12, econ: 5,  eco: 4,  link: 14 }
+    eco:      { move: 0, econ: 2, eco: 12, link: 0 },
+    hub:      { move: 2, econ: 6, eco: -5, link: 3 },
+    culture:  { move: 2, econ: 5, eco: 3,  link: 2 },
+    gtx:      { move: 8, econ: 3, eco: 2,  link: 9 },
+    mall:     { move: 1, econ: 4, eco: -1, link: 1 },
+    hotel:    { move: 1, econ: 3, eco: 0,  link: 3 },
+    hospital: { move: 2, econ: 2, eco: 1,  link: 2 },
+    mart:     { move: 2, econ: 3, eco: -1, link: 1 },
+    edu:      { move: 1, econ: 3, eco: 2,  link: 4 },
+    auto:     { move: 1, econ: 5, eco: -2, link: 3 },
+    cargohub: { move: 1, econ: 5, eco: -3, link: 4 },
+    global:   { move: 2, econ: 5, eco: 0,  link: 5 }
   };
 
   const SC_DIMS = ['move', 'econ', 'eco', 'link'];
   const SC_DIM_IDS = { move: 'Move', econ: 'Econ', eco: 'Eco', link: 'Link' };
   const RING_C = 2 * Math.PI * 29; // r=29
 
+  // 첫 화면부터 완공 후 국제공항 도시(5단계)를 보여 주고, 전/후 비교(0↔5) 버튼으로 오늘의 만세구와 비교할 수 있게 한다.
   const city = {
-    phase: 0,
-    toggles: new Set(SC_PRESETS[0])
+    phase: 5,
+    toggles: new Set(SC_PRESETS[5])
+  };
+
+  const PHASE_HINTS = {
+    0: '🌱 오늘의 만세구 (2027) · 전/후 비교로 공항 완성 후 모습과 비교해 보세요',
+    1: '🚉 광역철도·기반 연결 (2030) 개념 시점 · 0단계로 현재와 비교해 보세요',
+    2: '🏗️ 공항 착공·활주로 기반 (2033) 개념 시점 · 3단계에서 개항합니다',
+    3: '✈️ 국제공항 개항 (2037) 개념 시점 · 여객기가 이착륙합니다',
+    4: '🛍️ 상업·생활·기아 물류 확장 (2042) 개념 시점 · 5단계에서 도시가 완성됩니다',
+    5: '✨ 동북아 통합 공항도시 완성 (2047+) 가상 체험 중 · 0단계로 오늘의 만세구와 비교해 보세요'
   };
 
   function buildCityControls() {
@@ -536,6 +580,20 @@
       phaseWrap.addEventListener('click', function (e) {
         const btn = e.target.closest('.sc-phase');
         if (btn) setPhase(parseInt(btn.dataset.phase, 10));
+      });
+    }
+
+    const compareWrap = $('#scCompare');
+    if (compareWrap) {
+      compareWrap.addEventListener('click', function (e) {
+        const btn = e.target.closest('.sc-compare-btn');
+        if (btn) setPhase(parseInt(btn.dataset.compare, 10));
+      });
+    }
+    const phaseToggle = $('#scPhaseToggle');
+    if (phaseToggle) {
+      phaseToggle.addEventListener('click', function () {
+        setPhase(city.phase === 0 ? 5 : 0);
       });
     }
 
@@ -567,7 +625,7 @@
   }
 
   function setPhase(p) {
-    p = Math.max(0, Math.min(3, p || 0));
+    p = Math.max(0, Math.min(5, p || 0));
     const changed = p !== city.phase;
     city.phase = p;
     city.toggles = new Set(SC_PRESETS[p] || []);
@@ -588,9 +646,10 @@
 
   function verdictFor(overall) {
     if (overall <= 39) return '🌱 출발선 — 이동·일자리 기반이 아직 부족한 상태예요.';
-    if (overall <= 59) return '🌿 성장의 씨앗 — 철도·공항 기반이 하나둘 갖춰지는 중이에요.';
-    if (overall <= 79) return '🏙️ 균형 성장 — 이동·경제·환경이 함께 자라는 중이에요.';
-    return '✨ 통합 경제권 — 서울–경기 서부의 새로운 중심이에요.';
+    if (overall <= 54) return '🌿 성장의 씨앗 — 철도·공항 기반이 하나둘 갖춰지는 중이에요.';
+    if (overall <= 74) return '🏙️ 균형 성장 — 이동·경제·환경이 함께 자라는 중이에요.';
+    if (overall <= 88) return '✈️ 국제공항 도시 — 공항·산업·생활 인프라가 함께 자라는 중이에요.';
+    return '✨ 동북아 통합 공항도시 — 만세구가 서울–경기 서부의 새로운 중심이에요.';
   }
 
   function renderCity(flash) {
@@ -601,6 +660,9 @@
       const on = parseInt(b.dataset.phase, 10) === city.phase;
       b.classList.toggle('active', on);
       b.setAttribute('aria-pressed', String(on));
+    });
+    $$('#scCompare .sc-compare-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(parseInt(b.dataset.compare, 10) === city.phase));
     });
     const range = $('#phaseRange');
     if (range) {
@@ -623,6 +685,15 @@
     if (points) points.innerHTML = p.points.map(t => '<li>' + t + '</li>').join('');
     const pill = $('#scPhasePill');
     if (pill) pill.textContent = p.pill;
+    const phaseHint = $('#scPhaseHint');
+    if (phaseHint) phaseHint.textContent = PHASE_HINTS[city.phase] || PHASE_HINTS[0];
+    const phaseToggleBtn = $('#scPhaseToggle');
+    if (phaseToggleBtn) {
+      phaseToggleBtn.innerHTML = city.phase === 0
+        ? '<span aria-hidden="true">↔</span> 5단계 공항도시 보기'
+        : (city.phase === 5 ? '<span aria-hidden="true">↔</span> 0단계 현재 보기' : '<span aria-hidden="true">↔</span> 0↔5 전/후 비교');
+      phaseToggleBtn.setAttribute('aria-pressed', String(city.phase === 0 || city.phase === 5));
+    }
 
     // 3D 다이오라마 싱크: 현재 단계·도시 타일 상태를 dataset과 3D 엔진에 전달
     const mapWrap = $('#scMapWrap');
@@ -643,15 +714,18 @@
     });
 
     // 범례
+    const lifestyleOn = city.toggles.has('mall') || city.toggles.has('hotel') || city.toggles.has('hospital') || city.toggles.has('mart');
     const active = {
       rail: city.phase >= 1,
       town: city.phase >= 1,
       airport: city.phase >= 2,
-      skyline: city.phase >= 3,
+      skyline: city.phase >= 5,
       eco: city.toggles.has('eco'),
       hub: city.toggles.has('hub'),
       culture: city.toggles.has('culture'),
-      gtx: city.toggles.has('gtx')
+      gtx: city.toggles.has('gtx'),
+      lifestyle: lifestyleOn,
+      auto: city.toggles.has('auto')
     };
     $$('#scLegend span').forEach(function (el) {
       el.classList.toggle('on', !!active[el.dataset.leg]);

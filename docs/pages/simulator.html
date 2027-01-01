@@ -11,7 +11,7 @@
   <!-- 테마 조기 적용(FOUC 방지): 저장된 다크 테마를 CSS 로드 전에 반영 -->
   <script>(function(){try{if(localStorage.getItem('hswdc-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/css/style.css?v=20270101s" />
-  <link rel="stylesheet" href="../assets/css/simulator.css?v=20270101b" />
+  <link rel="stylesheet" href="../assets/css/simulator.css?v=20270101t" />
 </head>
 <body class="sim-page">
 <div id="nav-overlay" class="nav-overlay"></div>
@@ -334,25 +334,43 @@
     </div>
 
     <div class="sc-shell" id="citySim">
+      <!-- 전/후 비교 토글 (오늘의 만세구 2027 ↔ 동북아 통합 공항도시 2047+) -->
+      <div class="sc-compare" id="scCompare" role="group" aria-label="전/후 비교: 오늘의 만세구 2027 ↔ 동북아 통합 공항도시 2047+ 개념 시나리오">
+        <span class="sc-compare-tag"><span aria-hidden="true">⚖️</span>전/후 비교 (0↔5)</span>
+        <button type="button" class="sc-compare-btn" data-compare="0" aria-pressed="false">
+          <span class="sc-compare-ico" aria-hidden="true">🌱</span>
+          <span class="sc-compare-txt"><strong>오늘의 만세구</strong><small>2027 · 0단계 현재</small></span>
+        </button>
+        <span class="sc-compare-arrow" aria-hidden="true">↔</span>
+        <button type="button" class="sc-compare-btn is-after" data-compare="5" aria-pressed="true">
+          <span class="sc-compare-ico" aria-hidden="true">✈️</span>
+          <span class="sc-compare-txt"><strong>동북아 통합 공항도시</strong><small>2047+ · 5단계 개념 시나리오</small></span>
+        </button>
+      </div>
+
       <!-- 단계 버튼 -->
       <div class="sc-phases" id="phaseBtns" role="group" aria-label="발전 단계 선택"></div>
 
       <!-- 단계 슬라이더 -->
       <div class="sc-range-wrap">
         <label class="sim-sr" for="phaseRange">발전 단계 슬라이더 (0단계부터 3단계까지)</label>
-        <input type="range" class="sc-range" id="phaseRange" min="0" max="3" step="1" value="0" aria-valuetext="0단계 현재" />
+        <input type="range" class="sc-range" id="phaseRange" min="0" max="5" step="1" value="5" aria-valuetext="5단계 동북아 통합 공항도시 완성" />
         <div class="sc-range-ticks" id="phaseTicks" aria-hidden="true">
-          <span class="on">0 · 현재</span><span>1 · 철도</span><span>2 · 공항</span><span>3 · 통합</span>
+          <span>0 · 현재</span><span>1 · 철도</span><span>2 · 착공</span><span>3 · 개항</span><span>4 · 확장</span><span class="on">5 · 완성</span>
         </div>
       </div>
 
       <!-- 단계 설명 -->
       <div class="sc-stage-info" aria-live="polite">
-        <span class="sc-stage-badge" id="scStageBadge">현재 (2027)</span>
+        <span class="sc-stage-badge virtual" id="scStageBadge">개념 시나리오</span>
         <div class="sc-stage-body">
-          <h3 class="sc-stage-title" id="scStageTitle">0단계 · 현재의 화성 서부</h3>
-          <p class="sc-stage-desc" id="scStageDesc">서해안 화옹지구는 농어촌·간척지 중심의 조용한 지역입니다.</p>
-          <ul class="sc-stage-points" id="scStagePoints"></ul>
+          <h3 class="sc-stage-title" id="scStageTitle">5단계 · 동북아 통합 공항도시 완성 (2047+)</h3>
+          <p class="sc-stage-desc" id="scStageDesc">국제교육 캠퍼스와 해외투자 비즈니스센터, 해양관광 풀세트, 친환경 배후도시가 어우러진 완전 자족형 만세구가 완성됩니다.</p>
+          <ul class="sc-stage-points" id="scStagePoints">
+            <li>국제교육 캠퍼스·해외투자 비즈니스센터</li>
+            <li>해양관광 풀세트·복합문화 지구</li>
+            <li>친환경 배후도시·완전 자족 만세구</li>
+          </ul>
         </div>
       </div>
 
@@ -362,7 +380,11 @@
           <div class="sc-map-wrap" id="scMapWrap">
             <div class="sc-map-head">
               <div class="sc-map-title">🗺️ 화옹지구 3D 심시티 지도 <span class="sc-map-sub">실제 지도 위 가상 체험</span></div>
-              <span class="sc-phase-pill" id="scPhasePill">0단계 · 현재 (2027)</span>
+              <div class="sc-map-badges">
+                <span class="sc-phase-pill" id="scPhasePill">5단계 · 동북아 통합 공항도시 완성 (2047+)</span>
+                <button type="button" class="sc-phase-toggle" id="scPhaseToggle" aria-label="전/후 비교 토글: 오늘의 만세구 2027 ↔ 동북아 통합 공항도시 2047+"><span aria-hidden="true">↔</span> 0↔5 전/후 비교</button>
+                <span class="sc-phase-hint" id="scPhaseHint">✨ 동북아 통합 공항도시 완성 (2047+) 가상 체험 중 · 0단계로 오늘의 만세구와 비교해 보세요</span>
+              </div>
             </div>
             <div class="sc3d-wrap" id="sc3dWrap">
               <div class="sc3d-viewport" id="sc3dViewport">
@@ -424,10 +446,12 @@
                 <div class="sc3d-infra-scroll">
                   <button type="button" class="sc3d-infra-pill" data-infra="all" aria-pressed="true">🗺️ 전체</button>
                   <button type="button" class="sc3d-infra-pill" data-infra="logistics" aria-pressed="false">📦 물류</button>
+                  <button type="button" class="sc3d-infra-pill" data-infra="auto" aria-pressed="false">🚗 기아·동북아 물류</button>
                   <button type="button" class="sc3d-infra-pill" data-infra="transit" aria-pressed="false">🚄 교통</button>
                   <button type="button" class="sc3d-infra-pill" data-infra="education" aria-pressed="false">🎓 교육</button>
                   <button type="button" class="sc3d-infra-pill" data-infra="global" aria-pressed="false">🌐 해외투자</button>
                   <button type="button" class="sc3d-infra-pill" data-infra="jobs" aria-pressed="false">💼 고용</button>
+                  <button type="button" class="sc3d-infra-pill" data-infra="lifestyle" aria-pressed="false">🛍️ 만세구 생활·상업</button>
                   <button type="button" class="sc3d-infra-pill" data-infra="cities" aria-pressed="false">🏘️ 주변도시</button>
                 </div>
               </div>
@@ -441,6 +465,8 @@
               <span data-leg="hub"><i style="background:#fb923c"></i>산업·물류 허브</span>
               <span data-leg="culture"><i style="background:#f472b6"></i>복합문화·해양관광</span>
               <span data-leg="gtx"><i style="background:#22d3ee"></i>광역급행철도</span>
+              <span data-leg="lifestyle"><i style="background:#ff9ecb"></i>만세구 생활·상업(쇼핑·호텔·병원·마트)</span>
+              <span data-leg="auto"><i style="background:#5ff2c8"></i>기아 오토랜드·물류 회랑</span>
             </div>
           </div>
         </div>
@@ -535,7 +561,7 @@
 }
 </script>
 <script src="../assets/js/main.js?v=20270101s"></script>
-<script src="../assets/js/simulator.js?v=20270101b" defer></script>
-<script type="module" src="../assets/js/simulator-3d.js?v=20270101b"></script>
+<script src="../assets/js/simulator.js?v=20270101t" defer></script>
+<script type="module" src="../assets/js/simulator-3d.js?v=20270101t"></script>
 </body>
 </html>

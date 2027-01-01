@@ -820,6 +820,74 @@
   min-width: 0;
 }
 
+/* 전/후 비교 토글 — 오늘의 만세구 2027 ↔ 공항 완성 만세구(가상) */
+.sc-compare {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px 10px;
+  border-radius: 16px;
+  border: 1px solid rgba(125, 211, 252, .34);
+  background: linear-gradient(120deg, rgba(22, 54, 94, .82), rgba(32, 58, 96, .48));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .03), 0 10px 24px rgba(0, 0, 0, .22);
+}
+.sc-compare-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: .68rem;
+  font-weight: 800;
+  color: #f3d78a;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.sc-compare-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  background: rgba(255, 255, 255, .05);
+  color: rgba(255, 255, 255, .88);
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+  line-height: 1.2;
+  transition: background .22s, border-color .22s, box-shadow .22s, transform .15s, color .22s;
+}
+.sc-compare-btn:hover { border-color: rgba(243, 215, 138, .6); background: rgba(243, 215, 138, .1); color: #fff; }
+.sc-compare-btn:active { transform: scale(.98); }
+.sc-compare-btn:focus-visible { outline: 2px solid #f3d78a; outline-offset: 1px; }
+.sc-compare-ico { font-size: 1.05rem; line-height: 1; }
+.sc-compare-txt { display: flex; flex-direction: column; gap: 1px; }
+.sc-compare-btn strong { font-size: .78rem; font-weight: 800; letter-spacing: -.01em; }
+.sc-compare-btn small { font-size: .6rem; font-weight: 600; opacity: .72; }
+.sc-compare-btn[aria-pressed="true"] {
+  background: linear-gradient(135deg, #f2da97 0%, #c8a24a 100%);
+  border-color: #f3dfa6;
+  color: #081b36;
+  box-shadow: 0 6px 16px rgba(200, 162, 74, .32);
+}
+.sc-compare-btn[aria-pressed="true"] small { opacity: .78; }
+.sc-compare-btn.is-after[aria-pressed="true"] {
+  background: linear-gradient(135deg, #9fe7ff 0%, #3aa9e8 100%);
+  border-color: #c4efff;
+  color: #04203b;
+  box-shadow: 0 6px 18px rgba(58, 169, 232, .36);
+}
+.sc-compare-arrow { color: #f3d78a; font-weight: 800; font-size: .95rem; opacity: .9; }
+@media (max-width: 560px) {
+  .sc-compare { gap: 5px; padding: 7px 8px; }
+  .sc-compare-tag { width: 100%; }
+  .sc-compare-btn { flex: 1 1 0; min-width: 0; padding: 6px 8px; gap: 5px; }
+  .sc-compare-btn strong { font-size: .71rem; }
+  .sc-compare-btn small { font-size: .55rem; }
+  .sc-compare-arrow { display: none; }
+}
+
 /* 단계 버튼 */
 .sc-phases {
   display: grid;
@@ -1036,6 +1104,54 @@
   white-space: nowrap;
   line-height: 1.5;
 }
+.sc-map-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.sc-phase-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 11px;
+  border-radius: 100px;
+  border: 1px solid rgba(125, 211, 252, .55);
+  background: linear-gradient(135deg, rgba(56, 189, 248, .22), rgba(243, 215, 138, .22));
+  color: #eaf7ff;
+  font-family: inherit;
+  font-size: .66rem;
+  font-weight: 800;
+  white-space: nowrap;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, transform .15s, box-shadow .2s;
+  box-shadow: 0 0 14px rgba(56, 189, 248, .32);
+}
+.sc-phase-toggle:hover { border-color: #f3d78a; background: linear-gradient(135deg, rgba(56, 189, 248, .34), rgba(243, 215, 138, .34)); transform: translateY(-1px); }
+.sc-phase-toggle:active { transform: scale(.97); }
+.sc-phase-toggle:focus-visible { outline: 2px solid #f3d78a; outline-offset: 1px; }
+.sc-phase-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 100px;
+  border: 1px solid rgba(125, 211, 252, .5);
+  background: linear-gradient(135deg, rgba(56, 189, 248, .18), rgba(243, 215, 138, .18));
+  color: #d7f1ff;
+  font-size: .66rem;
+  font-weight: 700;
+  white-space: nowrap;
+  line-height: 1.5;
+  box-shadow: 0 0 0 1px rgba(125, 211, 252, .08), 0 0 16px rgba(56, 189, 248, .35);
+  animation: scPhaseHintGlow 2.8s ease-in-out infinite;
+}
+@keyframes scPhaseHintGlow {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(125, 211, 252, .08), 0 0 10px rgba(56, 189, 248, .22); }
+  50% { box-shadow: 0 0 0 1px rgba(125, 211, 252, .2), 0 0 20px rgba(56, 189, 248, .55); }
+}
 .sc-svg {
   display: block;
   width: 100%;
@@ -1136,16 +1252,16 @@
 .sc-toggles {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 8px;
+  gap: 6px;
 }
 .sc-toggle {
   --chip-c: #c8a24a;
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-height: 56px;
-  padding: 8px 10px;
-  border-radius: 14px;
+  gap: 6px;
+  min-height: 48px;
+  padding: 6px 8px;
+  border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, .13);
   background: rgba(255, 255, 255, .04);
   color: rgba(255, 255, 255, .84);
@@ -1160,33 +1276,41 @@
 .sc-toggle[data-chip="hub"] { --chip-c: #fb923c; }
 .sc-toggle[data-chip="culture"] { --chip-c: #f472b6; }
 .sc-toggle[data-chip="gtx"] { --chip-c: #22d3ee; }
+.sc-toggle[data-chip="mall"] { --chip-c: #ff9ecb; }
+.sc-toggle[data-chip="hotel"] { --chip-c: #f3d78a; }
+.sc-toggle[data-chip="hospital"] { --chip-c: #5eead4; }
+.sc-toggle[data-chip="mart"] { --chip-c: #fdba74; }
+.sc-toggle[data-chip="edu"] { --chip-c: #7dd3fc; }
+.sc-toggle[data-chip="auto"] { --chip-c: #5ff2c8; }
+.sc-toggle[data-chip="cargohub"] { --chip-c: #93c5fd; }
+.sc-toggle[data-chip="global"] { --chip-c: #c4b5fd; }
 .sc-toggle:hover { border-color: rgba(200, 162, 74, .5); background: rgba(255, 255, 255, .07); }
 .sc-toggle:active { transform: scale(.985); }
 .sc-toggle-ico {
   flex: none;
-  width: 32px; height: 32px;
+  width: 26px; height: 26px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
+  border-radius: 8px;
   background: rgba(255, 255, 255, .07);
-  font-size: 1.1rem;
+  font-size: .95rem;
   line-height: 1;
 }
-.sc-toggle-txt { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
-.sc-toggle-txt strong { font-size: .8rem; font-weight: 700; color: #fff; }
-.sc-toggle-txt small { font-size: .65rem; font-weight: 500; color: rgba(255, 255, 255, .5); }
+.sc-toggle-txt { display: flex; flex-direction: column; min-width: 0; gap: 1px; flex: 1 1 auto; }
+.sc-toggle-txt strong { font-size: .73rem; font-weight: 700; color: #fff; line-height: 1.25; word-break: keep-all; }
+.sc-toggle-txt small { font-size: .57rem; font-weight: 500; color: rgba(255, 255, 255, .5); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sc-toggle-mark {
   flex: none;
   margin-left: auto;
-  width: 22px; height: 22px;
+  width: 18px; height: 18px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border: 1px solid rgba(255, 255, 255, .24);
   color: rgba(255, 255, 255, .7);
-  font-size: .78rem;
+  font-size: .64rem;
   font-weight: 800;
   line-height: 1;
   transition: background .2s, color .2s, border-color .2s;
@@ -1423,7 +1547,7 @@
 }
 
 @media (min-width: 760px) {
-  .sc-phases { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .sc-phases { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .sc-phase { padding: 10px 12px 10px 48px; min-height: 78px; }
   .sc-phase-num { left: 13px; width: 26px; height: 26px; font-size: .78rem; }
   .sc-phase-name { font-size: .9rem; }
@@ -1460,6 +1584,13 @@
     gap: 20px;
     align-items: start;
   }
+}
+@media (min-width: 1120px) {
+  .sc-phases { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .sc-phase { padding: 9px 8px 9px 36px; min-height: 80px; }
+  .sc-phase-num { left: 7px; width: 23px; height: 23px; font-size: .7rem; }
+  .sc-phase-name { font-size: .8rem; }
+  .sc-phase-sub { font-size: .59rem; }
 }
 
 @media (max-width: 959px) {
@@ -1694,6 +1825,61 @@
 .sc3d-label.is-feature.is-selected .sc3d-label-inner { background: linear-gradient(135deg, #e9cf8c, #c8a24a); border-color: #f5e6c6; }
 .sc3d-label.is-feature.is-selected .sc3d-label-txt { color: #081b36; }
 .sc3d-label.is-feature.is-selected .sc3d-label-dot { background: #081b36; box-shadow: none; }
+/* 화성특례시 4개 구(만세·효행·병점·동탄) + 기아 오토랜드 구역 라벨 */
+.sc3d-label.is-district {
+  transform: translate(-50%, -100%);
+  z-index: 5;
+  white-space: normal;
+}
+.sc3d-label.is-district .sc3d-label-inner {
+  flex-wrap: wrap;
+  max-width: 176px;
+  padding: 4px 9px 4px 7px;
+  border-radius: 11px;
+  border: 1px dashed rgba(243, 215, 138, .78);
+  background: rgba(8, 27, 54, .86);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .35), 0 0 0 3px rgba(243, 215, 138, .08);
+  pointer-events: auto;
+  cursor: pointer;
+}
+.sc3d-label.is-district .sc3d-label-txt {
+  font-size: .66rem;
+  font-weight: 800;
+  color: #f7e3ae;
+  letter-spacing: -.01em;
+}
+.sc3d-label.is-district .sc3d-label-inner small {
+  display: block;
+  width: 100%;
+  padding-left: 2px;
+  font-size: .5rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, .66);
+}
+.sc3d-label.is-district.is-manse .sc3d-label-inner {
+  border-style: solid;
+  border-color: rgba(243, 215, 138, .95);
+  background: linear-gradient(135deg, rgba(32, 62, 102, .95), rgba(20, 38, 66, .95));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .42), 0 0 16px rgba(243, 215, 138, .35);
+}
+.sc3d-label.is-district.is-manse .sc3d-label-txt { color: #ffe9b3; font-size: .74rem; }
+.sc3d-label.is-district.is-auto .sc3d-label-inner {
+  border-style: solid;
+  border-color: rgba(95, 242, 200, .78);
+  background: rgba(7, 30, 38, .92);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .35), 0 0 12px rgba(95, 242, 200, .3);
+}
+.sc3d-label.is-district.is-auto .sc3d-label-txt { color: #a8ffe6; }
+.sc3d-label.is-district:hover .sc3d-label-inner,
+.sc3d-label.is-district:focus-visible .sc3d-label-inner { background: rgba(26, 60, 104, .98); border-color: #f3d78a; }
+.sc3d-label.is-district.is-selected .sc3d-label-inner { background: linear-gradient(135deg, #e9cf8c, #c8a24a); border-color: #f5e6c6; }
+.sc3d-label.is-district.is-selected .sc3d-label-txt,
+.sc3d-label.is-district.is-selected .sc3d-label-inner small { color: #081b36; }
+/* 전체 조망(축소 상태)에서는 구 라벨을 한 줄 컴팩트 칩으로 */
+.sc3d-wrap:not(.zoomed) .sc3d-label.is-district .sc3d-label-inner { padding: 3px 8px 3px 6px; }
+.sc3d-wrap:not(.zoomed) .sc3d-label.is-district .sc3d-label-inner small { display: none; }
+.sc3d-wrap:not(.zoomed) .sc3d-label.is-district .sc3d-label-txt { font-size: .6rem; }
+.sc3d-wrap:not(.zoomed) .sc3d-label.is-district.is-manse .sc3d-label-txt { font-size: .66rem; }
 .sc3d-wrap.zoomed .sc3d-label.is-feature:not(.is-off) { opacity: 1; visibility: visible; }
 .sc3d-label.is-off { opacity: 0 !important; pointer-events: none !important; }
 .sc3d-wrap:not(.zoomed) .sc3d-label.is-feature { opacity: 0; visibility: hidden; }
@@ -2027,6 +2213,9 @@
   -ms-overflow-style: none;
 }
 .sc3d-infra-scroll::-webkit-scrollbar { display: none; }
+@media (min-width: 560px) {
+  .sc3d-infra-scroll { flex-wrap: wrap; overflow-x: visible; row-gap: 4px; }
+}
 .sc3d-infra-pill {
   flex: none;
   display: inline-flex;
@@ -2117,10 +2306,21 @@
   .sc3d-hint { font-size: .5rem; }
   .sc3d-arc-legend { display: none; }
 }
+@media (max-width: 800px) {
+  .sc-map-badges { justify-content: flex-start; }
+  .sc-phase-hint { font-size: .6rem; padding: 3px 9px; white-space: normal; text-align: left; line-height: 1.4; }
+  .sc3d-label.is-district .sc3d-label-inner { max-width: 132px; padding: 3px 7px; }
+  .sc3d-label.is-district .sc3d-label-txt { font-size: .58rem; }
+  .sc3d-label.is-district .sc3d-label-inner small { font-size: .46rem; }
+}
+@media (max-width: 600px) {
+  .sc3d-wrap:not(.zoomed) .sc3d-label.is-district:not(.is-manse):not(.is-auto) { display: none; }
+  .sc-phase-toggle { font-size: .6rem; padding: 3px 9px; }
+}
 @media (max-width: 400px) {
   .sc-map-title .sc-map-sub { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sc3d-label, .sc3d-card, .sc3d-loading, .sc3d-pill, .sc3d-infra-pill, .sc3d-card-btn { transition: none !important; }
-  .sc3d-label.is-hero .sc3d-label-dot, .sc3d-infra-dot, .sc3d-spinner { animation: none !important; }
+  .sc3d-label.is-hero .sc3d-label-dot, .sc3d-infra-dot, .sc3d-spinner, .sc-phase-hint { animation: none !important; }
 }

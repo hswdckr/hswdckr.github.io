@@ -38,7 +38,8 @@
       else pendingState = { phase: phase, toggles: toggles };
     },
     setMood: function (name) { if (engine) engine.setMood(name); },
-    focusLandmark: function (id) { if (engine) engine.focusLandmark(id); }
+    focusLandmark: function (id) { if (engine) engine.focusLandmark(id); },
+    getState: function () { return engine && engine.getState ? engine.getState() : null; }
   };
   window.HwaseongSim3D = API;
 
@@ -174,7 +175,7 @@
       throw new Error('WebGLRenderer creation failed');
     }
     if (!renderer || !renderer.getContext()) throw new Error('WebGL context unavailable');
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -222,8 +223,8 @@
     const arcPulses = [];
     const labelDefs = [];
     const markerDefs = [];
-    const activeMap = { rail: false, airport: false, skyline: false, eco: false, hub: false, culture: false, gtx: false, edu: false, global: false, jobs: false };
-    const featureLevel = { rail: 0, airport: 0, skyline: 0, eco: 0, hub: 0, culture: 0, gtx: 0, edu: 0, global: 0, jobs: 0 };
+    const activeMap = { rail: false, airport: false, construction: false, open: false, skyline: false, eco: false, hub: false, culture: false, gtx: false, edu: false, global: false, jobs: false, mall: false, hotel: false, hospital: false, mart: false, auto: false, cargohub: false, lifeCommon: false, hubArea: false };
+    const featureLevel = { rail: 0, airport: 0, construction: 0, open: 0, skyline: 0, eco: 0, hub: 0, culture: 0, gtx: 0, edu: 0, global: 0, jobs: 0, mall: 0, hotel: 0, hospital: 0, mart: 0, auto: 0, cargohub: 0, lifeCommon: 0, hubArea: 0 };
     const trafficState = { level: 0.1, target: 0.1 };
 
     function registerGlow(mat, day, sunset, night) {
@@ -350,11 +351,10 @@
       parent.add(m);
       return m;
     }
+    const PROXY_MAT = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, depthTest: false, transparent: true, opacity: 0 });
     function addProxy(parent, sx, sy, sz, x, y, z, landmark, feature, opts) {
       opts = opts || {};
-      const geo = new THREE.BoxGeometry(1, 1, 1);
-      const mat = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, depthTest: false, transparent: true, opacity: 0 });
-      const m = new THREE.Mesh(geo, mat);
+      const m = new THREE.Mesh(BOX, PROXY_MAT);
       m.scale.set(sx, sy, sz);
       m.position.set(x, y, z);
       if (opts.rotY) m.rotation.y = opts.rotY;
@@ -769,7 +769,7 @@
 
     const sun = new THREE.DirectionalLight(0xfff4dd, 2.6);
     sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.mapSize.set(1024, 1024);
     sun.shadow.camera.left = -4.6;
     sun.shadow.camera.right = 4.6;
     sun.shadow.camera.top = 4.2;
@@ -1038,7 +1038,7 @@
     // 화옹지구 집중 조망 프레임 (실제 지도 위 점선 사각형)
     (function focusFrame() {
       const x0 = H_POS.x - 5.42 * LOCAL_S - 0.22, x1 = H_POS.x + 6.46 * LOCAL_S + 0.22;
-      const z0 = H_POS.z - 5.08 * LOCAL_S - 0.22, z1 = H_POS.z + 4.25 * LOCAL_S + 0.22;
+      const z0 = H_POS.z - 5.08 * LOCAL_S - 0.22, z1 = H_POS.z + 6.95 * LOCAL_S + 0.22;
       const pts = [
         new THREE.Vector3(x0, 0.07, z0), new THREE.Vector3(x1, 0.07, z0),
         new THREE.Vector3(x1, 0.07, z1), new THREE.Vector3(x0, 0.07, z1),
@@ -1068,14 +1068,14 @@
     const landSideMat = std(0x3a322b, 0.94, 0.02);
     (function buildLand() {
       const sh = new THREE.Shape();
-      const zMin = -5.0, zMax = 4.15, steps = 48, xEast = 6.32;
+      const zMin = -5.0, zMax = 6.8, steps = 64, xEast = 6.32;
       // shape y = -zWorld (ExtrudeGeometry rotateX(-PI/2) 후 z = -y)
       sh.moveTo(shoreX(zMin), -zMin);
       for (let i = 1; i <= steps; i++) {
         const z = zMin + (zMax - zMin) * i / steps;
         sh.lineTo(shoreX(z), -z);
       }
-      sh.lineTo(xEast, -4.15);
+      sh.lineTo(xEast, -zMax);
       sh.lineTo(xEast, 5.0);
       sh.closePath();
       const geo = new THREE.ExtrudeGeometry(sh, {
@@ -1092,7 +1092,7 @@
 
     // 모래 해변 리본 & 포말 라인
     function buildShoreRibbons() {
-      const zMin = -5.0, zMax = 4.15, N = 74;
+      const zMin = -5.0, zMax = 6.8, N = 104;
       const sandPos = [], sandUv = [], foamPos = [], foamUv = [];
       for (let i = 0; i <= N; i++) {
         const t = i / N;
@@ -1686,7 +1686,7 @@
       const pad = new THREE.Mesh(new THREE.PlaneGeometry(2.18, 1.24), padMat);
       pad.rotation.x = -Math.PI / 2; pad.position.set(3.93, 0.015, -0.885);
       g.add(pad);
-      registerFade(pad, 'hub', 0.02, 0.9);
+      registerFade(pad, 'hubArea', 0.02, 0.9);
 
       // Fab A
       const fabA = new THREE.Group(); fabA.position.set(3.32, 0, -1.12); g.add(fabA);
@@ -1729,7 +1729,15 @@
         tooth.castShadow = true; hangar.add(tooth);
         addBox(hangar, 0.012, 0.075, 0.23, MAT.hubGlass, -0.27 + i * 0.16 + 0.01, 0.205, 0, { cast: false, receive: false, rot: [0, 0, -0.55] });
       }
-      registerGrow(hangar, 'hub', 0.1, 'y');
+      registerGrow(hangar, 'cargohub', 0.06, 'y');
+
+      // cold-chain cargo annex (동북아 항공물류센터 — 콜드체인 창고)
+      const cold = new THREE.Group(); cold.position.set(3.86, 0, -0.62); g.add(cold);
+      addBox(cold, 0.2, 0.19, 0.27, MAT.hubWhite, 0, 0.095, 0, { cast: true });
+      addBox(cold, 0.205, 0.055, 0.275, std(0x3fa9d8, 0.4, 0.25, { emissive: 0x2a8fc4, emissiveIntensity: 0.25 }), 0, 0.15, 0, { cast: false, receive: false });
+      addBox(cold, 0.14, 0.05, 0.012, std(0xc8f2ff, 0.3, 0.15, { emissive: 0xbdefff, emissiveIntensity: 0.5 }), 0, 0.085, 0.138, { cast: false, receive: false });
+      addCyl(cold, 0.03, 0.03, 0.1, MAT.steel, -0.05, 0.21, -0.06, 8, { cast: false });
+      registerGrow(cold, 'cargohub', 0.11, 'y');
 
       // container yard (InstancedMesh boxes)
       const yard = new THREE.Group(); yard.position.set(4.72, 0, -0.62); g.add(yard);
@@ -1761,7 +1769,7 @@
       if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
       inst.castShadow = true; inst.receiveShadow = true;
       yard.add(inst);
-      registerGrow(yard, 'hub', 0.16, 'y');
+      registerGrow(yard, 'cargohub', 0.12, 'y');
 
       // amber cargo shuttles
       for (let i = 0; i < 2; i++) {
@@ -1772,7 +1780,7 @@
         light.position.set(0, 0.06, 0); sh.add(light);
         sh.position.set(3.55 + i * 0.55, 0.03, -0.42);
         g.add(sh);
-        shuttles.push({ obj: sh, x0: 3.52, x1: 4.78, z: -0.42, speed: 0.38, phase: i * 0.5, dir: i === 0 ? 1 : -1, baseY: 0.03, feature: 'hub' });
+        shuttles.push({ obj: sh, x0: 3.52, x1: 4.78, z: -0.42, speed: 0.38, phase: i * 0.5, dir: i === 0 ? 1 : -1, baseY: 0.03, feature: 'cargohub' });
       }
     })();
 
@@ -2225,11 +2233,60 @@
         ac.rotation.y = Math.PI;
         wrap.add(ac);
         airportGroup.add(wrap);
-        registerGrow(wrap, 'airport', 0.48 + i * 0.06, 'y');
+        registerGrow(wrap, 'open', 0.08 + i * 0.06, 'y');
       });
 
       // 6) runway lights & approach strobes
       buildAirportLights();
+
+      // 7) 건설 현장 장비 (2단계 착공 ~ 3단계 개항 전까지)
+      const site = new THREE.Group();
+      airportGroup.add(site);
+      airportGroup.userData.cranes = [];
+      const craneYellow = std(0xf0b429, 0.5, 0.25, { emissive: 0x9a6a10, emissiveIntensity: 0.15 });
+      const mastMat = std(0xd8dde4, 0.5, 0.3);
+      function addCrane(x, z, h, jibLen, phase) {
+        const grp = new THREE.Group(); grp.position.set(x, 0, z); site.add(grp);
+        addBox(grp, 0.045, h, 0.045, craneYellow, 0, h / 2, 0, { cast: false, receive: false });
+        const jib = new THREE.Group(); jib.position.y = h; grp.add(jib);
+        addBox(jib, jibLen, 0.035, 0.035, craneYellow, jibLen * 0.35, 0, 0, { cast: false, receive: false });
+        addBox(jib, jibLen * 0.3, 0.05, 0.05, mastMat, -jibLen * 0.2, 0, 0, { cast: false, receive: false });
+        addBox(jib, 0.02, 0.3, 0.02, mastMat, jibLen * 0.72, -0.15, 0, { cast: false, receive: false });
+        addBox(jib, 0.05, 0.07, 0.05, MAT.roofWhite, 0, 0.06, 0, { cast: false, receive: false });
+        const bl = makeGlowSprite(0xff9a3c, 0.14, 0.9); bl.position.set(jibLen * 0.7, 0.05, 0); jib.add(bl);
+        blinkers.push({ mat: bl.material, phase: phase, speed: 2.0, base: 0.9 });
+        airportGroup.userData.cranes.push({ jib: jib, speed: 0.22 + phase * 0.05, phase: phase });
+      }
+      addCrane(1.55, 0.9, 0.78, 0.55, 0.0);
+      addCrane(3.45, 0.78, 0.92, 0.62, 1.3);
+      addCrane(4.15, 3.0, 0.62, 0.46, 2.1);
+      // 터미널 골조 스캐폴딩
+      for (let i = 0; i < 5; i++) {
+        const fx = 1.55 + i * 0.56;
+        addBox(site, 0.028, 0.46, 0.028, mastMat, fx, 0.23, 1.14, { cast: false, receive: false });
+        addBox(site, 0.028, 0.46, 0.028, mastMat, fx, 0.23, 0.72, { cast: false, receive: false });
+        addBox(site, 0.56, 0.024, 0.024, craneYellow, fx + 0.28, 0.45, 1.14, { cast: false, receive: false });
+      }
+      // 안전펜스 포스트
+      const fGeo = new THREE.BoxGeometry(0.02, 0.09, 0.02);
+      const fMat = std(0xf97316, 0.6, 0.1);
+      const fence = new THREE.InstancedMesh(fGeo, fMat, 26);
+      const fDummy = new THREE.Object3D();
+      let fi = 0;
+      for (let i = 0; i < 14; i++) { fDummy.position.set(1.05 + i * 0.28, 0.05, 3.9); fDummy.updateMatrix(); fence.setMatrixAt(fi++, fDummy.matrix); }
+      for (let i = 0; i < 5; i++) { fDummy.position.set(1.02, 0.05, 0.7 + i * 0.62); fDummy.updateMatrix(); fence.setMatrixAt(fi++, fDummy.matrix); }
+      for (let i = 0; i < 5; i++) { fDummy.position.set(4.95, 0.05, 0.7 + i * 0.62); fDummy.updateMatrix(); fence.setMatrixAt(fi++, fDummy.matrix); }
+      fence.count = fi; fence.instanceMatrix.needsUpdate = true;
+      site.add(fence);
+      // 토사 더미·현장 사무소
+      const earthMat = std(0x6b5a45, 0.95, 0.0);
+      [[1.2, 1.5, 0.3, 0.1, 0.22], [5.35, 2.4, 0.26, 0.09, 0.2], [3.0, 0.6, 0.24, 0.08, 0.2]].forEach(function (m) {
+        const mm = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 6), earthMat);
+        mm.scale.set(m[2], m[3], m[4]); mm.position.set(m[0], 0.03, m[1]); site.add(mm);
+      });
+      addBox(site, 0.36, 0.12, 0.16, MAT.white, 0.75, 0.08, 0.86, { cast: false, receive: false });
+      addBox(site, 0.3, 0.1, 0.15, MAT.roofWhite, 5.25, 0.07, 0.78, { cast: false, receive: false });
+      registerGrow(site, 'construction', 0.05, 'y');
     })();
     // 항공기 모델 (nose +Z, wings X)
     function createAircraft(scale, withLights) {
@@ -2246,6 +2303,9 @@
       tailCone.rotation.x = -Math.PI / 2; tailCone.position.set(0, 0.015, -0.57); tailCone.castShadow = true; grp.add(tailCone);
       // cockpit window
       addBox(grp, 0.09, 0.035, 0.07, darkMat, 0, 0.06, 0.46, { cast: false });
+      // passenger window strips (warm glow at dusk/night)
+      addBox(grp, 0.012, 0.028, 0.62, warmWinMat, -0.084, 0.02, 0.0, { cast: false, receive: false });
+      addBox(grp, 0.012, 0.028, 0.62, warmWinMat, 0.084, 0.02, 0.0, { cast: false, receive: false });
       // wing (swept) via ExtrudeGeometry? Use tapered boxes angled
       const wingMat = bodyMat;
       const wL = new THREE.Mesh(BOX, wingMat);
@@ -2278,59 +2338,100 @@
     // 비행기 나브등 & 항적
     function createFlyingAircraft() {
       const holder = new THREE.Group();
-      const ac = createAircraft(0.72, false);
+      const ac = createAircraft(1.0, false);
+      ac.traverse(function (o) { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });
       holder.add(ac);
       const lights = [];
-      // red left, green right, white tail (wingtip local +/-0.43,0,0.02)
-      const lRed = makeGlowSprite(0xff4b4b, 0.14, 0.9); lRed.position.set(-0.42, 0.01, 0.04); holder.add(lRed); lights.push(lRed);
-      const lGreen = makeGlowSprite(0x4dff88, 0.14, 0.9); lGreen.position.set(0.42, 0.01, 0.04); holder.add(lGreen); lights.push(lGreen);
-      const lTail = makeGlowSprite(0xffffff, 0.11, 0.85); lTail.position.set(0, 0.1, -0.56); holder.add(lTail); lights.push(lTail);
-      const lNose = makeGlowSprite(0xfff3c4, 0.17, 0.75); lNose.position.set(0, 0.0, 0.56); holder.add(lNose); lights.push(lNose);
-      return { holder: holder, lights: lights };
+      // red left, green right, white tail, nose landing light
+      const lRed = makeGlowSprite(0xff4b4b, 0.2, 0.95); lRed.position.set(-0.58, 0.02, 0.04); holder.add(lRed); lights.push(lRed);
+      const lGreen = makeGlowSprite(0x4dff88, 0.2, 0.95); lGreen.position.set(0.58, 0.02, 0.04); holder.add(lGreen); lights.push(lGreen);
+      const lTail = makeGlowSprite(0xffffff, 0.16, 0.9); lTail.position.set(0, 0.15, -0.58); holder.add(lTail); lights.push(lTail);
+      const lNose = makeGlowSprite(0xfff3c4, 0.23, 0.85); lNose.position.set(0, 0.0, 0.6); holder.add(lNose); lights.push(lNose);
+      // white anti-collision strobe (fast blink)
+      const lStrobe = makeGlowSprite(0xffffff, 0.26, 0.0); lStrobe.position.set(0, 0.14, -0.5); holder.add(lStrobe);
+      // landing light cone (visible on approach)
+      const beamMat = new THREE.MeshBasicMaterial({ color: 0xfff0bf, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+      const beam = new THREE.Mesh(new THREE.ConeGeometry(0.26, 1.18, 14, 1, true), beamMat);
+      beam.rotation.x = -Math.PI / 2;
+      beam.position.set(0, -0.04, 0.56 + 0.59);
+      beam.visible = false;
+      holder.add(beam);
+      return { holder: holder, lights: lights, strobe: lStrobe, beam: beam, beamMat: beamMat };
     }
-    // 항적 라인 (vertex color fade, additive)
-    const TRAIL_N = 24;
+    // 대형 항적 리본 (흰 연기 궤적, additive fade)
+    const TRAIL_N = 30;
     function createTrail() {
-      const pos = new Float32Array(TRAIL_N * 3);
-      const col = new Float32Array(TRAIL_N * 3);
+      const pos = new Float32Array(TRAIL_N * 2 * 3);
+      const col = new Float32Array(TRAIL_N * 2 * 3);
       for (let i = 0; i < TRAIL_N; i++) {
         const f = 1 - i / (TRAIL_N - 1);
-        const b = f * f;
-        col[i * 3] = b; col[i * 3 + 1] = b; col[i * 3 + 2] = b;
+        const b = Math.pow(f, 1.35);
+        for (let s = 0; s < 2; s++) {
+          const o = (i * 2 + s) * 3;
+          col[o] = b; col[o + 1] = b; col[o + 2] = b;
+        }
+      }
+      const idx = [];
+      for (let i = 0; i < TRAIL_N - 1; i++) {
+        const a = i * 2, b = a + 1, c = a + 2, d = a + 3;
+        idx.push(a, c, b, b, c, d);
       }
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
       geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-      const mat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
-      trailMats.push(mat);
-      const line = new THREE.Line(geo, mat);
-      line.frustumCulled = false;
-      line.renderOrder = 5;
-      line.visible = false;
-      localRoot.add(line);
-      return line;
+      geo.setIndex(idx);
+      const mat = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+      const ribbon = new THREE.Mesh(geo, mat);
+      ribbon.frustumCulled = false;
+      ribbon.renderOrder = 5;
+      ribbon.visible = false;
+      localRoot.add(ribbon);
+      return ribbon;
+    }
+    // 곡선 표본(매 프레임 getPointAt 호출 제거 — 성능 최적화)
+    function sampleCurve(curve, N) {
+      const pts = [], tans = [];
+      for (let i = 0; i < N; i++) {
+        const u = i / (N - 1);
+        pts.push(curve.getPointAt(u));
+        tans.push(curve.getTangentAt(u).normalize());
+      }
+      return { pts: pts, tans: tans, N: N };
+    }
+    const _sp = new THREE.Vector3();
+    const _st = new THREE.Vector3();
+    function sampleAt(s, u) {
+      const f = clamp(u, 0, 1) * (s.N - 1);
+      const i0 = Math.floor(f), i1 = Math.min(s.N - 1, i0 + 1), fr = f - i0;
+      _sp.copy(s.pts[i0]).lerp(s.pts[i1], fr);
+      _st.copy(s.tans[i0]).lerp(s.tans[i1], fr).normalize();
+      return _sp;
     }
 
-    // 비행 경로 & 스케줄
+    // 비행 경로 & 스케줄 (이륙 3대 + 착륙 3대 = 항상 최소 2대 이상 공중 비행)
     (function setupFlights() {
       function v3(x, y, z) { return new THREE.Vector3(x, y, z); }
       const depPts = [
         v3(0.85, 0.18, 2.02), v3(2.4, 0.17, 2.02), v3(4.05, 0.17, 2.02), v3(4.95, 0.23, 2.02),
-        v3(6.35, 0.75, 2.0), v3(8.15, 1.9, 1.2), v3(9.5, 3.2, -1.4), v3(8.2, 4.45, -4.8),
-        v3(5.2, 5.25, -7.9), v3(1.0, 5.8, -10.6)
+        v3(6.35, 0.8, 2.0), v3(8.15, 2.15, 1.2), v3(9.5, 3.6, -1.4), v3(8.2, 4.85, -4.8),
+        v3(5.2, 5.55, -7.9), v3(1.0, 6.0, -10.6)
       ];
       const arrPts = [
-        v3(11.8, 2.9, 4.45), v3(8.8, 1.6, 3.82), v3(6.5, 0.74, 3.44), v3(4.75, 0.25, 3.32),
+        v3(12.2, 4.1, 4.9), v3(9.0, 2.15, 3.95), v3(6.5, 0.85, 3.46), v3(4.75, 0.27, 3.32),
         v3(3.2, 0.18, 3.32), v3(1.7, 0.18, 3.32), v3(1.15, 0.17, 3.12), v3(1.06, 0.16, 2.7),
         v3(1.35, 0.16, 2.28), v3(2.0, 0.16, 2.08)
       ];
       const depCurve = new THREE.CatmullRomCurve3(depPts, false, 'centripetal');
       const arrCurve = new THREE.CatmullRomCurve3(arrPts, false, 'centripetal');
+      const depSamples = sampleCurve(depCurve, 160);
+      const arrSamples = sampleCurve(arrCurve, 160);
       const defs = [
-        { curve: depCurve, dur: 14.0, offset: 0.0, scale: 0.68 },
-        { curve: depCurve, dur: 14.0, offset: 7.0, scale: 0.68 },
-        { curve: arrCurve, dur: 13.5, offset: 3.2, scale: 0.68 },
-        { curve: arrCurve, dur: 13.5, offset: 9.9, scale: 0.68 }
+        { curve: depCurve, samples: depSamples, dur: 15.0, offset: 0.0, scale: 0.78, arrival: false },
+        { curve: depCurve, samples: depSamples, dur: 15.0, offset: 5.0, scale: 0.78, arrival: false },
+        { curve: depCurve, samples: depSamples, dur: 15.0, offset: 10.0, scale: 0.78, arrival: false },
+        { curve: arrCurve, samples: arrSamples, dur: 14.0, offset: 2.0, scale: 0.78, arrival: true },
+        { curve: arrCurve, samples: arrSamples, dur: 14.0, offset: 6.7, scale: 0.78, arrival: true },
+        { curve: arrCurve, samples: arrSamples, dur: 14.0, offset: 11.3, scale: 0.78, arrival: true }
       ];
       defs.forEach(function (d, idx) {
         const ac = createFlyingAircraft();
@@ -2338,9 +2439,10 @@
         const trail = createTrail();
         const len = d.curve.getLength();
         flights.push({
-          holder: ac.holder, lights: ac.lights, trail: trail, trailArr: trail.geometry.attributes.position.array,
-          curve: d.curve, length: len, dur: d.dur, offset: d.offset, scale: d.scale,
-          staticP: [0.33, 0.64, 0.26, 0.79][idx],
+          holder: ac.holder, lights: ac.lights, strobe: ac.strobe, beam: ac.beam, beamMat: ac.beamMat,
+          trail: trail, trailArr: trail.geometry.attributes.position.array,
+          curve: d.curve, samples: d.samples, length: len, dur: d.dur, offset: d.offset, scale: d.scale, arrival: d.arrival,
+          staticP: [0.33, 0.66, 0.86, 0.26, 0.6, 0.9][idx],
           visible: false
         });
       });
@@ -2705,6 +2807,273 @@
     })();
 
     /* ═════════════════════════════════════════════════════════════════
+       FEATURE : 국제공항 생활·상업 지구 (lifestyle) — 2단계+
+       국제 쇼핑몰 · 특급 호텔 · 국제의료센터 · 대형마트 · 수변 휴식광장
+       (모두 개념·추정 시뮬레이션. 특정 브랜드 입점 계약을 의미하지 않음)
+       ═════════════════════════════════════════════════════════════════ */
+    const lifestyleAnim = { buses: [], busCurve: null, busLen: 0, walkers: null, walkerData: [], fountains: [] };
+    (function buildLifestyleDistrict() {
+      const g = new THREE.Group();
+      localRoot.add(g);
+
+      // ── 재질 ──
+      const mallGlassMat = makeGlassMaterial(131, '#4c94b8', '#173e60', 'rgba(255,224,170,.92)');
+      const mallSkyMat = registerGlow(new THREE.MeshStandardMaterial({
+        color: 0x8fd0ec, emissive: 0xffdca0, emissiveIntensity: 0.2, roughness: 0.22, metalness: 0.35,
+        side: THREE.DoubleSide, transparent: true, opacity: 0.88
+      }), 0.25, 1.05, 2.6);
+      const poolMat = registerGlow(std(0x36c6e0, 0.14, 0.22, { emissive: 0x25c9ef, emissiveIntensity: 0.5 }), 0.55, 1.5, 3.0);
+      const pondMat = registerGlow(std(0x1f8ea6, 0.12, 0.26, { emissive: 0x1a7d96, emissiveIntensity: 0.12 }), 0.06, 0.42, 0.9);
+      const crossRedMat = registerGlow(std(0xe24949, 0.42, 0.1, { emissive: 0xff4d4d, emissiveIntensity: 0.55 }), 0.5, 1.25, 2.6);
+      const crossTealMat = registerGlow(std(0x1fa8b8, 0.35, 0.2, { emissive: 0x2ad4e6, emissiveIntensity: 0.55 }), 0.6, 1.4, 2.8);
+      const martStripeMat = registerGlow(std(0xe8603f, 0.5, 0.12, { emissive: 0xff6a3d, emissiveIntensity: 0.3 }), 0.3, 0.9, 1.9);
+      const martBlueMat = std(0x2f7fa6, 0.5, 0.2);
+      const signWhiteMat = registerGlow(std(0xfaf5e6, 0.42, 0.08, { emissive: 0xfff1c8, emissiveIntensity: 0.18 }), 0.18, 0.95, 2.2);
+      const jetMat = registerGlow(std(0xa8e6f6, 0.25, 0.1, { emissive: 0x9fe6ff, emissiveIntensity: 0.5 }), 0.5, 1.2, 2.4);
+
+      // ── 1) 광장 바닥 + 도로·산책로 ──
+      const padMat = std(0xffffff, 0.88, 0.02, { map: plazaTex });
+      const pad = new THREE.Mesh(new THREE.PlaneGeometry(9.1, 2.34), padMat);
+      pad.rotation.x = -Math.PI / 2;
+      pad.position.set(1.5, 0.014, 5.48);
+      pad.receiveShadow = true;
+      g.add(pad);
+      registerFade(pad, 'lifeCommon', 0.02, 0.9);
+
+      const lifeRoadMat = roadMat.clone();
+      lifeRoadMat.map = roadTex; lifeRoadMat.side = THREE.DoubleSide;
+      lifeRoadMat.transparent = true; lifeRoadMat.depthWrite = false; lifeRoadMat.opacity = 0;
+      const promMat = std(0xcbbf9f, 0.86, 0.02, { side: THREE.DoubleSide, transparent: true, depthWrite: false, opacity: 0 });
+      const blvd = addRibbon(g, [
+        [4.95, -0.62], [5.20, -0.42], [5.22, 0.10], [5.22, 1.20], [5.22, 2.40], [5.22, 3.50],
+        [5.18, 3.96], [5.02, 4.14], [4.40, 4.14], [3.30, 4.14], [2.10, 4.14], [1.05, 4.14], [0.62, 4.12]
+      ], 0.17, 0.026, lifeRoadMat, 0.85);
+      const stationLink = addRibbon(g, [[0.85, 0.20], [0.85, -0.20], [0.85, -0.60]], 0.14, 0.0265, lifeRoadMat, 0.85);
+      const prom = addRibbon(g, [[0.62, 4.12], [0.45, 3.92], [0.40, 3.30], [0.40, 2.20], [0.40, 1.10], [0.40, 0.42], [0.55, 0.22]], 0.12, 0.027, promMat, 0.6);
+      blvd.mesh.receiveShadow = false; stationLink.mesh.receiveShadow = false; prom.mesh.receiveShadow = false;
+      blvd.mesh.renderOrder = 3; stationLink.mesh.renderOrder = 3; prom.mesh.renderOrder = 3;
+      blvd.mesh.visible = false; stationLink.mesh.visible = false; prom.mesh.visible = false;
+      fadeItems.push({ meshes: [blvd.mesh, stationLink.mesh], mat: lifeRoadMat, feature: 'lifeCommon', delay: 0.05, baseOpacity: 1, target: 0, value: 0, from: 0, p: 1, timer: 0, dur: 0.55 });
+      fadeItems.push({ meshes: [prom.mesh], mat: promMat, feature: 'lifeCommon', delay: 0.08, baseOpacity: 1, target: 0, value: 0, from: 0, p: 1, timer: 0, dur: 0.55 });
+
+      // ── 2) 수변 휴식·관광 광장 (x -3.0 ~ -0.5) ──
+      const leisure = new THREE.Group();
+      g.add(leisure);
+      // 해변 쪽 목재 전망 데크
+      addBox(leisure, 1.25, 0.028, 0.92, MAT.wood, -2.28, 0.034, 5.84, { cast: false, receive: true });
+      for (let i = 0; i < 8; i++) addBox(leisure, 1.27, 0.008, 0.018, MAT.woodDark, -2.28, 0.052, 5.43 + i * 0.118, { cast: false, receive: false });
+      // 전망 페르골라
+      const pergola = new THREE.Group(); pergola.position.set(-2.55, 0, 6.18); leisure.add(pergola);
+      [[-0.3, -0.2], [0.3, -0.2], [-0.3, 0.2], [0.3, 0.2]].forEach(function (p) {
+        addCyl(pergola, 0.018, 0.022, 0.36, MAT.white, p[0], 0.18, p[1], 6, { cast: false, receive: false });
+      });
+      addBox(pergola, 0.76, 0.03, 0.52, MAT.roofWhite, 0, 0.375, 0, { cast: true });
+      addBox(pergola, 0.78, 0.018, 0.03, goldTrimMat, 0, 0.395, 0.25, { cast: false, receive: false });
+      // 분수 연못
+      const pond = new THREE.Group(); pond.position.set(-1.95, 0, 5.42); leisure.add(pond);
+      addCyl(pond, 0.62, 0.62, 0.03, MAT.concrete, 0, 0.016, 0, 26, { cast: false, receive: true });
+      addCyl(pond, 0.57, 0.57, 0.024, MAT.white, 0, 0.032, 0, 26, { cast: false, receive: false });
+      addCyl(pond, 0.52, 0.52, 0.016, pondMat, 0, 0.044, 0, 24, { cast: false, receive: false });
+      addCyl(pond, 0.05, 0.085, 0.1, MAT.concreteDark, 0, 0.085, 0, 12, { cast: false });
+      addCyl(pond, 0.014, 0.022, 0.26, jetMat, 0, 0.21, 0, 6, { cast: false, receive: false });
+      const f1 = makeGlowSprite(0xbdefff, 0.2, 0.55); f1.position.set(0, 0.36, 0); pond.add(f1);
+      const f2 = makeGlowSprite(0xffffff, 0.12, 0.5); f2.position.set(0, 0.3, 0); pond.add(f2);
+      lifestyleAnim.fountains.push({ sp: f1, base: 0.2, phase: 0.0 }, { sp: f2, base: 0.12, phase: 1.3 });
+      // 벤치
+      [[-2.9, 5.05, 0.3], [-2.72, 5.92, 1.1], [-1.22, 5.05, -0.3], [-1.08, 6.0, -1.0], [-2.3, 4.64, 0.0]].forEach(function (bp) {
+        const b = new THREE.Group(); b.position.set(bp[0], 0.05, bp[1]); b.rotation.y = bp[2]; leisure.add(b);
+        addBox(b, 0.26, 0.022, 0.07, MAT.wood, 0, 0.02, 0, { cast: false, receive: false });
+        addBox(b, 0.26, 0.075, 0.018, MAT.wood, 0, 0.062, -0.036, { cast: false, receive: false });
+      });
+      // 가로등 기둥 + 불빛 포인트
+      const lampPos = [[-2.95, 4.72], [-2.92, 6.05], [-1.24, 4.7], [-1.05, 6.02], [-0.55, 5.1], [0.72, 4.5], [2.2, 4.5], [3.9, 4.5], [5.65, 4.5]];
+      lampPos.forEach(function (p) { addCyl(leisure, 0.012, 0.016, 0.24, MAT.darkSteel, p[0], 0.12, p[1], 5, { cast: false, receive: false }); });
+      const lampGeo = new THREE.BufferGeometry();
+      const lampArr = new Float32Array(lampPos.length * 3);
+      lampPos.forEach(function (p, i) { lampArr[i * 3] = p[0]; lampArr[i * 3 + 1] = 0.25; lampArr[i * 3 + 2] = p[1]; });
+      lampGeo.setAttribute('position', new THREE.BufferAttribute(lampArr, 3));
+      const lampMat = new THREE.PointsMaterial({ map: glowTex, color: 0xffd992, size: 0.15, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true, toneMapped: false });
+      registerMoodOpacity(lampMat, 0.08, 0.55, 0.95);
+      const lampPts = new THREE.Points(lampGeo, lampMat);
+      leisure.add(lampPts);
+      // 수변 광장 나무
+      const treeSpecs = [
+        { x: -2.95, z: 5.08, s: 0.46, pine: true, tone: 4 }, { x: -2.55, z: 6.42, s: 0.42, pine: false, tone: 2 },
+        { x: -1.22, z: 6.38, s: 0.4, pine: true, tone: 1 }, { x: -1.0, z: 4.62, s: 0.38, pine: false, tone: 3 },
+        { x: -2.8, z: 4.55, s: 0.34, pine: false, tone: 5 }, { x: -1.4, z: 6.45, s: 0.34, pine: false, tone: 6 },
+        { x: -0.85, z: 5.92, s: 0.36, pine: true, tone: 0 }
+      ];
+      buildTreeInstances(leisure, treeSpecs);
+      // 기존 문화·생태 광장과 잇는 목재 산책로
+      addRibbon(leisure, [[-2.82, 3.46], [-2.7, 3.9], [-2.45, 4.32]], 0.16, 0.03, MAT.wood, 0.5);
+      registerGrow(leisure, 'culture', 0.14, 'y');
+
+      // ── 3) 특급 호텔 — 트윈 타워 (x -0.3 ~ 0.8) ──
+      const hotel = new THREE.Group(); g.add(hotel);
+      // 포디움·로비
+      addBox(hotel, 1.08, 0.15, 1.04, MAT.concrete, 0.22, 0.075, 5.44, { cast: true });
+      addBox(hotel, 1.1, 0.026, 1.06, warmWinMat, 0.22, 0.152, 5.44, { cast: false, receive: false });
+      addBox(hotel, 0.64, 0.05, 0.22, MAT.roofWhite, 0.2, 0.27, 6.0, { cast: true });
+      addBox(hotel, 0.66, 0.02, 0.03, goldTrimMat, 0.2, 0.298, 6.11, { cast: false, receive: false });
+      // Tower A
+      addBox(hotel, 0.44, 1.86, 0.44, facadeMats[2], -0.02, 0.15 + 0.93, 5.26, { cast: true });
+      addBox(hotel, 0.47, 0.035, 0.47, MAT.darkSteel, -0.02, 0.15 + 1.86 + 0.018, 5.26, { cast: true });
+      addBox(hotel, 0.46, 0.024, 0.46, goldTrimMat, -0.02, 0.15 + 1.86 - 0.06, 5.26, { cast: false, receive: false });
+      addBox(hotel, 0.28, 0.24, 0.28, facadeMats[3], -0.02, 0.15 + 1.86 + 0.16, 5.26, { cast: true });
+      addBox(hotel, 0.30, 0.03, 0.30, MAT.darkSteel, -0.02, 0.15 + 1.86 + 0.295, 5.26, { cast: true });
+      addCyl(hotel, 0.01, 0.016, 0.24, MAT.steel, -0.02, 0.15 + 1.86 + 0.43, 5.26, 6, { cast: false });
+      const hb1 = makeGlowSprite(0xff5a5a, 0.14, 0.95); hb1.position.set(-0.02, 0.15 + 1.86 + 0.58, 5.26); hotel.add(hb1);
+      blinkers.push({ mat: hb1.material, phase: 0.3, speed: 2.2, base: 0.95 });
+      // Tower B + 루프톱 수영장
+      addBox(hotel, 0.36, 1.48, 0.36, facadeMats[0], 0.46, 0.15 + 0.74, 5.62, { cast: true });
+      addBox(hotel, 0.39, 0.03, 0.39, MAT.darkSteel, 0.46, 0.15 + 1.48 + 0.015, 5.62, { cast: true });
+      addBox(hotel, 0.38, 0.022, 0.38, cyanTrimMat, 0.46, 0.15 + 1.48 - 0.05, 5.62, { cast: false, receive: false });
+      addBox(hotel, 0.31, 0.02, 0.31, MAT.white, 0.46, 0.15 + 1.48 + 0.03, 5.62, { cast: false, receive: false });
+      addBox(hotel, 0.27, 0.02, 0.27, poolMat, 0.46, 0.15 + 1.48 + 0.045, 5.62, { cast: false, receive: false });
+      addBox(hotel, 0.04, 0.07, 0.34, MAT.white, 0.655, 0.15 + 1.48 + 0.07, 5.62, { cast: false });
+      // 스카이브리지
+      addBox(hotel, 0.48, 0.09, 0.14, terminalGlassMat, 0.2, 1.02, 5.44, { cast: true });
+      addBox(hotel, 0.5, 0.02, 0.16, MAT.roofWhite, 0.2, 1.078, 5.44, { cast: false });
+      registerGrow(hotel, 'hotel', 0.28, 'y');
+
+      // ── 4) 국제 쇼핑몰 (x 0.95 ~ 2.75) ──
+      const mall = new THREE.Group(); mall.position.set(1.78, 0, 5.36); g.add(mall);
+      addBox(mall, 1.84, 0.035, 1.44, MAT.concrete, 0, 0.018, 0, { cast: false, receive: true });
+      const mallHallMats = [mallGlassMat, mallGlassMat, MAT.roofWhite, MAT.concrete, mallGlassMat, mallGlassMat];
+      const mallHall = new THREE.Mesh(BOX, mallHallMats);
+      mallHall.scale.set(1.7, 0.46, 1.3);
+      mallHall.position.set(0, 0.035 + 0.23, 0);
+      mallHall.castShadow = true; mallHall.receiveShadow = true;
+      mall.add(mallHall);
+      addBox(mall, 1.82, 0.05, 1.42, MAT.roofWhite, 0, 0.55, 0, { cast: true });
+      const mSkylight = new THREE.Mesh(vaultRoofGeometry(1.42, 0.66, 0.26, 0.0, 20, 8, 0.06), mallSkyMat);
+      mSkylight.position.set(0, 0.58, 0);
+      mall.add(mSkylight);
+      addBox(mall, 1.84, 0.026, 0.026, goldTrimMat, 0, 0.585, 0.7, { cast: false, receive: false });
+      addBox(mall, 1.38, 0.085, 0.03, signWhiteMat, 0, 0.43, 0.665, { cast: false, receive: false });
+      addBox(mall, 1.38, 0.022, 0.032, goldTrimMat, 0, 0.485, 0.668, { cast: false, receive: false });
+      addBox(mall, 0.8, 0.03, 0.24, MAT.roofWhite, 0, 0.34, 0.76, { cast: true });
+      addBox(mall, 0.82, 0.02, 0.025, goldTrimMat, 0, 0.362, 0.87, { cast: false, receive: false });
+      [-0.34, 0.34].forEach(function (x) { addCyl(mall, 0.016, 0.02, 0.32, MAT.white, x, 0.17, 0.85, 6, { cast: false }); });
+      addBox(mall, 0.42, 0.2, 0.02, MAT.hubGlass, 0, 0.14, 0.655, { cast: false, receive: false });
+      addBox(mall, 0.02, 0.16, 0.72, warmWinMat, 0.856, 0.36, 0, { cast: false, receive: false });
+      addBox(mall, 0.22, 0.06, 0.16, MAT.concreteDark, -0.5, 0.6, -0.38, { cast: true });
+      addBox(mall, 0.18, 0.05, 0.14, MAT.concreteDark, 0.52, 0.6, -0.36, { cast: true });
+      registerGrow(mall, 'mall', 0.38, 'y');
+
+      // ── 5) 대형 마트 · 복합 리테일 (x 2.98 ~ 4.48) ──
+      const mart = new THREE.Group(); mart.position.set(3.72, 0, 5.36); g.add(mart);
+      addBox(mart, 1.46, 0.03, 1.36, MAT.concrete, 0, 0.015, 0, { cast: false, receive: true });
+      addBox(mart, 1.34, 0.44, 1.24, std(0xdfe4ea, 0.6, 0.08), 0, 0.03 + 0.22, 0, { cast: true });
+      addBox(mart, 1.36, 0.075, 1.26, martStripeMat, 0, 0.36, 0, { cast: false, receive: false });
+      addBox(mart, 1.365, 0.032, 1.265, martBlueMat, 0, 0.29, 0, { cast: false, receive: false });
+      addBox(mart, 1.1, 0.15, 0.025, terminalGlassMat, 0, 0.13, 0.622, { cast: false, receive: false });
+      addBox(mart, 1.24, 0.1, 0.03, signWhiteMat, 0, 0.44, 0.62, { cast: false, receive: false });
+      addBox(mart, 0.5, 0.03, 0.2, MAT.roofWhite, -0.18, 0.26, 0.72, { cast: true });
+      addBox(mart, 0.32, 0.18, 0.02, MAT.hubGlass, -0.18, 0.11, 0.615, { cast: false, receive: false });
+      // 루프톱 주차장 데크
+      addBox(mart, 1.3, 0.03, 1.2, std(0x3a4354, 0.9, 0.02), 0, 0.485, 0, { cast: false, receive: true });
+      addBox(mart, 1.36, 0.05, 0.025, MAT.white, 0, 0.515, 0.62, { cast: false });
+      addBox(mart, 1.36, 0.05, 0.025, MAT.white, 0, 0.515, -0.62, { cast: false });
+      addBox(mart, 0.025, 0.05, 1.26, MAT.white, 0.68, 0.515, 0, { cast: false });
+      addBox(mart, 0.025, 0.05, 1.26, MAT.white, -0.68, 0.515, 0, { cast: false });
+      for (let i = 0; i < 7; i++) {
+        addBox(mart, 0.012, 0.006, 0.26, MAT.white, -0.5 + i * 0.17, 0.502, 0.36, { cast: false, receive: false });
+        addBox(mart, 0.012, 0.006, 0.26, MAT.white, -0.5 + i * 0.17, 0.502, -0.36, { cast: false, receive: false });
+      }
+      const roofCarCols = [0xe8edf3, 0xc25a4a, 0x4a7c6f, 0xd8a24a, 0x3c4b67];
+      [[-0.42, 0.37, 0.2], [0.08, 0.37, -0.15], [0.42, 0.37, 0.3], [-0.25, -0.37, 3.1], [0.25, -0.37, 1.2]].forEach(function (c, i) {
+        addBox(mart, 0.075, 0.032, 0.145, std(roofCarCols[i % 5], 0.42, 0.22), c[0], 0.522, c[1], { cast: false, receive: false, rot: [0, c[2], 0] });
+        addBox(mart, 0.06, 0.024, 0.07, std(0x27384e, 0.2, 0.35), c[0], 0.548, c[1], { cast: false, receive: false, rot: [0, c[2], 0] });
+      });
+      registerGrow(mart, 'mart', 0.44, 'y');
+
+      // ── 6) 국제의료센터 · 종합병원 (x 4.72 ~ 6.05) ──
+      const hosp = new THREE.Group(); hosp.position.set(5.36, 0, 5.34); g.add(hosp);
+      addBox(hosp, 1.34, 0.03, 1.4, MAT.concrete, 0, 0.015, 0, { cast: false, receive: true });
+      // 메인 흰색 타워
+      addBox(hosp, 0.74, 0.92, 0.86, MAT.white, -0.08, 0.03 + 0.46, -0.02, { cast: true });
+      addBox(hosp, 0.75, 0.1, 0.87, eduGlassMat, -0.08, 0.28, -0.02, { cast: false, receive: false });
+      addBox(hosp, 0.75, 0.1, 0.87, eduGlassMat, -0.08, 0.52, -0.02, { cast: false, receive: false });
+      addBox(hosp, 0.75, 0.1, 0.87, eduGlassMat, -0.08, 0.76, -0.02, { cast: false, receive: false });
+      addBox(hosp, 0.78, 0.05, 0.9, cyanTrimMat, -0.08, 0.03 + 0.92 + 0.025, -0.02, { cast: false, receive: false });
+      // 동쪽 저층 별관
+      addBox(hosp, 0.44, 0.46, 0.7, MAT.white, 0.46, 0.03 + 0.23, 0.14, { cast: true });
+      addBox(hosp, 0.46, 0.04, 0.72, cyanTrimMat, 0.46, 0.03 + 0.46 + 0.02, 0.14, { cast: false, receive: false });
+      addBox(hosp, 0.36, 0.1, 0.02, eduGlassMat, 0.46, 0.26, 0.499, { cast: false, receive: false });
+      // 옥상 헬기장 + 적십자 표식
+      const padY = 0.03 + 0.92 + 0.05;
+      addCyl(hosp, 0.3, 0.3, 0.02, MAT.charcoal, -0.08, padY + 0.01, -0.02, 24, { cast: false, receive: false });
+      const hring = new THREE.Mesh(new THREE.TorusGeometry(0.225, 0.016, 6, 28), MAT.white);
+      hring.rotation.x = Math.PI / 2; hring.position.set(-0.08, padY + 0.03, -0.02); hosp.add(hring);
+      addBox(hosp, 0.07, 0.014, 0.26, crossRedMat, -0.08, padY + 0.033, -0.02, { cast: false, receive: false });
+      addBox(hosp, 0.26, 0.014, 0.07, crossRedMat, -0.08, padY + 0.033, -0.02, { cast: false, receive: false });
+      // 남쪽 정면 청록 십자 표시 + 출입 캐노피
+      addBox(hosp, 0.24, 0.24, 0.02, MAT.white, -0.08, 0.42, 0.415, { cast: false, receive: false });
+      addBox(hosp, 0.07, 0.2, 0.02, crossTealMat, -0.08, 0.42, 0.43, { cast: false, receive: false });
+      addBox(hosp, 0.2, 0.07, 0.02, crossTealMat, -0.08, 0.42, 0.432, { cast: false, receive: false });
+      addBox(hosp, 0.64, 0.03, 0.22, MAT.roofWhite, -0.08, 0.26, 0.54, { cast: true });
+      addBox(hosp, 0.66, 0.02, 0.03, crossTealMat, -0.08, 0.282, 0.64, { cast: false, receive: false });
+      [-0.38, 0.22].forEach(function (x) { addCyl(hosp, 0.016, 0.02, 0.24, MAT.white, x, 0.13, 0.63, 6, { cast: false }); });
+      const hb2 = makeGlowSprite(0xff5a5a, 0.14, 0.95); hb2.position.set(0.2, padY + 0.07, 0.36); hosp.add(hb2);
+      blinkers.push({ mat: hb2.material, phase: 1.1, speed: 2.0, base: 0.95 });
+      registerGrow(hosp, 'hospital', 0.50, 'y');
+
+      // ── 7) 공항도시 순환 셔틀버스 (역 ↔ 터미널 ↔ 쇼핑·호텔·병원) ──
+      const busPts = [
+        [2.70, 0.64], [2.70, 0.30], [2.55, 0.18], [1.75, 0.18], [1.00, 0.18], [0.86, 0.05],
+        [0.85, -0.30], [0.95, -0.54], [1.35, -0.62], [2.40, -0.62], [3.60, -0.62], [4.65, -0.62],
+        [5.00, -0.52], [5.21, -0.22], [5.22, 0.55], [5.22, 1.70], [5.22, 2.90], [5.22, 3.80],
+        [5.10, 4.09], [4.75, 4.14], [3.70, 4.14], [2.50, 4.14], [1.30, 4.14], [0.66, 4.13],
+        [0.46, 3.98], [0.40, 3.60], [0.40, 2.50], [0.40, 1.40], [0.40, 0.50], [0.50, 0.24],
+        [0.80, 0.18], [1.60, 0.18], [2.45, 0.18], [2.68, 0.32], [2.70, 0.50]
+      ];
+      const busCurve = new THREE.CatmullRomCurve3(busPts.map(function (p) { return new THREE.Vector3(p[0], 0.042, p[1]); }), true, 'centripetal');
+      lifestyleAnim.busCurve = busCurve;
+      lifestyleAnim.busLen = busCurve.getLength();
+      const busCols = [0x2f7fd0, 0x2aa88a, 0xd98a2b];
+      for (let i = 0; i < 3; i++) {
+        const bus = new THREE.Group();
+        addBox(bus, 0.15, 0.07, 0.36, std(0xf4f7fa, 0.38, 0.2), 0, 0.065, 0, { cast: false, receive: false });
+        addBox(bus, 0.153, 0.028, 0.33, std(busCols[i], 0.4, 0.15), 0, 0.082, 0, { cast: false, receive: false });
+        addBox(bus, 0.135, 0.034, 0.3, std(0x1e3450, 0.2, 0.35), 0, 0.1, 0, { cast: false, receive: false });
+        addBox(bus, 0.124, 0.014, 0.012, carHeadMat, 0, 0.048, 0.185, { cast: false, receive: false });
+        addBox(bus, 0.11, 0.014, 0.012, carTailMat, 0, 0.048, -0.185, { cast: false, receive: false });
+        bus.visible = false;
+        g.add(bus);
+        lifestyleAnim.buses.push({ obj: bus, offset: [0.02, 0.36, 0.70][i], speed: 0.55 });
+      }
+
+      // ── 8) 보행자 도트 (보행 흐름) ──
+      const walkerData = lifestyleAnim.walkerData;
+      const wrnd = rngFactory(4242);
+      // 남쪽 생활·상업 대로 보도 (호텔~병원 앞)
+      for (let i = 0; i < 38; i++) walkerData.push({ kind: 'line', x0: -0.15, x1: 5.92, z: 4.46 + wrnd() * 0.14, v: 0.14 + wrnd() * 0.2, phase: wrnd() * 2, wob: wrnd() * 6 });
+      // 서쪽 산책로 (수변광장 ↔ 역 방향)
+      for (let i = 0; i < 14; i++) walkerData.push({ kind: 'line', x0: 0.40, x1: 0.40, z: 0, z0: 0.5, z1: 3.95, v: 0.12 + wrnd() * 0.16, phase: wrnd() * 2, wob: wrnd() * 6 });
+      // 수변 분수광장 링 산책
+      for (let i = 0; i < 12; i++) walkerData.push({ kind: 'ring', cx: -1.95, cz: 5.42, rx: 0.86 + wrnd() * 0.22, rz: 0.8 + wrnd() * 0.18, speed: (wrnd() > 0.5 ? 1 : -1) * (0.045 + wrnd() * 0.05), phase: wrnd() * Math.PI * 2 });
+      // 터미널 앞 광장
+      for (let i = 0; i < 10; i++) walkerData.push({ kind: 'line', x0: 2.3, x1: 3.1, z: 0.6 + wrnd() * 0.07, v: 0.12 + wrnd() * 0.18, phase: wrnd() * 2, wob: wrnd() * 6 });
+      // 환승역 광장
+      for (let i = 0; i < 10; i++) walkerData.push({ kind: 'line', x0: 0.15, x1: 1.75, z: -0.82 + wrnd() * 0.1, v: 0.12 + wrnd() * 0.16, phase: wrnd() * 2, wob: wrnd() * 6 });
+      const wN = walkerData.length;
+      const wGeo = new THREE.SphereGeometry(0.021, 5, 4);
+      const wMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.86, toneMapped: false });
+      registerMoodOpacity(wMat, 0.6, 0.92, 1.0);
+      const wInst = new THREE.InstancedMesh(wGeo, wMat, wN);
+      wInst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      wInst.frustumCulled = false;
+      wInst.visible = false;
+      const wcols = [0xffffff, 0xffe2a8, 0x9fe6ff, 0xffc1d9, 0xc7d2ff, 0xffd38a];
+      const wc = new THREE.Color();
+      for (let i = 0; i < wN; i++) { wc.setHex(wcols[i % wcols.length]); wInst.setColorAt(i, wc); }
+      wInst.instanceColor.needsUpdate = true;
+      localRoot.add(wInst);
+      lifestyleAnim.walkers = wInst;
+    })();
+
+    /* ═════════════════════════════════════════════════════════════════
        FEATURE : 광역급행철도 (gtx) — 실제 회랑 화옹→마도→수원→동탄→서울
        ═════════════════════════════════════════════════════════════════ */
     const gtxState = { reveal: 0, target: 0, curve: null, deckMats: [], train: null, trail: null, trailArray: null, pylonMat: null, stationWorld: localToWorld(0.85, 1.05, -1.55) };
@@ -2875,9 +3244,138 @@
       });
     })();
 
+    /* ═════════════════════════════════════════════════════════════════
+       BASE + FEATURE(auto) : 기아 오토랜드 화성(자동차 산업단지 · 실제 시설)
+       + EV·PBV 확장 단지·물류 회랑(개념) → 동북아 항공물류센터
+       위치: 우정읍 기아자동차로 95 일원(지도 위 실제 위치 부근에 배치)
+       ═════════════════════════════════════════════════════════════════ */
+    const kiaAnim = { trackers: [], pulses: [], corridorGroup: null, corridorMats: [], curve: null };
+    (function buildKiaAutoland() {
+      const kia = new THREE.Group();
+      kia.position.set(-6.5, 0.03, 1.9);
+      scene.add(kia);
+      const hallWhite = std(0xeef1f5, 0.45, 0.1);
+      const hallBlue = std(0x2f6fb0, 0.4, 0.22, { emissive: 0x1d4f86, emissiveIntensity: 0.08 });
+      const glassBand = registerGlow(std(0x9fd4ee, 0.25, 0.25, { emissive: 0xffe2a8, emissiveIntensity: 0.25 }), 0.12, 0.8, 2.0);
+      // 바닥 패드
+      const pad = new THREE.Mesh(new THREE.PlaneGeometry(2.42, 1.4), std(0x8b949f, 0.86, 0.03));
+      pad.rotation.x = -Math.PI / 2; pad.position.set(0, 0.006, 0);
+      kia.add(pad);
+      // 공장동
+      function kiaHall(x, z, w, h, d) {
+        const grp = new THREE.Group(); grp.position.set(x, 0, z); kia.add(grp);
+        addBox(grp, w, h, d, hallWhite, 0, 0.012 + h / 2, 0, { cast: true, receive: true });
+        addBox(grp, w + 0.012, 0.03, d + 0.012, hallBlue, 0, 0.012 + h - 0.045, 0, { cast: false, receive: false });
+        addBox(grp, w * 0.86, 0.09, 0.012, glassBand, 0, 0.012 + h * 0.56, d / 2 + 0.008, { cast: false, receive: false });
+        for (let i = 0; i < 3; i++) addBox(grp, w * 0.18, 0.02, d * 0.5, glassBand, -w * 0.3 + i * w * 0.3, 0.012 + h + 0.012, 0, { cast: false, receive: false });
+      }
+      kiaHall(-0.68, -0.32, 0.78, 0.2, 0.32);
+      kiaHall(-0.68, 0.06, 0.78, 0.17, 0.3);
+      kiaHall(-0.76, 0.39, 0.6, 0.13, 0.22);
+      // 본사·R&D 오피스 타워
+      addBox(kia, 0.24, 0.34, 0.22, facadeMats[1], -0.12, 0.012 + 0.17, -0.42, { cast: true });
+      addBox(kia, 0.27, 0.028, 0.25, MAT.roofWhite, -0.12, 0.012 + 0.34 + 0.014, -0.42, { cast: false });
+      addBox(kia, 0.25, 0.02, 0.23, goldTrimMat, -0.12, 0.012 + 0.34 - 0.03, -0.42, { cast: false, receive: false });
+      // 굴뚝
+      addCyl(kia, 0.018, 0.024, 0.28, MAT.steel, -1.0, 0.012 + 0.14, -0.05, 6, { cast: false });
+      addCyl(kia, 0.016, 0.022, 0.24, MAT.steel, -0.98, 0.012 + 0.12, -0.47, 6, { cast: false });
+      // EV 주형시험장 타원 트랙
+      const trackMat = std(0x333c4a, 0.9, 0.02);
+      const infield = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.012, 22), MAT.grass);
+      infield.scale.set(1.1, 1, 0.66); infield.position.set(0.55, 0.02, -0.27); kia.add(infield);
+      const ringGeo = new THREE.RingGeometry(0.8, 1.0, 44);
+      const ring = new THREE.Mesh(ringGeo, trackMat);
+      ring.rotation.x = -Math.PI / 2; ring.scale.set(0.42, 0.26, 1); ring.position.set(0.55, 0.028, -0.27); kia.add(ring);
+      const laneMat = new THREE.MeshBasicMaterial({ color: 0xf2f5f8, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+      const lane = new THREE.Mesh(new THREE.RingGeometry(0.895, 0.915, 44), laneMat);
+      lane.rotation.x = -Math.PI / 2; lane.scale.set(0.42, 0.26, 1); lane.position.set(0.55, 0.031, -0.27); kia.add(lane);
+      // 트랙 주행 전기차 3대
+      const tCols = [0xffffff, 0x8fd8ff, 0xffd38a];
+      for (let i = 0; i < 3; i++) {
+        const car = new THREE.Group();
+        addBox(car, 0.055, 0.026, 0.11, std(tCols[i], 0.35, 0.25), 0, 0.018, 0, { cast: false, receive: false });
+        addBox(car, 0.045, 0.02, 0.055, std(0x1e3450, 0.2, 0.35), 0, 0.04, -0.006, { cast: false, receive: false });
+        kia.add(car);
+        kiaAnim.trackers.push({ obj: car, phase: i * (Math.PI * 2 / 3), speed: 1.35 + i * 0.12, cx: 0.55, cz: -0.27, rx: 0.385, rz: 0.22 });
+      }
+      // 완성차 출고 대기 야드
+      addBox(kia, 0.94, 0.008, 0.5, std(0x2e3644, 0.9, 0.02), 0.62, 0.014, 0.36, { cast: false, receive: true });
+      const N_CARS = 42;
+      const carInst = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.03, 0.105), std(0xffffff, 0.45, 0.2), N_CARS);
+      const cabInst = new THREE.InstancedMesh(new THREE.BoxGeometry(0.042, 0.022, 0.055), std(0x24364c, 0.25, 0.3), N_CARS);
+      const carDummy = new THREE.Object3D();
+      const carCol = new THREE.Color();
+      const carCols = [0xf2f5f8, 0xdfe5ec, 0x9fb4c9, 0x39557a, 0xd8584a, 0x4d8f7e, 0xe0b45a, 0x2b3546];
+      let ci = 0;
+      for (let row = 0; row < 3; row++) {
+        for (let colI = 0; colI < 14 && ci < N_CARS; colI++) {
+          const cx = 0.2 + colI * 0.062, cz = 0.17 + row * 0.15;
+          carDummy.position.set(cx, 0.03, cz); carDummy.rotation.set(0, 0, 0); carDummy.updateMatrix();
+          carInst.setMatrixAt(ci, carDummy.matrix);
+          carDummy.position.set(cx, 0.052, cz - 0.012); carDummy.updateMatrix();
+          cabInst.setMatrixAt(ci, carDummy.matrix);
+          carCol.setHex(carCols[Math.floor((ci * 7 + row) % carCols.length)]);
+          carInst.setColorAt(ci, carCol);
+          ci++;
+        }
+      }
+      carInst.count = ci; cabInst.count = ci;
+      carInst.instanceMatrix.needsUpdate = true; cabInst.instanceMatrix.needsUpdate = true;
+      if (carInst.instanceColor) carInst.instanceColor.needsUpdate = true;
+      carInst.castShadow = false; cabInst.castShadow = false; carInst.receiveShadow = false; cabInst.receiveShadow = false;
+      kia.add(carInst); kia.add(cabInst);
+      // 수출부두 + 완성차 운반선 + 게이트
+      addBox(kia, 0.46, 0.028, 0.24, MAT.concrete, -1.42, 0.02, 0.3, { cast: false });
+      addBox(kia, 0.06, 0.012, 0.2, goldTrimMat, -1.62, 0.038, 0.3, { cast: false, receive: false });
+      addBox(kia, 0.24, 0.035, 0.1, std(0xf2f5f8, 0.5, 0.1), -1.62, 0.08, 0.3, { cast: false });
+      addBox(kia, 0.09, 0.05, 0.085, hallBlue, -1.55, 0.115, 0.3, { cast: false });
+      addBox(kia, 0.34, 0.03, 0.22, MAT.roofWhite, 0.98, 0.11, 0.58, { cast: false });
+      addBox(kia, 0.36, 0.018, 0.03, hallBlue, 0.98, 0.132, 0.69, { cast: false, receive: false });
+      addCyl(kia, 0.012, 0.015, 0.11, MAT.steel, 0.84, 0.055, 0.64, 5, { cast: false });
+      addCyl(kia, 0.012, 0.015, 0.11, MAT.steel, 1.12, 0.055, 0.64, 5, { cast: false });
+      addBox(kia, 1.1, 0.006, 0.08, std(0x2f3747, 0.9, 0.02), 0.42, 0.011, 0.63, { cast: false, receive: false });
+
+      // ── EV·PBV 확장 단지 + 물류 회랑 (auto 타일과 함께 성장) ──
+      const exp = new THREE.Group();
+      kia.add(exp);
+      const ePad = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 1.24), std(0x8f98a3, 0.86, 0.03));
+      ePad.rotation.x = -Math.PI / 2; ePad.position.set(1.4, 0.006, 0); exp.add(ePad);
+      addBox(exp, 0.5, 0.22, 0.7, hallWhite, 1.4, 0.012 + 0.11, -0.25, { cast: true });
+      addBox(exp, 0.51, 0.035, 0.71, hallBlue, 1.4, 0.012 + 0.22 - 0.04, -0.25, { cast: false, receive: false });
+      addBox(exp, 0.4, 0.09, 0.012, glassBand, 1.4, 0.012 + 0.13, 0.106, { cast: false, receive: false });
+      addBox(exp, 0.16, 0.03, 0.016, goldTrimMat, 1.4, 0.012 + 0.175, 0.112, { cast: false, receive: false });
+      addBox(exp, 0.5, 0.02, 0.22, MAT.roofWhite, 1.4, 0.14, 0.42, { cast: false });
+      [-0.2, 0, 0.2].forEach(function (dx) { addCyl(exp, 0.01, 0.012, 0.13, MAT.steel, 1.4 + dx, 0.07, 0.5, 5, { cast: false }); });
+      addBox(exp, 0.46, 0.014, 0.016, cyanTrimMat, 1.4, 0.154, 0.53, { cast: false, receive: false });
+      registerGrow(exp, 'auto', 0.05, 'y');
+
+      // 물류 회랑: 기아 오토랜드 → 화옹 공항 화물터미널(동북아 항공물류센터)
+      const corridor = new THREE.Group();
+      scene.add(corridor);
+      kiaAnim.corridorGroup = corridor;
+      kiaAnim.corridorGroup.visible = false;
+      const cCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-5.6, 0.28, 2.35), new THREE.Vector3(-5.0, 0.92, 2.95),
+        new THREE.Vector3(-4.4, 1.28, 3.85), new THREE.Vector3(-3.7, 1.05, 4.75),
+        new THREE.Vector3(-3.1, 0.62, 5.5)
+      ], false, 'centripetal');
+      kiaAnim.curve = cCurve;
+      const matMain = new THREE.MeshBasicMaterial({ color: 0x5ff2c8, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+      const matCore = new THREE.MeshBasicMaterial({ color: 0xe9fff8, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(cCurve, 44, 0.05, 6, false), matMain); tube.renderOrder = 5; corridor.add(tube);
+      const tubeCore = new THREE.Mesh(new THREE.TubeGeometry(cCurve, 44, 0.022, 6, false), matCore); tubeCore.renderOrder = 6; corridor.add(tubeCore);
+      kiaAnim.corridorMats = [matMain, matCore];
+      for (let i = 0; i < 5; i++) {
+        const sp = makeGlowSprite(0xa8fff0, 0.22, 0.9);
+        sp.visible = false;
+        corridor.add(sp);
+        kiaAnim.pulses.push({ sp: sp, offset: i / 5, speed: 0.16 });
+      }
+    })();
+
     /* ══ 랜드마크 프록시 & 지점 ═════════════════════════════════════ */
     addProxy(localRoot, 4.5, 1.55, 3.4, 2.80, 0.78, 2.20, 'airport', 'airport');
-    addProxy(localRoot, 2.2, 1.1, 1.28, 3.93, 0.55, -0.89, null, 'hub', { infra: 'logistics' });
+    addProxy(localRoot, 2.2, 1.1, 1.28, 3.93, 0.55, -0.89, null, 'hubArea', { infra: 'logistics' });
     addProxy(localRoot, 2.6, 1.8, 3.4, -3.85, 0.9, 2.2, 'culture', 'culture');
     addProxy(localRoot, 2.4, 1.0, 2.9, -0.9, 0.5, 2.65, 'eco', 'eco');
     addProxy(localRoot, 1.85, 1.5, 1.0, 0.85, 0.75, -1.55, 'station', 'rail');
@@ -2885,6 +3383,15 @@
     addProxy(localRoot, 2.2, 1.0, 1.22, -1.03, 0.55, -4.32, null, 'edu', { infra: 'education' });
     addProxy(localRoot, 2.76, 1.7, 1.06, 4.84, 0.88, -4.4, null, 'global', { infra: 'global' });
     addProxy(localRoot, 2.84, 1.1, 1.0, 1.66, 0.56, -4.4, null, 'jobs', { infra: 'jobs' });
+    // 생활·상업 지구 랜드마크 (쇼핑몰 · 호텔 · 병원 · 마트 · 수변광장)
+    addProxy(localRoot, 1.86, 1.2, 1.46, 1.78, 0.6, 5.36, 'mall', 'mall');
+    addProxy(localRoot, 1.12, 2.0, 1.08, 0.22, 1.1, 5.44, 'hotel', 'hotel');
+    addProxy(localRoot, 1.36, 1.1, 1.4, 5.36, 0.55, 5.34, 'hospital', 'hospital');
+    addProxy(localRoot, 1.48, 0.62, 1.38, 3.72, 0.32, 5.36, 'mart', 'mart');
+    addProxy(localRoot, 2.6, 0.6, 2.1, -1.85, 0.3, 5.5, 'leisure', 'culture');
+    // 기아 오토랜드 화성 (지도 레이어 · 항상 존재하는 실제 산업단지)
+    const kiaProxy = addProxy(scene, 2.55, 0.72, 1.52, -6.5, 0.2, 1.9, 'kia', null);
+    kiaProxy.visible = true;
     // gtx proxies (world)
     addProxy(scene, 2.6, 0.8, 0.8, -1.9, 1.15, 2.0, 'gtx', 'gtx');
     addProxy(scene, 0.8, 0.8, 4.4, 2.8, 1.35, -2.3, 'gtx', 'gtx');
@@ -2894,7 +3401,6 @@
       { id: 'seoul', label: '서울특별시', sub: '수도권', x: 0.70, z: -8.20, tier: 'major', tone: 'cyan' },
       { id: 'icn', label: '인천국제공항', sub: '현재 관문', x: -13.36, z: -5.43, tier: 'major', tone: 'blue', icon: '✈️' },
       { id: 'suwon', label: '수원시', sub: '', x: 1.19, z: -0.07, tier: 'major', tone: 'cyan' },
-      { id: 'dongtan', label: '동탄', sub: '', x: 2.54, z: 1.77, tier: 'major', tone: 'cyan' },
       { id: 'pyeongtaek', label: '평택시', sub: '', x: 3.40, z: 8.11, tier: 'major', tone: 'cyan' },
       { id: 'ansan', label: '안산시', sub: '', x: -5.25, z: -2.16, tier: 'major', tone: 'cyan' },
       { id: 'jebu', label: '제부도', sub: '', x: -8.91, z: 2.58, tier: 'major', tone: 'cyan' },
@@ -2950,6 +3456,36 @@
     const heroGem = new THREE.Mesh(new THREE.OctahedronGeometry(0.08, 0), markerMatGold);
     heroGem.position.y = 0.82; heroGroup.add(heroGem);
     scene.add(heroGroup);
+
+    /* ══ 화성특례시 4개 구(만세·효행·병점·동탄) 개념 마커 ══ */
+    const districtDefs = [
+      { id: 'manse', label: '만세구', sub: '서부권 · 면적 66.6%', x: -4.2, z: 2.7, major: true },
+      { id: 'hyohaeng', label: '효행구', sub: '봉담·매송·비봉·정남', x: -1.4, z: 0.7, major: false },
+      { id: 'byeongjeom', label: '병점구', sub: '진안·병점·반월·화산', x: 0.7, z: 1.55, major: false },
+      { id: 'dongtan', label: '동탄구', sub: '동탄1~9동', x: 2.85, z: 1.5, major: false }
+    ];
+    const districtGroup = new THREE.Group();
+    scene.add(districtGroup);
+    const distRingMat = new THREE.MeshBasicMaterial({ color: 0xf3d78a, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false });
+    const distRingMatCyan = new THREE.MeshBasicMaterial({ color: 0x8fd8ff, transparent: true, opacity: 0.42, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false });
+    registerMoodOpacity(distRingMat, 0.5, 0.72, 0.85);
+    registerMoodOpacity(distRingMatCyan, 0.38, 0.6, 0.75);
+    districtDefs.forEach(function (d) {
+      const mat = d.major ? markerMatGold : markerMatCyan;
+      const grp = new THREE.Group();
+      grp.position.set(d.x, 0.04, d.z);
+      const s = d.major ? 1.05 : 0.78;
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.26 * s, 0.022 * s, 6, 30), mat);
+      ring.rotation.x = Math.PI / 2; ring.position.y = 0.02; grp.add(ring);
+      const halo = new THREE.Mesh(new THREE.RingGeometry(0.55 * s, 0.6 * s, 44), d.major ? distRingMat : distRingMatCyan);
+      halo.rotation.x = -Math.PI / 2; halo.position.y = 0.012; grp.add(halo);
+      const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.014 * s, 0.036 * s, 0.5 * s, 6), mat);
+      beam.position.y = 0.27 * s; grp.add(beam);
+      const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.06 * s, 0), mat);
+      gem.position.y = 0.56 * s; grp.add(gem);
+      districtGroup.add(grp);
+      markerDefs.push({ obj: grp, gem: gem, baseY: 0.56 * s, phase: (d.x * 0.9 + d.z * 0.4), major: d.major });
+    });
 
     /* ══ 비교 이동 아크: 수원·동탄·평택 → 인천공항 vs → 화옹지구 ══ */
     const arcState = { farMats: [], nearMats: [], pulses: [], group: null };
@@ -3066,9 +3602,26 @@
       sub: '경기국제공항(가상) 무대', landmark: 'hwaong',
       world: new THREE.Vector3(-5.55, 0.95, 6.25), active: true
     });
+    // 화성특례시 4개 구 라벨 (클릭 → 구 스토리 카드)
+    districtDefs.forEach(function (d) {
+      addFixedLabel({
+        text: d.label, kind: 'district', cls: (d.id === 'manse' ? 'is-manse' : ''),
+        icon: d.id === 'manse' ? '🌟' : '🏛️', dot: false, sub: d.sub,
+        landmark: d.id, feature: null, active: true,
+        world: new THREE.Vector3(d.x, 0.64, d.z)
+      });
+    });
+    // 기아 오토랜드 화성 (실제 산업단지 · 지도 레이어)
+    addFixedLabel({
+      text: '기아 오토랜드 화성', kind: 'district', cls: 'is-auto',
+      icon: '🚗', dot: false, sub: '자동차 산업단지 · 수출부두',
+      landmark: 'kia', feature: null, active: true,
+      world: new THREE.Vector3(-6.5, 0.78, 1.9)
+    });
     // feature labels (local anchors, clickable)
     addLocalLabel({ text: '경기국제공항(가상)', local: [2.45, 1.22, 1.78], landmark: 'airport', feature: 'airport', icon: '✈️' });
-    addLocalLabel({ text: '물류·반도체 허브', local: [3.92, 0.92, -0.86], infra: 'logistics', feature: 'hub', icon: '🏭' });
+    addLocalLabel({ text: '반도체 물류허브', local: [3.42, 0.86, -1.14], infra: 'logistics', feature: 'hub', icon: '🏭' });
+    addLocalLabel({ text: '동북아 항공물류센터', local: [4.55, 0.78, -0.62], infra: 'logistics', feature: 'cargohub', icon: '📦' });
     addLocalLabel({ text: '마리나·해양관광', local: [-2.95, 1.68, 2.78], landmark: 'culture', feature: 'culture', icon: '🎡' });
     addLocalLabel({ text: '생태완충공원', local: [-0.85, 1.02, 2.58], landmark: 'eco', feature: 'eco', icon: '🌳' });
     addLocalLabel({ text: '화옹지구역', local: [0.85, 1.86, -1.55], landmark: 'station', feature: 'rail', icon: '🚉' });
@@ -3076,6 +3629,11 @@
     addLocalLabel({ text: '글로벌 캠퍼스·항공AI', local: [-1.03, 0.82, -4.22], infra: 'education', feature: 'edu', icon: '🎓' });
     addLocalLabel({ text: '국제비즈니스 지구', local: [4.86, 1.42, -4.28], infra: 'global', feature: 'global', icon: '🌐' });
     addLocalLabel({ text: '고용·혁신 오피스', local: [1.66, 0.98, -4.26], infra: 'jobs', feature: 'jobs', icon: '💼' });
+    addLocalLabel({ text: '국제 쇼핑몰', local: [1.78, 1.18, 5.36], landmark: 'mall', feature: 'mall', icon: '🛍️' });
+    addLocalLabel({ text: '특급 호텔', local: [0.22, 2.3, 5.44], landmark: 'hotel', feature: 'hotel', icon: '🏨' });
+    addLocalLabel({ text: '국제 종합병원', local: [5.36, 1.55, 5.34], landmark: 'hospital', feature: 'hospital', icon: '🏥' });
+    addLocalLabel({ text: '대형 마트·복합리테일', local: [3.72, 1.08, 5.36], landmark: 'mart', feature: 'mart', icon: '🛒' });
+    addLocalLabel({ text: '수변 휴식광장', local: [-1.95, 0.76, 5.5], landmark: 'leisure', feature: 'culture', icon: '🌊' });
     addFixedLabel({
       text: '광역급행철도 · 서울 직결', kind: 'feature', cls: '', icon: '🚄', dot: true, sub: '',
       landmark: 'gtx', feature: 'gtx', world: new THREE.Vector3(-0.30, 1.78, 1.45), active: false
@@ -3195,27 +3753,126 @@
         anchor: new THREE.Vector3(-0.3, 1.6, 1.4),
         focusTarget: new THREE.Vector3(-1.0, 0.7, -1.2),
         focusDist: 20.5
+      },
+      mall: {
+        feature: 'mall', badge: '4단계 · 쇼핑·생활', badgeVirtual: true,
+        title: '국제 쇼핑몰 (개념)',
+        role: '공항 터미널 바로 남쪽에 선 유리 아트리움형 라이프스타일 쇼핑몰(개념)입니다. 흰 지붕의 긴 천창 스카이라이트와 따뜻한 색 조명 파사드가 밤에도 켜져 있습니다.',
+        benefit: '외국인 여행객과 지역 주민이 쇼핑·식당가·문화 콘텐츠를 함께 즐기는 관광·상업 거점을 상상해 봅니다. 공항에 내리자마자 쇼핑과 식사가 이어지는 국제공항 도시의 풍경입니다.',
+        anchor: localToWorld(1.78, 0.78, 5.36),
+        focusTarget: localToWorld(1.78, 0.42, 5.36),
+        focusDist: 3.2
+      },
+      hotel: {
+        feature: 'hotel', badge: '4단계 · 쇼핑·생활', badgeVirtual: true,
+        title: '특급 호텔 · 트윈 타워 (개념)',
+        role: '서해 바다와 마리나를 내려다보는 트윈 타워 호텔(개념)입니다. 스카이브리지로 이어진 두 타워와 루프톱 수영장, 따뜻한 로비 조명이 물빛과 어울립니다.',
+        benefit: '새벽 출국을 앞둔 수원·화성·오산·평택 주민이 전날 하룻밤을 보내는 공항 호텔이자, 외국인 비즈니스 방문객·관광객의 숙박 수요를 함께 상상해 볼 수 있습니다.',
+        anchor: localToWorld(0.22, 1.25, 5.44),
+        focusTarget: localToWorld(0.22, 0.95, 5.44),
+        focusDist: 3.5
+      },
+      hospital: {
+        feature: 'hospital', badge: '4단계 · 쇼핑·생활', badgeVirtual: true,
+        title: '국제 종합병원 · 국제의료센터 (개념)',
+        role: '흰색과 청록색의 현대적인 의료 복합동(개념)입니다. 옥상 헬기장과 적십자 표식, 응급·외래 진료 동선을 갖추고 있습니다.',
+        benefit: '외국인 환자 유치와 지역 응급·전문 진료를 함께 담당하는 의료 거점을 상상해 봅니다. 공항과 가까워 해외 환자의 이동이 편리하고, 지역 주민은 가까운 곳에서 진료를 받습니다.',
+        anchor: localToWorld(5.36, 0.8, 5.34),
+        focusTarget: localToWorld(5.36, 0.55, 5.34),
+        focusDist: 3.15
+      },
+      mart: {
+        feature: 'mart', badge: '4단계 · 쇼핑·생활', badgeVirtual: true,
+        title: '대형 마트 · 복합 리테일 (개념)',
+        role: '이마트·홈플러스급 대형 마트와 복합 리테일(개념)을 떠올려 볼 수 있도록 만든 넓은 창고형 매장 건물입니다. 옥상에는 주차장 데크, 앞면에는 주황·청록 포인트 스트라이프가 둘러져 있습니다.',
+        benefit: '주말 장보기와 외국인 가정의 식료품·생활용품 쇼핑을 한 번에 해결하는 생활 편의 거점을 상상해 봅니다. (특정 유통 브랜드와의 실제 입점 계약·협약을 의미하지 않는 개념 모델입니다.)',
+        anchor: localToWorld(3.72, 0.6, 5.36),
+        focusTarget: localToWorld(3.72, 0.36, 5.36),
+        focusDist: 2.95
+      },
+      leisure: {
+        feature: 'culture', badge: '5단계 · 해양관광', badgeVirtual: true,
+        title: '수변 휴식·관광 광장 (개념)',
+        role: '바다와 마리나, 관람차로 이어지는 수변 광장(개념)입니다. 분수 연못과 넓은 목재 데크, 벤치, 전망 페르골라가 어우러져 주민과 여행객이 쉬어 갑니다.',
+        benefit: '주말 저녁 산책과 가족 나들이, 여행객의 사진 명소가 되는 열린 휴식 공간을 상상해 봅니다. 관람차·마리나·쇼핑몰을 잇는 보행 물길이 지역 관광 소비를 키웁니다.',
+        anchor: localToWorld(-1.95, 0.45, 5.45),
+        focusTarget: localToWorld(-1.95, 0.28, 5.45),
+        focusDist: 3.35
+      },
+      kia: {
+        feature: null, badge: '실제 산업단지 · 우정읍', badgeVirtual: false,
+        title: '기아 오토랜드 화성 (자동차 산업단지)',
+        role: '화성시 우정읍 기아자동차로 95 일원, 약 100만 평 규모의 국내 대표 자동차 생산공장입니다. 1989년 준공 이후 완성차 1~3공장·엔진공장·주행시험장·수출부두를 갖췄고 연간 생산능력은 약 56만 3천대에 이릅니다. 3D 모델에는 공장동·EV 주행시험장 트랙·완성차 출고 야드·수출부두를 배치했습니다.',
+        benefit: '공항 화물·철도·고속도로·평택항과 연결되면 완성차와 부품의 이동 시간이 짧아지고 EV·PBV 등 미래 모빌리티 산업과 일자리가 만세구에 모입니다. (확장 단지·물류 회랑은 개념 시뮬레이션입니다.)',
+        anchor: new THREE.Vector3(-6.5, 0.08, 1.9),
+        focusTarget: new THREE.Vector3(-6.5, 0.16, 1.95),
+        focusDist: 4.9
+      },
+      manse: {
+        feature: null, badge: '만세구 스토리 · 비전·개념 시뮬레이션', badgeVirtual: true,
+        title: '만세구 — 서해안에서 피어나는 새로운 중심',
+        role: '만세구는 우정·향남·남양읍과 마도·송산·서신·팔탄·장안·양감면, 새솔동을 아우르는 화성특례시의 서부권 구(2026.2.1. 출범)입니다. 화성시 면적의 66.6%를 차지하지만 인구는 약 23.8%에 머물렀던, 오랫동안 수도권 서쪽 끝으로 불리던 땅입니다.',
+        points: [
+          '<b>아이들의 내일</b> 국제교육·산학 캠퍼스와 배움터가 가까워져 아이와 손주가 고향을 떠나지 않고도 꿈을 키웁니다',
+          '<b>좋은 일자리</b> 국제공항·동북아 항공물류·기아 오토랜드 EV·PBV 산업이 만세구 안에서 일자리를 만들고 청년이 돌아옵니다',
+          '<b>생활의 완성</b> 국제 종합병원·국제 쇼핑몰·특급 호텔·대형마트·수변 휴식광장이 걸어서 닿는 곳에 함께 생깁니다',
+          '<b>균형 성장</b> 화성시 땅의 66.6%를 지닌 만세구가 동탄구·병점구·효행구와 어깨를 나란히 하는 새로운 중심으로 자랍니다'
+        ],
+        benefit: '수십 년간 "서쪽 끝"으로 불리던 만세구가 공항·철도·산업·생활 인프라를 갖춘 국제공항 도시로 다시 태어난다는 꿈을 그려 봅니다. 이는 다음 세대까지 이어지는 비전·개념 시뮬레이션이며, 확정된 정부·지자체 계획이나 투자 약속이 아닙니다.',
+        anchor: new THREE.Vector3(-4.2, 0.06, 2.7),
+        focusTarget: new THREE.Vector3(-4.5, 0.3, 4.0),
+        focusDist: 13.0
+      },
+      hyohaeng: {
+        feature: null, badge: '화성특례시 4개 구 · 효행구', badgeVirtual: true,
+        title: '효행구 — 봉담·비봉·매송·정남의 배움·주거 거점',
+        role: '효행구는 봉담읍과 매송·비봉·정남면, 기배동을 관할하는 구(2026.2.1. 출범)입니다. 면적 153.5㎢(21.9%), 인구 약 15만 9천명(16.0%)으로 대학가와 신도시 주거권이 어우러져 있습니다.',
+        benefit: '광역철도와 공항이 가까워지면 봉담·비봉 주민의 출퇴근·출국 시간이 크게 줄고, 대학·교육 기관과 국제교육 캠퍼스가 함께 성장하는 배움의 관문이 됩니다.',
+        anchor: new THREE.Vector3(-1.4, 0.06, 0.7),
+        focusTarget: new THREE.Vector3(-1.4, 0.2, 0.7),
+        focusDist: 5.2
+      },
+      byeongjeom: {
+        feature: null, badge: '화성특례시 4개 구 · 병점구', badgeVirtual: true,
+        title: '병점구 — 역사·문화가 있는 원도심 생활권',
+        role: '병점구는 진안동·병점1·2동·반월동·화산동을 관할하는 구(2026.2.1. 출범)입니다. 면적 24.3㎢(3.5%)에 인구 약 17만 2천명(17.5%)이 사는 촘촘한 원도심 생활권입니다.',
+        benefit: '1호선·광역철도와 공항 접근성이 좋아지며 병점·진안 원도심 주민이 서부 만세구의 새 일자리와 배후 생활 인프라를 가깝게 누리는 연결 거점이 됩니다.',
+        anchor: new THREE.Vector3(0.7, 0.06, 1.55),
+        focusTarget: new THREE.Vector3(0.7, 0.2, 1.55),
+        focusDist: 5.0
+      },
+      dongtan: {
+        feature: null, badge: '화성특례시 4개 구 · 동탄구', badgeVirtual: true,
+        title: '동탄구 — 첨단산업·젊은 인구의 성장 동력',
+        role: '동탄구는 동탄1~9동을 관할하는 구(2026.2.1. 출범)입니다. 면적 56.3㎢(8.0%)에 인구 약 42만 2천명(42.7%)이 모여 화성특례시 인구의 절반 가까이를 이루는 성장 엔진입니다.',
+        benefit: '동탄의 반도체·첨단산업과 만세구의 국제공항·기아 EV·PBV 산단이 GTX·광역철도로 이어지며, 동탄구와 만세구가 함께 커지는 균형 성장 시너지를 기대해 볼 수 있습니다.',
+        anchor: new THREE.Vector3(2.85, 0.06, 1.5),
+        focusTarget: new THREE.Vector3(2.85, 0.2, 1.5),
+        focusDist: 5.6
       }
     };
 
     /* ══ 인프라 가상 체험 구역 6종 (인프라 포커스 필) ═════════════════ */
     const INFRA_ZONES = {
       logistics: {
-        pill: '물류', feature: 'hub', featureList: ['hub'], color: 0xffb066,
-        badge: '가상 체험 1 · 물류·항공화물',
-        title: '물류센터 · 에어카고 허브',
-        role: '공항 활주로 바로 위 북쪽에 붙은 자동화 화물 터미널과 컨테이너 야드, 반도체 클린룸 팹이 수원·동탄·평택 반도체 벨트와 공항을 한 묶음으로 잇는 개념의 물류 거점입니다.',
+        pill: '물류', feature: 'hub', featureList: ['hub', 'cargohub'], color: 0xffb066,
+        badge: '가상 체험 1 · 동북아 항공물류센터',
+        title: '동북아 항공물류센터 · 에어카고 허브 (개념)',
+        role: '공항 활주로 바로 위 북쪽에 붙은 동북아 항공물류센터(개념)입니다. 자동화 항공 화물터미널·콜드체인 창고·컨테이너 야드와 반도체 클린룸 팹이 한데 모여, 우정읍 기아 오토랜드 화성에서 올라온 완성차·부품과 수원·동탄·평택 반도체 화물을 공항·평택항·고속도로로 잇습니다.',
         points: [
-          '<b>하루 생활</b> 밤새 도착한 반도체·신선 화물이 무인 셔틀과 항공기로 다음 날 아침 출국',
-          '<b>일자리·산업</b> 수원·동탄·평택 기업이 화옹 공항으로 화물을 빠르게 보내는 상상',
-          '<b>다음 세대</b> 물류·창고·관제 전문 일자리가 지역 청년의 새 선택지로'
+          '<b>하루 생활</b> 밤새 도착한 반도체·신선 화물이 콜드체인·무인 셔틀·항공기로 다음 날 아침 출국',
+          '<b>기아·동북아 연계</b> 기아 오토랜드 화성의 완성차·부품이 항공·항만·고속도로 물류 회랑으로 수출',
+          '<b>일자리·산업</b> 물류·창고·관제·콜드체인 전문 일자리가 지역 청년의 새 선택지로'
         ],
-        benefit: '인천공항 중심이던 항공화물 흐름에 서남부 전용 거점이 더해지는 개념입니다. 공항·철도·고속도로가 맞닿아 원자재와 완제품의 이동 시간이 짧아지고, 관련 산업 투자와 일자리가 따라오는 효과를 기대해 볼 수 있습니다.',
-        anchor: localToWorld(3.93, 0.06, -0.89), radius: 0.62,
-        focusTarget: localToWorld(3.95, 0.38, -0.88), focusDist: 3.15,
-        ctaLabel: '📦 물류 허브 켜고 보기',
-        isAvailable: function () { return activeMap.hub; },
-        activate: function () { if (state.phase < 1) clickPhase(1); setChipOn('hub'); }
+        benefit: '인천공항 중심이던 항공화물 흐름에 서남부 전용 동북아 물류 거점이 더해지는 개념입니다. 공항·철도·고속도로·평택항이 맞닿아 원자재와 완제품의 이동 시간이 짧아지고, 관련 산업 투자와 일자리가 따라오는 효과를 기대해 볼 수 있습니다.',
+        anchor: localToWorld(3.93, 0.06, -0.89), radius: 0.78,
+        focusTarget: localToWorld(3.95, 0.42, -0.88), focusDist: 3.25,
+        ctaLabel: '📦 4단계로 켜고 보기',
+        isAvailable: function () { return activeMap.hub || activeMap.cargohub; },
+        activate: function () {
+          if (state.phase < 4) clickPhase(4);
+          else { setChipOn('hub'); setChipOn('cargohub'); }
+        }
       },
       transit: {
         pill: '교통', feature: 'rail', featureList: ['rail', 'gtx'], color: 0x3be4ff,
@@ -3238,7 +3895,7 @@
         pill: '교육', feature: 'edu', featureList: ['edu'], color: 0x9ddcff,
         badge: '가상 체험 3 · 교육·인재양성',
         title: '교육시설 · 글로벌 캠퍼스 & 항공·AI R&D 타운',
-        role: '공항 북서쪽 완충 녹지 옆, 밝은 유리 캠퍼스와 중정 광장·항공/AI 실습 랩·기숙사가 모인 개념의 교육·연구 타운입니다. 공항 개항(2단계)과 함께 캠퍼스가 자라납니다.',
+        role: '공항 북서쪽 완충 녹지 옆, 밝은 유리 캠퍼스와 중정 광장·항공/AI 실습 랩·기숙사가 모인 개념의 교육·연구 타운입니다. 국제교육·산학 캠퍼스가 들어서며 아이들과 손주들이 고향을 떠나지 않고도 배움을 이어 갑니다.',
         points: [
           '<b>배움</b> 항공정비·드론·AI 물류 인재를 현장 실습으로 키우는 캠퍼스',
           '<b>산학협력</b> 수원·동탄 대학·연구소와 공항 사이를 잇는 공동 R&D',
@@ -3247,9 +3904,9 @@
         benefit: '공항 운영·물류·첨단산업에 필요한 실무 인재를 지역에서 길러내는 개념입니다. 캠퍼스와 연구소가 공항·산업단지와 가까워 학생·교수·프로젝트가 오가며 지역의 미래 인재 경쟁력을 키우는 효과를 기대해 볼 수 있습니다.',
         anchor: localToWorld(-1.03, 0.07, -4.32), radius: 0.62,
         focusTarget: localToWorld(-1.03, 0.5, -4.32), focusDist: 3.05, focusDir: NORTH_VIEW_DIR,
-        ctaLabel: '⚡ 2단계로 켜고 보기',
+        ctaLabel: '🎓 5단계로 켜고 보기',
         isAvailable: function () { return activeMap.edu; },
-        activate: function () { if (state.phase < 2) clickPhase(2); }
+        activate: function () { if (state.phase < 5) clickPhase(5); else setChipOn('edu'); }
       },
       global: {
         pill: '해외투자', feature: 'global', featureList: ['global'], color: 0xf3d78a,
@@ -3264,9 +3921,9 @@
         benefit: '서울·수원·평택의 산업 기반과 공항을 등에 업은 국제 비즈니스 거점을 상상해 봅니다. 해외 기업 본사·컨퍼런스·R&D 투자가 지역으로 유입되며 상업·호텔·통번역·법률 서비스 일자리가 함께 생기는 효과를 기대할 수 있습니다.',
         anchor: localToWorld(4.85, 0.07, -4.4), radius: 0.72,
         focusTarget: localToWorld(4.85, 0.78, -4.38), focusDist: 3.35, focusDir: NORTH_VIEW_DIR,
-        ctaLabel: '⚡ 2단계로 켜고 보기',
+        ctaLabel: '🌐 5단계로 켜고 보기',
         isAvailable: function () { return activeMap.global; },
-        activate: function () { if (state.phase < 2) clickPhase(2); }
+        activate: function () { if (state.phase < 5) clickPhase(5); else setChipOn('global'); }
       },
       jobs: {
         pill: '고용', feature: 'jobs', featureList: ['jobs'], color: 0xffd38a,
@@ -3281,9 +3938,46 @@
         benefit: '공항 하나가 끝이 아니라 운영·정비·서비스·연구·물류로 이어지는 일자리 생태계를 만든다는 개념입니다. 청년이 지역에서 일하고 가족과 함께 살아갈 수 있는 자족형 고용 기반을 기대해 볼 수 있습니다.',
         anchor: localToWorld(1.66, 0.07, -4.4), radius: 0.78,
         focusTarget: localToWorld(1.66, 0.46, -4.36), focusDist: 3.2, focusDir: NORTH_VIEW_DIR,
-        ctaLabel: '⚡ 2단계로 켜고 보기',
+        ctaLabel: '💼 4단계로 켜고 보기',
         isAvailable: function () { return activeMap.jobs; },
-        activate: function () { if (state.phase < 2) clickPhase(2); }
+        activate: function () { if (state.phase < 4) clickPhase(4); }
+      },
+      lifestyle: {
+        pill: '만세구 생활·상업', feature: 'mall', featureList: ['mall', 'hotel', 'hospital', 'mart', 'culture'], color: 0xff9ecb,
+        badge: '가상 체험 7 · 만세구 생활·상업',
+        title: '만세구 생활·상업 지구 (개념)',
+        role: '공항 터미널 바로 남쪽, 서해 바다를 마주한 자리에 국제 쇼핑몰·특급 호텔·국제 종합병원·대형 마트·수변 휴식광장이 모인 개념의 공항 배후 생활·상업 지구입니다. 우측 도시 타일에서 건물별로 하나씩 켜고 끌 수 있으며, 4~5단계 도시에서는 하루 종일 사람과 셔틀이 오갑니다.',
+        points: [
+          '<b>주말 나들이</b> 국제 쇼핑몰과 수변 공원·마리나를 잇는 산책로에서 쇼핑·휴식·관광을 한 번에',
+          '<b>장보기·외식</b> 이마트·홈플러스급 대형 마트와 복합 리테일 파크에서 장을 보고 가족과 식사·영화',
+          '<b>의료·숙박</b> 국제 종합병원과 특급 호텔이 외국인 환자·여행객과 지역 주민의 진료·숙박을 함께 담당'
+        ],
+        benefit: '수원·화성·오산·평택 주민이 출국 전날 호텔에서 머물고, 쇼핑몰·대형마트에서 장을 보며, 병원 진료 후 수변 광장에서 쉬는 일상을 공항 옆에서 누린다는 개념입니다. 외국인 환자·관광객의 체류가 늘며 관광·의료·유통 서비스 일자리와 지역 상권이 함께 커지는 효과를 기대해 볼 수 있습니다. (특정 브랜드 입점 계약을 의미하지 않는 개념 모델입니다.)',
+        anchor: localToWorld(1.5, 0.06, 5.48), radius: 2.5,
+        focusTarget: localToWorld(1.35, 0.42, 5.45), focusDist: 8.6,
+        ctaLabel: '🛍️ 4단계로 켜고 보기',
+        isAvailable: function () { return activeMap.mall || activeMap.hotel || activeMap.hospital || activeMap.mart; },
+        activate: function () {
+          if (state.phase < 4) clickPhase(4);
+          else { setChipOn('mall'); setChipOn('hotel'); setChipOn('hospital'); setChipOn('mart'); }
+        }
+      },
+      auto: {
+        pill: '기아·동북아 물류', feature: 'auto', featureList: ['auto'], color: 0x5ff2c8,
+        badge: '가상 체험 8 · 기아 오토랜드·동북아 물류',
+        title: '기아 오토랜드 화성 ↔ 동북아 항공물류센터 (개념)',
+        role: '우정읍의 기아 오토랜드 화성(자동차 산업단지)에서 생산된 완성차와 부품이 EV·PBV 확장 단지와 물류 전용 회랑을 타고 화옹 공항의 동북아 항공물류센터, 평택항, 서해안고속도로로 이어지는 개념의 산업·물류 벨트입니다.',
+        points: [
+          '<b>생산</b> 공장동·EV 주행시험장·완성차 출고 야드에서 전기차와 PBV가 하루 종일 생산',
+          '<b>수출</b> 완성차·부품이 공항 화물터미널·평택항·고속도로로 빠르게 이동하는 동북아 수출 관문',
+          '<b>일자리</b> 제조·물류·정비·관제·R&D 일자리가 만세구에 함께 모여 청년이 돌아오는 산업 생태계'
+        ],
+        benefit: '이미 만세구에서 가동 중인 기아 오토랜드 화성에 국제공항과 동북아 물류 회랑이 더해지며, 제조와 물류·항만·항공이 한 묶음으로 커진다는 개념입니다. 완성차 수출의 시간·비용이 줄고, EV·PBV와 물류 서비스 일자리가 지역에 쌓이는 효과를 기대해 볼 수 있습니다. (확장 단지·물류 회랑·동북아 항공물류센터는 개념 시뮬레이션입니다.)',
+        anchor: new THREE.Vector3(-6.5, 0.07, 1.9), radius: 1.55,
+        focusTarget: new THREE.Vector3(-6.15, 0.3, 3.85), focusDist: 10.2,
+        ctaLabel: '🚗 4단계로 켜고 보기',
+        isAvailable: function () { return activeMap.auto; },
+        activate: function () { if (state.phase < 4) clickPhase(4); else setChipOn('auto'); }
       },
       cities: {
         pill: '주변도시', feature: null, featureList: ['skyline', 'eco', 'culture'], color: 0xf3d78a,
@@ -3298,15 +3992,44 @@
         benefit: '공항이 배후도시의 주거·여가·상업·관광을 함께 끌어올리는 개념입니다. 수도권 남부 서해안에 새로운 생활 중심지가 생겨, 기존 도시들과 시너지를 내며 다음 세대가 살고 싶어 하는 지역으로 성장하는 모습을 상상할 수 있습니다.',
         anchor: localToWorld(1.3, 0.06, 0.4), radius: 2.78,
         focusTarget: localToWorld(1.6, 0.45, 0.55), focusDist: 7.7,
-        ctaLabel: '🏙️ 3단계 통합도시로 보기',
+        ctaLabel: '🏙️ 5단계 통합 공항도시로 보기',
         isAvailable: function () { return activeMap.skyline && activeMap.eco && activeMap.culture; },
-        activate: function () { if (state.phase < 3) clickPhase(3); }
+        activate: function () { if (state.phase < 5) clickPhase(5); }
       }
     };
 
     /* ══ 초기 라벨 표시 상태 정의 ═══════════════════════════════════ */
     // count means: hide when zoomed if minor (count===2); route labels also hide when zoomed.
     labelsEl.querySelectorAll('.sc3d-label.is-feature').forEach(function (el) { el.classList.add('is-off'); });
+
+    /* ══ 그림자 비용 최적화: 작은 장식·발광·투명 메시는 그림자 패스에서 제외 ══ */
+    (function optimizeShadows() {
+      const _bb = new THREE.Box3();
+      const _sz = new THREE.Vector3();
+      scene.updateMatrixWorld(true);
+      scene.traverse(function (o) {
+        if (!o.isMesh || o.isInstancedMesh) return;
+        const mat = o.material;
+        if (!mat) return;
+        const mats = Array.isArray(mat) ? mat : [mat];
+        let glowOnly = true;
+        for (let i = 0; i < mats.length; i++) {
+          const m = mats[i];
+          if (!m) continue;
+          if (!(m.isMeshBasicMaterial || m.blending === THREE.AdditiveBlending || m.transparent)) { glowOnly = false; break; }
+        }
+        if (glowOnly) { o.castShadow = false; o.receiveShadow = false; return; }
+        const geo = o.geometry;
+        if (!geo) return;
+        if (!geo.boundingBox) geo.computeBoundingBox();
+        if (!geo.boundingBox) return;
+        _bb.copy(geo.boundingBox);
+        _bb.getSize(_sz);
+        const maxDim = Math.max(_sz.x * Math.abs(o.scale.x), _sz.y * Math.abs(o.scale.y), _sz.z * Math.abs(o.scale.z));
+        if (maxDim < 0.3) { o.castShadow = false; o.receiveShadow = false; }
+        else if (maxDim < 0.7) { o.castShadow = false; }
+      });
+    })();
 
     /* ══ 상태 업데이트 (simulator.js 훅) ════════════════════════════ */
     const state = { phase: 0 };
@@ -3383,7 +4106,7 @@
     }
 
     function update(phase, toggles) {
-      phase = clamp(parseInt(phase, 10) || 0, 0, 3);
+      phase = clamp(parseInt(phase, 10) || 0, 0, 5);
       const list = normalizeToggles(toggles);
       const set = {};
       list.forEach(function (id) {
@@ -3391,25 +4114,30 @@
         set[key] = true;
       });
       state.phase = phase;
+      // 단계별 기반 시설 (0~5단계 개념 시나리오)
       setFeature('rail', phase >= 1);
       setFeature('airport', phase >= 2);
-      setFeature('skyline', phase >= 3);
-      setFeature('eco', !!set.eco);
-      setFeature('hub', !!set.hub);
-      setFeature('culture', !!set.culture);
-      setFeature('gtx', !!set.gtx);
-      // 2단계 공항 개항과 함께 자라는 주변 인프라 (교육·국제비즈니스·고용)
-      setFeature('edu', phase >= 2);
-      setFeature('global', phase >= 2);
-      setFeature('jobs', phase >= 2 || !!set.hub);
+      setFeature('construction', phase === 2);
+      setFeature('open', phase >= 3);
+      setFeature('skyline', phase >= 5);
+      setFeature('jobs', phase >= 4);
+      // 12개 도시 타일 토글 (각각 매칭되는 3D 건물군을 스프링 성장/축소)
+      const tileKeys = ['eco', 'hub', 'culture', 'gtx', 'mall', 'hotel', 'hospital', 'mart', 'edu', 'auto', 'cargohub', 'global'];
+      tileKeys.forEach(function (k) { setFeature(k, !!set[k]); });
+      // 파생 그룹: 생활·상업 공통 바닥·도로·보행자 / 물류 허브 공통 패드
+      setFeature('lifeCommon', !!(set.mall || set.hotel || set.hospital || set.mart || set.culture));
+      setFeature('hubArea', !!(set.hub || set.cargohub));
       // traffic density target
       let tt = 0.1;
-      if (phase >= 1) tt = 0.46;
-      if (phase >= 2) tt = 0.64;
-      if (phase >= 3) tt = 0.82;
-      if (set.hub) tt += 0.08;
+      if (phase >= 1) tt = 0.4;
+      if (phase >= 3) tt = 0.62;
+      if (phase >= 5) tt = 0.82;
+      if (set.hub) tt += 0.05;
       if (set.culture) tt += 0.04;
       if (set.gtx) tt += 0.04;
+      if (set.mall) tt += 0.03;
+      if (set.cargohub) tt += 0.03;
+      if (set.auto) tt += 0.02;
       trafficState.target = clamp(tt, 0.08, 1.0);
     }
 
@@ -3424,15 +4152,17 @@
       const d = (dir || VIEW_DIR).clone().normalize();
       return { target: target.clone(), pos: target.clone().addScaledVector(d, dist) };
     }
-    function overviewBaseTarget() { return new THREE.Vector3(-0.15, 0.05, 0.15); }
+    // 첫 화면에서 화옹지구 다이오라마(공항·항공기·생활상업 지구)가 크게 보이도록
+    // 수도권 남서부(인천공항·서울·수원·동탄·평택·화옹) 권역에 맞춘 조망.
+    function overviewBaseTarget() { return new THREE.Vector3(-2.0, 0.05, 0.78); }
     function overviewDist() {
       const aspect = camera.aspect || 1.35;
       const vf = THREE.MathUtils.degToRad(camera.fov) / 2;
       const halfH = Math.tan(vf);
-      const dW = 18.3 / (halfH * aspect);
-      const dH = 12.6 / halfH;
-      const margin = aspect < 1.0 ? 1.27 : 1.16;
-      return clamp(Math.max(dW, dH) * margin + (aspect < 1.0 ? 2.5 : 1.6), 30, 108);
+      const dW = 10.6 / (halfH * aspect);
+      const dH = 8.8 / halfH;
+      const margin = aspect < 1.0 ? 1.13 : 1.04;
+      return clamp(Math.max(dW, dH) * margin + (aspect < 1.0 ? 2.0 : 0.8), 22, 108);
     }
     function getViewPose(name) {
       if (name === 'airport') return makePose(localToWorld(2.8, 0.3, 2.05), 4.7);
@@ -3497,7 +4227,15 @@
       cardTitle.textContent = lmDyn.title;
       cardRole.textContent = lmDyn.role;
       cardBenefit.textContent = lmDyn.benefit;
-      if (cardPointsEl) { cardPointsEl.innerHTML = ''; cardPointsEl.hidden = true; }
+      if (cardPointsEl) {
+        if (lmDyn.points && lmDyn.points.length) {
+          cardPointsEl.innerHTML = lmDyn.points.map(function (p) { return '<li>' + p + '</li>'; }).join('');
+          cardPointsEl.hidden = false;
+        } else {
+          cardPointsEl.innerHTML = '';
+          cardPointsEl.hidden = true;
+        }
+      }
       if (cardActivateBtn) cardActivateBtn.hidden = true;
       cardEl.dataset.kind = 'landmark';
       cardEl.dataset.landmark = id;
@@ -3792,7 +4530,8 @@
     }
 
     function stepFlights(dt) {
-      const active = activeMap.airport && featureLevel.airport > 0.25;
+      const active = activeMap.open && featureLevel.open > 0.25;
+      const trailBase = 0.52 * moodW.day + 0.74 * moodW.sunset + 0.9 * moodW.night;
       for (let i = 0; i < flights.length; i++) {
         const f = flights[i];
         if (!active) {
@@ -3803,42 +4542,68 @@
         let p;
         if (REDUCED) p = f.staticP;
         else p = ((worldT + f.offset) % f.dur) / f.dur;
-        // hide/reset gap? wrap at 1: scale ramp in/out
-        const ramp = smoothstep(0, 0.035, p) * (1 - smoothstep(0.965, 1, p));
+        const ramp = smoothstep(0, 0.03, p) * (1 - smoothstep(0.97, 1, p));
         if (ramp < 0.03) {
           f.holder.visible = false;
           f.trail.visible = false;
           continue;
         }
-        const pos = orientAlong(f.holder, f.curve, clamp(p, 0.001, 0.999), 0);
-        // bank calculation from curvature using two nearby tangents
-        const tA = f.curve.getTangentAt(clamp(p - 0.012, 0, 1));
-        const tB = f.curve.getTangentAt(clamp(p + 0.012, 0, 1));
-        const dT = tB.clone().sub(tA);
-        // lateral acceleration relative to right vector
-        const lat = dT.dot(_vRight);
-        const bank = clamp(-lat * 26, -0.55, 0.55);
-        // apply bank by multiplying quaternion (recompute from held base)
-        _qRoll.setFromAxisAngle(new THREE.Vector3(0, 0, 1), bank);
+        const pc = clamp(p, 0.001, 0.999);
+        const pos = sampleAt(f.samples, pc);
+        _vFwd.copy(_st);
+        _vRight.crossVectors(_vFwd, _vUpW);
+        if (_vRight.lengthSq() < 1e-6) _vRight.set(1, 0, 0);
+        _vRight.normalize();
+        _vUp.crossVectors(_vRight, _vFwd).normalize();
+        _mBasis.makeBasis(_vRight, _vUp, _vFwd);
+        _qBase.setFromRotationMatrix(_mBasis);
+        f.holder.quaternion.copy(_qBase);
+        // bank from curvature (sample tangents ahead/behind in precomputed table)
+        const SN = f.samples.N;
+        const tA = f.samples.tans[Math.max(0, Math.round(clamp(pc - 0.014, 0, 1) * (SN - 1)))];
+        const tB = f.samples.tans[Math.min(SN - 1, Math.round(clamp(pc + 0.014, 0, 1) * (SN - 1)))];
+        const lat = (tB.x - tA.x) * _vRight.x + (tB.y - tA.y) * _vRight.y + (tB.z - tA.z) * _vRight.z;
+        const bank = clamp(-lat * 16, -0.5, 0.5);
+        _qRoll.setFromAxisAngle(_vSide, bank);
         f.holder.quaternion.multiply(_qRoll);
         f.holder.position.copy(pos);
         const sc = f.scale * ramp;
         f.holder.scale.setScalar(sc);
         f.holder.visible = true;
-        // lift a touch (landing gear none; y already on curve)
-        // nav light sprite scaling compensate
-        // trail
+        // white anti-collision strobe
+        const strobeOn = Math.sin(worldT * 8.0 + i * 1.9) > 0.72 ? 1 : 0;
+        f.strobe.material.opacity = strobeOn * 0.95;
+        // arrivals: landing light cone on final approach
         const alt = pos.y;
-        const showTrail = alt > 0.85 && p > 0.03 && p < 0.96;
+        const approach = f.arrival && p > 0.16 && p < 0.86 && alt < 3.1;
+        f.beam.visible = approach;
+        if (approach) {
+          const bm = smoothstep(0.16, 0.3, p) * (1 - smoothstep(0.7, 0.86, p));
+          f.beamMat.opacity = (0.14 + 0.36 * (moodW.night * 0.9 + moodW.sunset * 0.55 + moodW.day * 0.35)) * bm;
+        }
+        // contrail ribbon
+        const showTrail = alt > 0.72 && p > 0.04 && p < 0.96;
         f.trail.visible = showTrail;
+        f.trail.material.opacity = trailBase;
         if (showTrail) {
-          const trailLen = f.trailArr;
+          const arr = f.trailArr;
           for (let k = 0; k < TRAIL_N; k++) {
-            const uu = clamp(p - k * 0.0085, 0, 1);
-            const q = f.curve.getPointAt(uu);
-            trailLen[k * 3] = q.x;
-            trailLen[k * 3 + 1] = q.y + 0.02;
-            trailLen[k * 3 + 2] = q.z;
+            const uu = clamp(p - k * 0.0095, 0, 1);
+            const fi = uu * (SN - 1);
+            const i0 = Math.floor(fi), i1 = Math.min(SN - 1, i0 + 1), fr = fi - i0;
+            const p0 = f.samples.pts[i0], p1 = f.samples.pts[i1];
+            const t0 = f.samples.tans[i0], t1 = f.samples.tans[i1];
+            const px = p0.x + (p1.x - p0.x) * fr;
+            const py = p0.y + (p1.y - p0.y) * fr;
+            const pz = p0.z + (p1.z - p0.z) * fr;
+            const tx = t0.x + (t1.x - t0.x) * fr;
+            const tz = t0.z + (t1.z - t0.z) * fr;
+            const tl = Math.hypot(tx, tz) || 1;
+            const nx = tz / tl, nz = -tx / tl;
+            const w = 0.016 + 0.075 * (1 - k / (TRAIL_N - 1));
+            const o = k * 6;
+            arr[o] = px + nx * w; arr[o + 1] = py + 0.02; arr[o + 2] = pz + nz * w;
+            arr[o + 3] = px - nx * w; arr[o + 4] = py + 0.02; arr[o + 5] = pz - nz * w;
           }
           f.trail.geometry.attributes.position.needsUpdate = true;
         }
@@ -3975,6 +4740,9 @@
     }
 
     const _commDummy = new THREE.Object3D();
+    const _lifeDummy = new THREE.Object3D();
+    const _busP = new THREE.Vector3();
+    const _busT = new THREE.Vector3();
     function stepMiscAnim(dt) {
       // employment commuter flow dots (jobs)
       if (jobsCommuterInst) {
@@ -4000,6 +4768,60 @@
           jobsCommuterInst.instanceMatrix.needsUpdate = true;
         }
       }
+      // ── 생활·상업 지구: 순환 셔틀버스 · 보행자 도트 · 분수 ──
+      const lifeOn = activeMap.lifeCommon && featureLevel.lifeCommon > 0.18;
+      if (lifestyleAnim.buses.length) {
+        for (let i = 0; i < lifestyleAnim.buses.length; i++) {
+          const b = lifestyleAnim.buses[i];
+          if (!lifeOn) { b.obj.visible = false; continue; }
+          b.obj.visible = true;
+          const t = REDUCED ? (b.offset + 0.25) % 1 : ((worldT * b.speed / lifestyleAnim.busLen) + b.offset) % 1;
+          lifestyleAnim.busCurve.getPointAt(t, _busP);
+          lifestyleAnim.busCurve.getTangentAt(t, _busT);
+          b.obj.position.set(_busP.x, 0.042, _busP.z);
+          b.obj.rotation.y = Math.atan2(_busT.x, _busT.z);
+          b.obj.scale.setScalar(0.55 + 0.45 * Math.min(1, featureLevel.lifeCommon * 1.4));
+        }
+      }
+      if (lifestyleAnim.walkers) {
+        lifestyleAnim.walkers.visible = lifeOn;
+        if (lifeOn) {
+          const wd = lifestyleAnim.walkerData;
+          for (let i = 0; i < wd.length; i++) {
+            const w = wd[i];
+            let x, z;
+            if (w.kind === 'ring') {
+              const a = worldT * w.speed + w.phase;
+              x = w.cx + Math.cos(a) * w.rx;
+              z = w.cz + Math.sin(a) * w.rz;
+            } else if (w.x0 === w.x1) {
+              const dist = Math.abs(w.z1 - w.z0) || 1;
+              let s = ((worldT * (w.v / dist) + w.phase) % 2 + 2) % 2;
+              if (s > 1) s = 2 - s;
+              x = w.x0 + Math.sin(worldT * 1.3 + w.wob) * 0.03;
+              z = w.z0 + (w.z1 - w.z0) * s;
+            } else {
+              const dist = Math.abs(w.x1 - w.x0) || 1;
+              let s = ((worldT * (w.v / dist) + w.phase) % 2 + 2) % 2;
+              if (s > 1) s = 2 - s;
+              x = w.x0 + (w.x1 - w.x0) * s;
+              z = w.z + Math.sin(worldT * 1.5 + w.wob) * 0.025;
+            }
+            _lifeDummy.position.set(x, 0.062 + Math.sin(worldT * 4 + i) * 0.006, z);
+            _lifeDummy.scale.setScalar(0.85 + 0.25 * Math.abs(Math.sin(w.phase + i)));
+            _lifeDummy.rotation.set(0, 0, 0);
+            _lifeDummy.updateMatrix();
+            lifestyleAnim.walkers.setMatrixAt(i, _lifeDummy.matrix);
+          }
+          lifestyleAnim.walkers.instanceMatrix.needsUpdate = true;
+        }
+      }
+      for (let i = 0; i < lifestyleAnim.fountains.length; i++) {
+        const f = lifestyleAnim.fountains[i];
+        const s = f.base * (0.86 + 0.2 * Math.sin(worldT * 3.4 + f.phase));
+        f.sp.scale.set(s, s * 1.15, 1);
+        f.sp.material.opacity = 0.42 + 0.2 * Math.sin(worldT * 4.1 + f.phase);
+      }
       // ferris wheel
       if (ferrisAnim.wheel) {
         if (!REDUCED) ferrisAnim.angle = worldT * 0.28;
@@ -4015,6 +4837,41 @@
       // radar
       const radar = airportGroup.userData.towerRadar;
       if (radar) radar.rotation.y = worldT * 1.7;
+      // 공항 착공 현장 타워크레인 회전 (2단계)
+      const cranes = airportGroup.userData.cranes;
+      if (cranes && activeMap.construction) {
+        for (let i = 0; i < cranes.length; i++) {
+          const cr = cranes[i];
+          if (!REDUCED) cr.jib.rotation.y = cr.phase + worldT * cr.speed;
+        }
+      }
+      // 기아 오토랜드 주행시험장 전기차 + 물류 회랑 펄스
+      if (kiaAnim.trackers.length) {
+        for (let i = 0; i < kiaAnim.trackers.length; i++) {
+          const k = kiaAnim.trackers[i];
+          const a = REDUCED ? k.phase : worldT * k.speed + k.phase;
+          k.obj.position.set(k.cx + Math.cos(a) * k.rx, 0.042, k.cz + Math.sin(a) * k.rz);
+          k.obj.rotation.y = -a - Math.PI / 2;
+        }
+      }
+      if (kiaAnim.corridorGroup) {
+        const lvl = featureLevel.auto;
+        kiaAnim.corridorGroup.visible = lvl > 0.02;
+        if (lvl > 0.02) {
+          const base = Math.min(1, lvl) * (0.5 + 0.35 * moodW.night + 0.15 * moodW.sunset);
+          kiaAnim.corridorMats[0].opacity = base * 0.85;
+          kiaAnim.corridorMats[1].opacity = base * 0.9;
+          for (let i = 0; i < kiaAnim.pulses.length; i++) {
+            const p = kiaAnim.pulses[i];
+            const t = (((REDUCED ? p.offset + 0.2 : worldT * p.speed + p.offset) % 1) + 1) % 1;
+            kiaAnim.curve.getPointAt(t, p.sp.position);
+            p.sp.visible = true;
+            const sc = 0.22 * (0.8 + 0.25 * Math.sin(worldT * 5 + i * 1.7));
+            p.sp.scale.set(sc, sc, 1);
+            p.sp.material.opacity = base * (0.7 + 0.3 * Math.sin(worldT * 6 + i));
+          }
+        }
+      }
       // bobbers
       for (let i = 0; i < bobbers.length; i++) {
         const b = bobbers[i];
@@ -4144,9 +5001,11 @@
           if (!l.active) hide = true;
           if (!zoomedState) hide = true;
         } else if (l.kind === 'route') {
-          if (zoomedState) hide = true;
+          if (zoomedState || !l.active) hide = true;
         } else if (l.kind === 'city-minor') {
           if (zoomedState) hide = true;
+        } else if (l.kind === 'district') {
+          if (!l.active) hide = true;
         } else if (l.kind === 'hero') {
           // always visible
         }
@@ -4158,8 +5017,12 @@
             const y = (-_proj.y * 0.5 + 0.5) * h;
             if (x < -60 || x > w + 60 || y < -30 || y > h + 40) hide = true;
             else {
-              el.style.left = x.toFixed(1) + 'px';
-              el.style.top = y.toFixed(1) + 'px';
+              const rx = x.toFixed(1), ry = y.toFixed(1);
+              if (l._lx !== rx || l._ly !== ry) {
+                l._lx = rx; l._ly = ry;
+                el.style.left = rx + 'px';
+                el.style.top = ry + 'px';
+              }
             }
           }
         }

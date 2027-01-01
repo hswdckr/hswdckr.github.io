@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#081B36" />
+  <title>만세구 비전 — 고립에서 개방으로: 만세구와 화성 서부의 다음 30년 | HSWDC 화서협</title>
+  <meta name="description" content="화성특례시 4개 구 균형 발전 비교, 기아 오토랜드 화성 PBV·동북아 물류 허브 시너지, 공항 이전·이후의 정주·교육·세대 상생 비전을 검증된 공식 자료와 개념 시나리오로 구분해 담은 화서협 비전 대시보드." />
+  <meta property="og:title" content="만세구 비전 — 고립에서 개방으로: 만세구와 화성 서부의 다음 30년" />
+  <meta property="og:description" content="검증된 공식 자료와 투명한 시나리오로 그리는 만세구와 화성 서부의 다음 30년 비전 대시보드" />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+
+  <!-- 테마 조기 적용(FOUC 방지) -->
+  <script>(function(){try{if(localStorage.getItem('hswdc-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20270101s" />
+  <link rel="stylesheet" href="../assets/css/manse-vision.css?v=20270101a" />
+
+  <!-- Chart.js (CDN · 실패 시 자체 SVG 폴백) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="../assets/js/manse-vision.js?v=20270101a" defer></script>
+</head>
+<body class="mv-page">
+
+<!-- ─── NAVIGATION ─── -->
+<div id="nav-overlay" class="nav-overlay"></div>
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo" aria-label="화서협 홈으로">
+      <img src="../assets/img/logo.png?v=20270101g" alt="HSWDC 로고" class="logo-stamp" />
+      <div class="logo-text">
+        <span class="logo-ko">화서협</span>
+        <span class="logo-en">HSWDC</span>
+      </div>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="메뉴 열기" aria-controls="navLinks" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="intro.html"><span class="nav-ico" aria-hidden="true">🏛️</span>협의회 소개</a></li>
+      <li><a href="why.html"><span class="nav-ico" aria-hidden="true">📍</span>화옹지구 당위성</a></li>
+      <li><a href="evidence.html"><span class="nav-ico" aria-hidden="true">📊</span>데이터 근거</a></li>
+      <li><a href="impact.html"><span class="nav-ico" aria-hidden="true">📈</span>경제적 효과</a></li>
+      <li><a href="manse-vision.html" class="nav-active" aria-current="page"><span class="nav-ico" aria-hidden="true">🌅</span>만세구 비전</a></li>
+      <li><a href="noise.html"><span class="nav-ico" aria-hidden="true">🌿</span>소음·생태 공존</a></li>
+      <li><a href="winwin.html"><span class="nav-ico" aria-hidden="true">🤝</span>상생 윈윈 방안</a></li>
+      <li><a href="policy.html"><span class="nav-ico" aria-hidden="true">📋</span>정책 제안</a></li>
+      <li><a href="press.html"><span class="nav-ico" aria-hidden="true">📰</span>언론 및 연구</a></li>
+      <li><a href="documents.html"><span class="nav-ico" aria-hidden="true">📂</span>자료실</a></li>
+      <li><a href="gallery.html"><span class="nav-ico" aria-hidden="true">📷</span>갤러리</a></li>
+      <li><a href="calendar.html"><span class="nav-ico" aria-hidden="true">📅</span>협회일정</a></li>
+      <li><a href="contact.html"><span class="nav-ico" aria-hidden="true">✉️</span>문의하기</a></li>
+      <li><a href="simulator.html"><span class="nav-ico" aria-hidden="true">✈️</span>공항 체험</a></li>
+      <li><a href="petition.html" class="nav-cta"><span class="nav-ico" aria-hidden="true">✍️</span>청원 참여</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="mv-main">
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="mv-hero" id="top">
+    <div class="mv-hero-bg" aria-hidden="true"></div>
+    <span class="mv-orb mv-orb--1" aria-hidden="true"></span>
+    <span class="mv-orb mv-orb--2" aria-hidden="true"></span>
+    <div class="container">
+      <div class="mv-hero-content">
+        <div class="mv-eyebrow"><span class="mv-dot" aria-hidden="true"></span>HSWDC 비전 대시보드 · 2027</div>
+        <span class="mv-hero-kicker">고립에서 개방으로</span>
+        <h1>만세구와 화성 서부의<br /><span class="mv-grad">다음 30년</span></h1>
+        <p class="mv-hero-sub">
+          불안과 배척이 아닌, <strong>미래와 비전</strong>으로.<br />
+          자녀와 후손이 고향을 떠나지 않고도 세계와 만나고, 일하고, 가정을 이루는 도시.<br />
+          화성 서부의 다음 30년을 <strong>검증된 데이터</strong>와 <strong>투명한 시나리오</strong>로 그립니다.
+        </p>
+        <div class="mv-hero-actions">
+          <a href="simulator.html" class="btn mv-btn-sim">✈️ 3D 공항 체험 시뮬레이터 열기</a>
+          <a href="#compare" class="btn btn-outline">📊 4개 구 비교 대시보드</a>
+          <a href="#sources" class="btn btn-outline">📚 검증된 근거 자료</a>
+        </div>
+        <div class="mv-hero-stats" aria-label="핵심 검증 지표">
+          <div class="mv-hstat">
+            <div class="mv-hstat-num" data-target="235486" data-suffix="명">235,486명</div>
+            <div class="mv-hstat-label">만세구 주민등록 인구 (화성시의 23.8%, 2025.12)</div>
+            <span class="mv-hstat-src">행정안전부 주민등록 · 연합뉴스 2026.01.20</span>
+          </div>
+          <div class="mv-hstat">
+            <div class="mv-hstat-num" data-target="466.5" data-suffix="㎢">466.5㎢</div>
+            <div class="mv-hstat-label">만세구 면적 — 화성시 전체의 66.6%</div>
+            <span class="mv-hstat-src">연합뉴스 2026.01.20 · 화성특례시</span>
+          </div>
+          <div class="mv-hstat">
+            <div class="mv-hstat-num" data-target="53" data-suffix="만대">53만대</div>
+            <div class="mv-hstat-label">기아 오토랜드 화성 연간 생산능력 (2024)</div>
+            <span class="mv-hstat-src">기아 지속가능경영보고서 2024</span>
+          </div>
+          <div class="mv-hstat">
+            <div class="mv-hstat-num" data-target="36" data-suffix="%">36%</div>
+            <div class="mv-hstat-label">경기도 항공화물 전국 비중 (금액 기준, 2023)</div>
+            <span class="mv-hstat-src">경기도 연구용역 2024 · 이코노미세계 2026.12</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mv-scroll-cue" aria-hidden="true"><span>SCROLL</span><span></span></div>
+  </section>
+
+  <!-- ═══════════ 01 · 4개 구 비교 대시보드 ═══════════ -->
+  <section class="mv-section" id="compare" data-scenario="now">
+    <div class="container">
+      <div class="mv-head reveal">
+        <div class="section-tag light">01 · 균형 발전 비교 대시보드</div>
+        <h2 class="mv-title">같은 시, 다른 세계 — <span class="mv-gold">네 개의 구</span></h2>
+        <p class="mv-desc">
+          2026년 2월 1일, 화성특례시는 전국 최초로 <strong>만세구·효행구·병점구·동탄구</strong> 4개 일반구를 동시에 출범시켰습니다.
+          만세구는 화성시 면적의 66.6%를 품지만 인구는 23.8%에 머뭅니다.
+          같은 시 안의 교통·교육·의료·일자리 격차, 그리고 공항과 인프라가 이 지형을 어떻게 바꿀 수 있는지 비교합니다.
+        </p>
+        <div class="mv-legend">
+          <span><span class="mv-tag mv-tag--official">✓ 공식·검증 자료</span> 공개 출처가 있는 현황 수치</span>
+          <span><span class="mv-tag mv-tag--concept">◇ 개념·시나리오 추정</span> 이해를 돕는 편집부 시뮬레이션(공식 전망 아님)</span>
+        </div>
+      </div>
+
+      <div class="mv-region-grid" id="mvRegionCards">
+        <button type="button" class="mv-card mv-region" data-region="manse" aria-pressed="false">
+          <div class="mv-region-top">
+            <span class="mv-region-name">만세구</span>
+            <span class="mv-region-swatch" aria-hidden="true"></span>
+          </div>
+          <div class="mv-region-kw">풍요로운 자연과 산업자원이 어우러진 융복합 혁신도시</div>
+          <div class="mv-region-pop">235,486<small>명</small></div>
+          <div class="mv-region-meter" aria-hidden="true"><span style="--mv-w:55.7%"></span></div>
+          <div class="mv-region-facts">
+            <span>면적 <b>466.58㎢</b> · 시의 66.6%</span>
+            <span>3읍 6면 1동 · 인구밀도 <b>506명/㎢</b></span>
+            <span>서해선 향남·화성시청·서화성역(2024.11)</span>
+            <span>화성중앙종합병원 종합병원 승격(2025.5)</span>
+          </div>
+          <div class="mv-region-foot"><span class="mv-tag mv-tag--official">✓ 공식·검증</span><span class="mv-note" style="margin:0">클릭해 강조</span></div>
+        </button>
+
+        <button type="button" class="mv-card mv-region" data-region="hyohaeng" aria-pressed="false">
+          <div class="mv-region-top">
+            <span class="mv-region-name">효행구</span>
+            <span class="mv-region-swatch" aria-hidden="true"></span>
+          </div>
+          <div class="mv-region-kw">모두가 누리는 교육중심의 자연친화적 정주도시</div>
+          <div class="mv-region-pop">159,021<small>명</small></div>
+          <div class="mv-region-meter" aria-hidden="true"><span style="--mv-w:37.6%"></span></div>
+          <div class="mv-region-facts">
+            <span>면적 <b>153.48㎢</b> · 시의 21.9%</span>
+            <span>1읍 3면 1동 · 인구밀도 <b>1,036명/㎢</b></span>
+            <span>대학 7곳 밀집(수원대·협성대·장안대 등)</span>
+            <span>수인분당선 어천·야목역</span>
+          </div>
+          <div class="mv-region-foot"><span class="mv-tag mv-tag--official">✓ 공식·검증</span><span class="mv-note" style="margin:0">클릭해 강조</span></div>
+        </button>
+
+        <button type="button" class="mv-card mv-region" data-region="byeongjeom" aria-pressed="false">
+          <div class="mv-region-top">
+            <span class="mv-region-name">병점구</span>
+            <span class="mv-region-swatch" aria-hidden="true"></span>
+          </div>
+          <div class="mv-region-kw">역사와 첨단기술이 만나는 사람중심의 성장도시</div>
+          <div class="mv-region-pop">172,909<small>명</small></div>
+          <div class="mv-region-meter" aria-hidden="true"><span style="--mv-w:40.9%"></span></div>
+          <div class="mv-region-facts">
+            <span>면적 <b>24.30㎢</b> · 시의 3.5%</span>
+            <span>5개 동 · 인구밀도 <b>7,116명/㎢</b></span>
+            <span>1호선 병점역 · GTX-C 병점 연장 추진</span>
+            <span>원광종합병원 263병상 · 융릉·건릉</span>
+          </div>
+          <div class="mv-region-foot"><span class="mv-tag mv-tag--official">✓ 공식·검증</span><span class="mv-note" style="margin:0">클릭해 강조</span></div>
+        </button>
+
+        <button type="button" class="mv-card mv-region" data-region="dongtan" aria-pressed="false">
+          <div class="mv-region-top">
+            <span class="mv-region-name">동탄구</span>
+            <span class="mv-region-swatch" aria-hidden="true"></span>
+          </div>
+          <div class="mv-region-kw">도시와 자연이 공존하고 4차산업을 선도하는 미래산업 경제도시</div>
+          <div class="mv-region-pop">422,553<small>명</small></div>
+          <div class="mv-region-meter" aria-hidden="true"><span style="--mv-w:100%"></span></div>
+          <div class="mv-region-facts">
+            <span>면적 <b>56.32㎢</b> · 시의 8.0%</span>
+            <span>동탄1~9동 · 인구밀도 <b>7,503명/㎢</b></span>
+            <span>GTX-A 동탄~수서(2024.3.30) · KTX/SRT 동탄역</span>
+            <span>동탄한림대병원 762병상 · 삼성전자 화성캠퍼스</span>
+          </div>
+          <div class="mv-region-foot"><span class="mv-tag mv-tag--official">✓ 공식·검증</span><span class="mv-note" style="margin:0">클릭해 강조</span></div>
+        </button>
+      </div>
+
+      <!-- Verified stat bars -->
+      <div class="mv-panel reveal">
+        <div class="mv-panel-head">
+          <div class="mv-panel-title">📐 공식 통계로 본 네 개 구의 크기 <span class="mv-tag mv-tag--official">✓ 공식·검증 자료</span></div>
+          <div class="mv-tabs" role="tablist" aria-label="지표 선택">
+            <button type="button" class="mv-tab" role="tab" data-metric="pop" aria-selected="true">인구</button>
+            <button type="button" class="mv-tab" role="tab" data-metric="area" aria-selected="false">면적</button>
+            <button type="button" class="mv-tab" role="tab" data-metric="density" aria-selected="false">인구밀도</button>
+          </div>
+        </div>
+        <div class="mv-bars" id="mvBars" aria-live="polite">
+          <div class="mv-bar-row" data-key="manse">
+            <div class="mv-bar-label">만세구</div>
+            <div class="mv-bar-track"><div class="mv-bar-fill" style="--mv-c:#e3c57a;width:55.7%"></div></div>
+            <div class="mv-bar-val">235,486명</div>
+          </div>
+          <div class="mv-bar-row" data-key="hyohaeng">
+            <div class="mv-bar-label">효행구</div>
+            <div class="mv-bar-track"><div class="mv-bar-fill" style="--mv-c:#34d399;width:37.6%"></div></div>
+            <div class="mv-bar-val">159,021명</div>
+          </div>
+          <div class="mv-bar-row" data-key="byeongjeom">
+            <div class="mv-bar-label">병점구</div>
+            <div class="mv-bar-track"><div class="mv-bar-fill" style="--mv-c:#60a5fa;width:40.9%"></div></div>
+            <div class="mv-bar-val">172,909명</div>
+          </div>
+          <div class="mv-bar-row" data-key="dongtan">
+            <div class="mv-bar-label">동탄구</div>
+            <div class="mv-bar-track"><div class="mv-bar-fill" style="--mv-c:#a78bfa;width:100%"></div></div>
+            <div class="mv-bar-val">422,553명</div>
+          </div>
+        </div>
+        <p class="mv-note">
+          <b>출처</b> · 인구·면적: 행정안전부 주민등록 인구통계(2025.12) 기준, 연합뉴스 2026.01.20 보도 및 화성특례시 인구현황.
+          인구밀도는 인구÷면적 단순 계산값. 2026년 11월 화성시 주민등록 인구는 <b>1,002,350명</b>(외국인 제외, 화성특례시 인구현황)으로 100만 명을 넘어섰습니다.
+        </p>
+      </div>
+
+      <!-- Scenario toggle + radar -->
+      <div class="mv-toggle-row reveal" id="mvToggleRow">
+        <div class="mv-toggle" id="mvToggle" data-state="now" role="group" aria-label="시나리오 시점 전환">
+          <button type="button" data-scenario="now" aria-pressed="true">현재 <span class="mv-tt-sub">2027</span></button>
+          <button type="button" data-scenario="future" aria-pressed="false">완성 시나리오 <span class="mv-tt-sub">2045</span></button>
+        </div>
+        <span class="mv-scenario-status" id="mvScenarioStatus"><i aria-hidden="true"></i><span>표시 중: 현재(2027) 개념 지수</span></span>
+      </div>
+
+      <div class="mv-scenario-grid">
+        <div class="mv-panel mv-chart-card reveal" id="mvRadarCard">
+          <div class="mv-panel-head">
+            <div class="mv-panel-title">🕸️ 6대 지수 레이더 — 만세구는 어디까지 따라잡나 <span class="mv-tag mv-tag--concept">◇ 개념·시나리오 추정</span></div>
+          </div>
+          <div class="mv-chart-box">
+            <canvas id="mvRadar" role="img" aria-label="만세구·효행구·병점구·동탄구의 교통 접근성, 일자리·산단, 국제 교육, 의료·생활, 글로벌 물류, 균형지수를 0에서 100까지 나타낸 개념 레이더 차트"></canvas>
+            <div class="mv-fallback" id="mvRadarFallback" aria-hidden="true"></div>
+          </div>
+          <p class="mv-note">
+            구 카드를 누르거나 차트 범례를 눌러 해당 구를 강조할 수 있습니다. 수치는 공식 통계가 아닌 <b>개념 지수(0~100)</b>이며, 산정 기준은 아래 ‘지수 산정 프레임’에서 확인할 수 있습니다.
+          </p>
+        </div>
+
+        <div class="mv-panel reveal">
+          <div class="mv-panel-head">
+            <div class="mv-panel-title">🧭 시나리오 브리핑 <span class="mv-tag mv-tag--concept">◇ 개념·시나리오 추정</span></div>
+          </div>
+          <div class="mv-brief">
+            <div class="mv-brief-item">
+              <div class="mv-brief-label">만세구 종합 균형지수 <span>(6대 지수 평균)</span></div>
+              <div class="mv-brief-val"><span class="mv-brief-from" id="mvBriefAvgFrom">33점</span><span class="mv-brief-arrow">→</span><span class="mv-brief-to" id="mvBriefAvgTo">33점</span></div>
+              <div class="mv-brief-sub">0~100 개념 지수 · 현재 2027 → 완성 시나리오 2045</div>
+            </div>
+            <div class="mv-brief-item">
+              <div class="mv-brief-label">동탄구와의 종합 격차</div>
+              <div class="mv-brief-val"><span class="mv-brief-from" id="mvBriefGapFrom">45점</span><span class="mv-brief-arrow">→</span><span class="mv-brief-to" id="mvBriefGapTo">45점</span></div>
+              <div class="mv-brief-sub">동탄구 종합 평균 − 만세구 종합 평균 · 현재 2027 → 완성 2045</div>
+            </div>
+            <div class="mv-brief-item">
+              <div class="mv-brief-label">만세구 · 교통 접근성</div>
+              <div class="mv-brief-val"><span class="mv-brief-from" id="mvBriefTraFrom">34점</span><span class="mv-brief-arrow">→</span><span class="mv-brief-to" id="mvBriefTraTo">34점</span></div>
+              <div class="mv-brief-sub">서해선 3개 역(2024.11) + 공항·광역교통망 시나리오</div>
+            </div>
+            <div class="mv-brief-item">
+              <div class="mv-brief-label">만세구 · 글로벌 물류</div>
+              <div class="mv-brief-val"><span class="mv-brief-from" id="mvBriefLogFrom">30점</span><span class="mv-brief-arrow">→</span><span class="mv-brief-to" id="mvBriefLogTo">30점</span></div>
+              <div class="mv-brief-sub">기아 PBV 허브 + 화옹지구 항공물류 + 평택·당진항 연계 시나리오</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mv-panel reveal" style="margin-top:20px;">
+        <div class="mv-panel-head">
+          <div class="mv-panel-title">📊 만세구 6대 지수 — 현재(2027) vs 완성 시나리오(2045) <span class="mv-tag mv-tag--concept">◇ 개념·시나리오 추정</span></div>
+        </div>
+        <div class="mv-dim-grid" id="mvDimGrid">
+          <div class="mv-dim" data-dim="traffic">
+            <div class="mv-dim-top"><span class="mv-dim-name">교통 접근성</span><span class="mv-dim-nums"><span data-now>34</span> → <b data-future>86</b></span></div>
+            <div class="mv-dim-track"><div class="mv-dim-fill mv-dim-fill--now" style="width:34%"></div><div class="mv-dim-fill mv-dim-fill--future" style="width:86%"></div></div>
+          </div>
+          <div class="mv-dim" data-dim="jobs">
+            <div class="mv-dim-top"><span class="mv-dim-name">일자리·산단</span><span class="mv-dim-nums"><span data-now>46</span> → <b data-future>84</b></span></div>
+            <div class="mv-dim-track"><div class="mv-dim-fill mv-dim-fill--now" style="width:46%"></div><div class="mv-dim-fill mv-dim-fill--future" style="width:84%"></div></div>
+          </div>
+          <div class="mv-dim" data-dim="edu">
+            <div class="mv-dim-top"><span class="mv-dim-name">국제 교육</span><span class="mv-dim-nums"><span data-now>18</span> → <b data-future>82</b></span></div>
+            <div class="mv-dim-track"><div class="mv-dim-fill mv-dim-fill--now" style="width:18%"></div><div class="mv-dim-fill mv-dim-fill--future" style="width:82%"></div></div>
+          </div>
+          <div class="mv-dim" data-dim="medical">
+            <div class="mv-dim-top"><span class="mv-dim-name">의료·생활</span><span class="mv-dim-nums"><span data-now>36</span> → <b data-future>82</b></span></div>
+            <div class="mv-dim-track"><div class="mv-dim-fill mv-dim-fill--now" style="width:36%"></div><div class="mv-dim-fill mv-dim-fill--future" style="width:82%"></div></div>
+          </div>
+          <div class="mv-dim" data-dim="logistics">
+            <div class="mv-dim-top"><span class="mv-dim-name">글로벌 물류</span><span class="mv-dim-nums"><span data-now>30</span> → <b data-future>90</b></span></div>
+            <div class="mv-dim-track"><div class="mv-dim-fill mv-dim-fill--now" style="width:30%"></div><div class="mv-dim-fill mv-dim-fill--future" style="width:90%"></div></div>
+          </div>
+          <div class="mv-dim" data-dim="balance">
+            <div class="mv-dim-top"><span class="mv-dim-name">균형지수</span><span class="mv-dim-nums"><span data-now>32</span> → <b data-future>88</b></span></div>
+            <div class="mv-dim-track"><div class="mv-dim-fill mv-dim-fill--now" style="width:32%"></div><div class="mv-dim-fill mv-dim-fill--future" style="width:88%"></div></div>
+          </div>
+        </div>
+
+        <details class="mv-rubric">
+          <summary>지수 산정 프레임 — 어떤 근거로 이 숫자를 만들었나요?</summary>
+          <div class="mv-rubric-body">
+            여섯 지수는 화서협의 비전을 이해하기 쉽게 비교하려고 만든 <b>개념 지수(0~100)</b>로, 정부·연구기관의 공식 지표나 전망치가 아닙니다.
+            <ul>
+              <li><b>현재(2027) 값</b>: 공개 자료로 확인되는 구별 기반(철도역·대학·종합병원·산업단지 등)을 참고한 편집부의 정성 평가입니다.</li>
+              <li><b>완성 시나리오(2045) 값</b>: 경기국제공항 개항과 배후 물류·국제교육·의료·광역교통 인프라가 가동된 뒤의 목표 수준을 가정했습니다. 실제 개항 시점은 확정되지 않았습니다.</li>
+              <li><b>균형지수</b>: 여섯 지수의 평균 수준을 구별로 비교한 값입니다. 동탄구와의 격차는 동탄구와 만세구의 종합 평균 차이로 계산했습니다.</li>
+              <li>실제 결과는 국가 타당성 조사, 입지 확정, 재원·일정, 주민 수용성 등 정책 결정에 따라 달라질 수 있습니다.</li>
+            </ul>
+          </div>
+        </details>
+        <p class="mv-note">
+          공식·검증 현황은 <a class="mv-src-link" href="#sources">근거 자료 모음</a>에서 원문으로 확인할 수 있습니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 02 · 정주·교육·세대 상생 스토리 ═══════════ -->
+  <section class="mv-section mv-section--alt" id="story">
+    <div class="container">
+      <div class="mv-head reveal">
+        <div class="section-tag light">02 · 정주·교육·세대 상생 스토리</div>
+        <h2 class="mv-title">떠나는 고향에서, <span class="mv-gold">돌아오는 고향</span>으로</h2>
+        <p class="mv-desc">
+          공항은 비행기가 뜨는 시설이 아니라, 사람이 머무는 이유를 만드는 인프라입니다.
+          만세구의 자녀와 후손이 겪게 될 변화를 ‘공항 이전 → 이후’로 나란히 놓았습니다.
+          아래 이야기는 화서협의 <strong>비전 시나리오(개념)</strong>이며, 확인된 사실은 <strong>공식·검증</strong>으로 따로 표시했습니다.
+        </p>
+      </div>
+
+      <div class="mv-ba reveal" aria-label="공항 건설 전후 비교">
+        <div class="mv-ba-row">
+          <div class="mv-ba-cell mv-ba-before">
+            <div class="mv-ba-topic">🎒 교육 · 이전</div>
+            <div class="mv-ba-text">진학·어학연수를 위해 동탄·수원·서울로, 더 멀리는 해외로 아이들이 떠납니다.</div>
+          </div>
+          <div class="mv-ba-arrow" aria-hidden="true"><span>→</span></div>
+          <div class="mv-ba-cell mv-ba-after">
+            <div class="mv-ba-topic">🎒 교육 · 이후 <span class="mv-tag mv-tag--concept">◇ 비전</span></div>
+            <div class="mv-ba-text">국제교육·산학연 캠퍼스가 들어서 아이들이 고향에서 세계를 배웁니다. 가까운 효행구에는 이미 대학 7곳이 밀집해 있습니다. <span class="mv-tag mv-tag--official">✓ 대학 7곳 공식</span></div>
+          </div>
+        </div>
+        <div class="mv-ba-row">
+          <div class="mv-ba-cell mv-ba-before">
+            <div class="mv-ba-topic">💼 일자리 · 이전</div>
+            <div class="mv-ba-text">만세구는 제조업 단지 중심. 청년이 돌아올 만한 항공·모빌리티·물류·의료 일자리가 부족합니다.</div>
+          </div>
+          <div class="mv-ba-arrow" aria-hidden="true"><span>→</span></div>
+          <div class="mv-ba-cell mv-ba-after">
+            <div class="mv-ba-topic">💼 일자리 · 이후 <span class="mv-tag mv-tag--concept">◇ 비전</span></div>
+            <div class="mv-ba-text">항공·모빌리티·물류·의료 분야의 양질의 일자리가 생겨 청년이 고향에서 커리어를 시작합니다. 기아 오토랜드 화성은 이미 PBV 연 25만 대 목표의 전동화 거점입니다. <span class="mv-tag mv-tag--official">✓ 기아 PBV 공식</span></div>
+          </div>
+        </div>
+        <div class="mv-ba-row">
+          <div class="mv-ba-cell mv-ba-before">
+            <div class="mv-ba-topic">🏥 의료 · 이전</div>
+            <div class="mv-ba-text">지역 종합병원 1곳(화성중앙종합병원, 2025.5 종합병원 승격)에 의존해 큰 병은 동탄·수원으로 나갑니다.</div>
+          </div>
+          <div class="mv-ba-arrow" aria-hidden="true"><span>→</span></div>
+          <div class="mv-ba-cell mv-ba-after">
+            <div class="mv-ba-topic">🏥 의료 · 이후 <span class="mv-tag mv-tag--concept">◇ 비전</span></div>
+            <div class="mv-ba-text">대형 종합병원·국제의료 인프라가 더해져 응급·중증 진료를 고향에서 받습니다. 화성중앙종합병원은 2026년 70~80병상 증축이 예정돼 있습니다. <span class="mv-tag mv-tag--official">✓ 화성특례시 공식</span></div>
+          </div>
+        </div>
+        <div class="mv-ba-row">
+          <div class="mv-ba-cell mv-ba-before">
+            <div class="mv-ba-topic">🛍️ 소비·여가 · 이전</div>
+            <div class="mv-ba-text">쇼핑·문화·외식은 동탄·수원으로 나가고, 주말의 선택지는 멀어집니다.</div>
+          </div>
+          <div class="mv-ba-arrow" aria-hidden="true"><span>→</span></div>
+          <div class="mv-ba-cell mv-ba-after">
+            <div class="mv-ba-topic">🛍️ 소비·여가 · 이후 <span class="mv-tag mv-tag--concept">◇ 비전</span></div>
+            <div class="mv-ba-text">국제 쇼핑몰·휴식·관광 인프라가 생겨 주말이 고향에서 채워집니다. 송산그린시티의 화성국제테마파크(스타베이 시티)는 사업비 9조 5천억 원, 2030년 1차 개장 목표입니다. <span class="mv-tag mv-tag--official">✓ 연합뉴스 2025.10</span></div>
+          </div>
+        </div>
+        <div class="mv-ba-row">
+          <div class="mv-ba-cell mv-ba-before">
+            <div class="mv-ba-topic">🚆 이동 · 이전</div>
+            <div class="mv-ba-text">2024년 서해선 3개 역이 생겼지만, 공항과 서울 접근은 여전히 멀게 느껴집니다.</div>
+          </div>
+          <div class="mv-ba-arrow" aria-hidden="true"><span>→</span></div>
+          <div class="mv-ba-cell mv-ba-after">
+            <div class="mv-ba-topic">🚆 이동 · 이후 <span class="mv-tag mv-tag--concept">◇ 비전</span></div>
+            <div class="mv-ba-text">공항 접근성과 신안산선 향남 연장(2028년 목표) 등 광역교통망이 더해져 ‘고향에서 세계로’가 일상이 됩니다. <span class="mv-tag mv-tag--official">✓ 서해선·신안산선 공식</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mv-flow3 reveal" aria-label="탈고향에서 정주·귀향으로">
+        <div class="mv-step">
+          <div class="mv-step-no">1</div>
+          <h4>지금 · 탈고향</h4>
+          <p>아이들은 통학과 취업을 위해 동탄·수원·서울로, 청년은 더 먼 도시로 떠납니다. <span class="mv-tag mv-tag--official">✓ 대학·일자리 편중</span></p>
+        </div>
+        <div class="mv-step">
+          <div class="mv-step-no">2</div>
+          <h4>전환 · 돌아오는 길</h4>
+          <p>국제교육·산학연 캠퍼스와 항공·모빌리티·물류·의료 일자리가 생겨납니다. <span class="mv-tag mv-tag--concept">◇ 비전 시나리오</span></p>
+        </div>
+        <div class="mv-step">
+          <div class="mv-step-no">3</div>
+          <h4>완성 · 정주·귀향</h4>
+          <p>고향에서 배우고, 일하고, 가정을 이루는 세대가 지역경제를 다시 일으킵니다. <span class="mv-tag mv-tag--concept">◇ 비전 시나리오</span></p>
+        </div>
+      </div>
+
+      <div class="mv-gen-grid">
+        <div class="mv-card mv-gen reveal" style="--mv-gc:#60a5fa;">
+          <div class="mv-gen-ico" aria-hidden="true">🎒</div>
+          <h4>자녀·학생 세대</h4>
+          <p>국제교육·산학연 캠퍼스에서 외국어·항공·물류·모빌리티를 배웁니다. 통학이 아니라 정주가 선택지가 됩니다.</p>
+          <span class="mv-anchor"><b>✓ 공식</b> 효행구에 대학 7곳 밀집 — 수원대·협성대·장안대·홍익대(4차산업혁명캠퍼스)·수원과학대·수원여대·수원가톨릭대</span>
+        </div>
+        <div class="mv-card mv-gen reveal delay-1" style="--mv-gc:#34d399;">
+          <div class="mv-gen-ico" aria-hidden="true">💼</div>
+          <h4>청년·귀향 세대</h4>
+          <p>항공·모빌리티·물류·의료 분야의 양질의 일자리가 고향에 생겨, 청년이 돌아와 커리어와 가정을 함께 세웁니다.</p>
+          <span class="mv-anchor"><b>✓ 공식</b> 기아 오토랜드 화성 EVO Plant 연 25만 대 목표(2025.11) · 국민연금 가입 근로자 11,423명(2026.11)</span>
+        </div>
+        <div class="mv-card mv-gen reveal delay-2" style="--mv-gc:#e3c57a;">
+          <div class="mv-gen-ico" aria-hidden="true">🏥</div>
+          <h4>부모·조부모 세대</h4>
+          <p>대형 종합병원과 의료 인프라가 더해져, 아이 낳고 키우기 좋고 어르신이 편안한 정주 환경이 됩니다.</p>
+          <span class="mv-anchor"><b>✓ 공식</b> 화성중앙종합병원 종합병원 승격(2025.5) · 2026년 70~80병상 증축 예정 (화성특례시)</span>
+        </div>
+        <div class="mv-card mv-gen reveal delay-3" style="--mv-gc:#f472b6;">
+          <div class="mv-gen-ico" aria-hidden="true">🛍️</div>
+          <h4>가족·생활 세대</h4>
+          <p>국제 쇼핑몰·휴식·관광 인프라가 주말의 선택지를 넓히고, 지역 상권과 창업을 함께 키웁니다.</p>
+          <span class="mv-anchor"><b>✓ 공식</b> 화성국제테마파크(스타베이 시티) 사업비 9조 5천억 원 · 2030년 1차 개장 목표 (연합뉴스 2025.10.29)</span>
+        </div>
+      </div>
+
+      <div class="mv-cycle reveal">
+        <div class="mv-cycle-title">🔄 세대 공존형 지역경제 선순환 <span class="mv-tag mv-tag--concept">◇ 개념</span></div>
+        <div class="mv-cycle-grid">
+          <div class="mv-cycle-node"><b>① 일자리 창출</b><span>항공·모빌리티·물류·의료 일자리가 생깁니다.</span></div>
+          <div class="mv-cycle-node"><b>② 청년 정주</b><span>고향에서 커리어와 가정을 시작합니다.</span></div>
+          <div class="mv-cycle-node"><b>③ 소비·교육 수요</b><span>지역 상권·학교·의료가 함께 성장합니다.</span></div>
+          <div class="mv-cycle-node"><b>④ 서비스·창업 확대</b><span>다시 새로운 일자리를 만드는 선순환.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 03 · 기아 오토랜드 화성 × 동북아 물류 허브 ═══════════ -->
+  <section class="mv-section" id="synergy">
+    <div class="container">
+      <div class="mv-head reveal">
+        <div class="section-tag light">03 · 모빌리티 × 항공물류 시너지</div>
+        <h2 class="mv-title">기아 오토랜드 화성 × <span class="mv-gold">동북아 물류 허브</span></h2>
+        <p class="mv-desc">
+          우정읍의 기아 오토랜드 화성은 이미 전기차·PBV 생산의 심장입니다.
+          여기에 화옹지구 항공화물·물류 거점이 결합하면, 만세구는 ‘만드는 땅’에서 ‘세계로 보내는 관문’으로 바뀝니다.
+          노드와 화살표를 눌러 연결 구조를 직접 살펴보세요.
+        </p>
+      </div>
+
+      <div class="mv-kpi-grid">
+        <div class="mv-card mv-kpi reveal">
+          <div class="mv-kpi-num">4조<small>원</small></div>
+          <div class="mv-kpi-label">기아 화성 EVO Plant 투자</div>
+          <div class="mv-kpi-desc">부지 30만 375㎡(축구장 42개 크기)에 시설 투자·R&D 비용 약 4조 원.</div>
+          <div class="mv-kpi-src"><span class="mv-tag mv-tag--official">✓ 공식</span> 현대자동차그룹 뉴스룸 2025.11.14</div>
+        </div>
+        <div class="mv-card mv-kpi reveal delay-1">
+          <div class="mv-kpi-num">25만<small>대</small></div>
+          <div class="mv-kpi-label">PBV 연간 생산 목표</div>
+          <div class="mv-kpi-desc">EVO Plant East(PV5) 연 10만 대 + West(PV7·PV9) 연 15만 대. West는 2027년 가동 예정.</div>
+          <div class="mv-kpi-src"><span class="mv-tag mv-tag--official">✓ 공식</span> 현대자동차그룹 · 경기도 2025.11</div>
+        </div>
+        <div class="mv-card mv-kpi reveal delay-2">
+          <div class="mv-kpi-num">20만<small>대</small></div>
+          <div class="mv-kpi-label">EVO Plant 생산 역량 (2026.9)</div>
+          <div class="mv-kpi-desc">2026년 9월 ‘PBV 생산 허브 테크데이’ 기준, East 가동과 West 가동 준비를 합친 연간 생산 역량.</div>
+          <div class="mv-kpi-src"><span class="mv-tag mv-tag--official">✓ 공식</span> 연합뉴스 2026.09.09</div>
+        </div>
+        <div class="mv-card mv-kpi reveal">
+          <div class="mv-kpi-num">53만<small>대</small></div>
+          <div class="mv-kpi-label">AutoLand 화성 연간 생산능력 (2024)</div>
+          <div class="mv-kpi-desc">1989년 준공, 약 100만평(여의도 1.3배)의 기아 최대 생산공장. 평택항을 통해 직수출합니다.</div>
+          <div class="mv-kpi-src"><span class="mv-tag mv-tag--official">✓ 공식</span> 기아 지속가능경영보고서 2024</div>
+        </div>
+        <div class="mv-card mv-kpi reveal delay-1">
+          <div class="mv-kpi-num">11,423<small>명</small></div>
+          <div class="mv-kpi-label">국민연금 가입 근로자 (2026.11)</div>
+          <div class="mv-kpi-desc">고용보험 피보험자 12,770명(2025.12). 2023년 보도 기준으로는 1만 4,468명이 근무했습니다.</div>
+          <div class="mv-kpi-src"><span class="mv-tag mv-tag--official">✓ 공공데이터</span> 촘촘(국민연금 공개데이터) · 뉴스1 2023.08.09</div>
+        </div>
+        <div class="mv-card mv-kpi reveal delay-2">
+          <div class="mv-kpi-num">50<small>MW</small></div>
+          <div class="mv-kpi-label">재생에너지 태양광 계획</div>
+          <div class="mv-kpi-desc">유휴 국유지 약 10만 5천평을 활용한 태양광 발전, 총 3,200억 원 투입(RE100).</div>
+          <div class="mv-kpi-src"><span class="mv-tag mv-tag--official">✓ 공식</span> 현대자동차그룹 · 경기도 2025.11.14</div>
+        </div>
+      </div>
+
+      <!-- Interactive synergy diagram -->
+      <div class="mv-diagram-card reveal">
+        <div class="mv-mode-chips" role="group" aria-label="시너지 경로 선택">
+          <button type="button" class="mv-chip is-active" data-mode="all">전체 흐름</button>
+          <button type="button" class="mv-chip" data-mode="kia">🚗 모빌리티 (기아)</button>
+          <button type="button" class="mv-chip" data-mode="air">✈️ 항공물류 (화옹)</button>
+          <button type="button" class="mv-chip" data-mode="port">🚢 항만·철도 (수출)</button>
+        </div>
+
+        <div class="mv-diagram-wrap">
+          <div>
+            <div class="mv-diagram-scroll">
+              <svg class="mv-diagram" viewBox="0 0 1080 560" role="img" aria-labelledby="mvDiagramTitle mvDiagramDesc" xmlns="http://www.w3.org/2000/svg">
+                <title id="mvDiagramTitle">기아 오토랜드 화성 · 화옹지구 항공물류 허브 · 평택·당진항 · 철도·도로 · 인천공항 · 동북아 시장 연결도</title>
+                <desc id="mvDiagramDesc">기아 오토랜드 화성에서 화옹지구 항공물류 허브와 평택·당진항으로 이어지고, 화옹지구에서 동북아 시장과 인천공항으로 연결되는 물류·모빌리티 시너지 개념도. 각 노드를 누르면 상세 설명이 표시됩니다.</desc>
+
+                <!-- 연결선 (엣지) -->
+                <g aria-hidden="true">
+                  <path class="mv-edge" data-edge="kia_hub" d="M 288 244 L 414 244"></path>
+                  <path class="mv-edge" data-edge="hub_china" d="M 666 244 L 792 244"></path>
+                  <path class="mv-edge" data-edge="hub_incheon" d="M 540 190 L 540 98"></path>
+                  <path class="mv-edge" data-edge="kia_port" d="M 162 298 L 162 388"></path>
+                  <path class="mv-edge flow-rev" data-edge="port_hub" d="M 288 438 C 320 395, 350 340, 445 312"></path>
+                  <path class="mv-edge" data-edge="rail_hub" d="M 520 388 L 520 310"></path>
+                  <path class="mv-edge flow-rev" data-edge="rail_port" d="M 360 438 L 288 438"></path>
+                </g>
+
+                <!-- 엣지 라벨 -->
+                <g aria-hidden="true">
+                  <text class="mv-edge-label" data-edge="kia_hub" x="351" y="232" text-anchor="middle">PBV·EV</text>
+                  <text class="mv-edge-label" data-edge="hub_china" x="729" y="232" text-anchor="middle">항공화물·여객</text>
+                  <text class="mv-edge-label" data-edge="hub_incheon" x="556" y="150" text-anchor="start">쌍허브 연계</text>
+                  <text class="mv-edge-label" data-edge="kia_port" x="176" y="348" text-anchor="start">평택항 직수출</text>
+                  <text class="mv-edge-label" data-edge="port_hub" x="298" y="372" text-anchor="start">해공 복합물류</text>
+                  <text class="mv-edge-label" data-edge="rail_hub" x="532" y="352" text-anchor="start">철도·고속도로</text>
+                  <text class="mv-edge-label" data-edge="rail_port" x="324" y="426" text-anchor="middle">배후 연결</text>
+                </g>
+
+                <!-- 노드: 인천국제공항 -->
+                <g class="mv-node" data-node="incheon" tabindex="0" role="button" aria-label="인천국제공항 쌍허브 연계 구상 상세 보기">
+                  <rect x="426" y="26" width="228" height="72" rx="14"></rect>
+                  <text class="mv-node-t" x="450" y="58">인천국제공항 <tspan class="mv-node-s">(쌍허브 구상)</tspan></text>
+                  <text class="mv-node-s" x="450" y="80">투트랙 운영 구상 · 중복투자 우려도</text>
+                  <text class="mv-node-ico" x="626" y="66" text-anchor="end">✈️</text>
+                </g>
+
+                <!-- 노드: 기아 오토랜드 화성 -->
+                <g class="mv-node" data-node="kia" tabindex="0" role="button" aria-label="기아 오토랜드 화성 상세 보기">
+                  <rect x="36" y="190" width="252" height="108" rx="16"></rect>
+                  <text class="mv-node-t" x="58" y="224">기아 오토랜드 화성</text>
+                  <text class="mv-node-s" x="58" y="248">만세구 우정읍 · EV·PBV 거점</text>
+                  <text class="mv-node-s" x="58" y="270">AutoLand 화성 53만 대(2024)</text>
+                  <text class="mv-node-s" x="58" y="288">EVO Plant PBV 연 25만 대 목표</text>
+                  <text class="mv-node-ico" x="272" y="228" text-anchor="end">🚗</text>
+                </g>
+
+                <!-- 노드: 화옹지구 항공물류 허브 -->
+                <g class="mv-node is-hot" data-node="hub" tabindex="0" role="button" aria-label="화옹지구 항공물류 허브 상세 보기">
+                  <rect x="414" y="190" width="252" height="120" rx="16"></rect>
+                  <text class="mv-node-t" x="438" y="224">화옹지구 항공물류 허브</text>
+                  <text class="mv-node-s" x="438" y="248">경기국제공항 예비 후보지(구상)</text>
+                  <text class="mv-node-s" x="438" y="270">부지 270만㎡ · 활주로 3,200m</text>
+                  <text class="mv-node-s" x="438" y="290">제7차 공항개발계획 ‘종합 검토’</text>
+                  <text class="mv-node-ico" x="650" y="228" text-anchor="end">✈️</text>
+                </g>
+
+                <!-- 노드: 동북아 시장 -->
+                <g class="mv-node" data-node="china" tabindex="0" role="button" aria-label="동북아 시장 상세 보기">
+                  <rect x="792" y="190" width="252" height="108" rx="16"></rect>
+                  <text class="mv-node-t" x="816" y="226">동북아 시장</text>
+                  <text class="mv-node-s" x="816" y="250">중국·일본·동남아</text>
+                  <text class="mv-node-s" x="816" y="272">항공화물·여객 수요</text>
+                  <text class="mv-node-ico" x="1028" y="230" text-anchor="end">🌏</text>
+                </g>
+
+                <!-- 노드: 평택·당진항 -->
+                <g class="mv-node" data-node="port" tabindex="0" role="button" aria-label="평택·당진항 상세 보기">
+                  <rect x="36" y="388" width="252" height="100" rx="16"></rect>
+                  <text class="mv-node-t" x="58" y="422">평택·당진항</text>
+                  <text class="mv-node-s" x="58" y="446">기아 화성공장 직수출 항만</text>
+                  <text class="mv-node-s" x="58" y="468">자동차·화물 해상 물류</text>
+                  <text class="mv-node-ico" x="272" y="424" text-anchor="end">🚢</text>
+                </g>
+
+                <!-- 노드: 철도·도로 -->
+                <g class="mv-node" data-node="rail" tabindex="0" role="button" aria-label="철도·도로 교통망 상세 보기">
+                  <rect x="360" y="388" width="360" height="100" rx="16"></rect>
+                  <text class="mv-node-t" x="382" y="422">철도·도로 교통망</text>
+                  <text class="mv-node-s" x="382" y="446">서해선 향남·화성시청·서화성역(2024.11)</text>
+                  <text class="mv-node-s" x="382" y="468">평택파주고속도로 · 신안산선 향남 연장(추진)</text>
+                  <text class="mv-node-ico" x="704" y="424" text-anchor="end">🚆</text>
+                </g>
+              </svg>
+            </div>
+            <p class="mv-diagram-hint">← 좌우로 밀어 다이어그램 전체를 볼 수 있습니다 →</p>
+          </div>
+
+          <aside class="mv-detail" id="mvDiagramDetail" aria-live="polite">
+            <div class="mv-detail-title" id="mvDetailTitle">✈️ 화옹지구 항공물류 허브 (구상)</div>
+            <div class="mv-detail-desc" id="mvDetailDesc">노드를 누르면 각 거점의 검증된 사실과 구상이 표시됩니다.</div>
+            <ul id="mvDetailList"></ul>
+            <div class="mv-detail-ref" id="mvDetailRef"></div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="reveal">
+        <div class="mv-panel-head" style="margin-top:40px;margin-bottom:8px;">
+          <div class="mv-panel-title">🗓️ 이미 시작된 변화, 그리고 남은 절차 <span class="mv-tag mv-tag--official">✓ 공식 일정</span> <span class="mv-tag mv-tag--concept">◇ 미확정 시나리오</span></div>
+        </div>
+        <div class="mv-timeline">
+          <div class="mv-tl-item"><div class="mv-tl-date">1989.07</div><div class="mv-tl-text">기아 오토랜드 화성(당시 아산만 공장) 준공 — 이후 기아 최대 생산공장으로 성장. <span class="mv-tag mv-tag--official">✓ 공식</span></div></div>
+          <div class="mv-tl-item"><div class="mv-tl-date">2024.03.30</div><div class="mv-tl-text">GTX-A 동탄~수서 개통 — 화성 동부의 서울 접근성이 크게 개선. <span class="mv-tag mv-tag--official">✓ 공식</span></div></div>
+          <div class="mv-tl-item"><div class="mv-tl-date">2024.11.02</div><div class="mv-tl-text">서해선 복선전철 개통 — 향남·화성시청·서화성역, 화성 서부 28km 구간. <span class="mv-tag mv-tag--official">✓ 공식</span></div></div>
+          <div class="mv-tl-item"><div class="mv-tl-date">2025.11.14</div><div class="mv-tl-text">기아 화성 EVO Plant East 준공·West 기공 — PBV 연 25만 대 목표, 약 4조 원 투자. <span class="mv-tag mv-tag--official">✓ 공식</span></div></div>
+          <div class="mv-tl-item"><div class="mv-tl-date">2026.02.01</div><div class="mv-tl-text">화성특례시 4개 일반구(만세·효행·병점·동탄) 동시 출범 — 전국 최초. <span class="mv-tag mv-tag--official">✓ 공식</span></div></div>
+          <div class="mv-tl-item"><div class="mv-tl-date">2026.09.08</div><div class="mv-tl-text">기아 ‘PBV 생산 허브 테크데이’ — EVO Plant 연 20만 대 생산 역량 발표. <span class="mv-tag mv-tag--official">✓ 공식</span></div></div>
+          <div class="mv-tl-item"><div class="mv-tl-date">2026.12.28</div><div class="mv-tl-text">국토교통부 제7차 공항개발 종합계획 확정 — ‘경기국제공항’을 단독 건의 사업으로 명시, 종합 검토. <span class="mv-tag mv-tag--official">✓ 공식</span></div></div>
+          <div class="mv-tl-item"><div class="mv-tl-date">2027.02 (예정)</div><div class="mv-tl-text">경기도 ‘경기국제공항 후보지 분석 및 배후지 개발전략’ 연구용역 마무리 예정. <span class="mv-tag mv-tag--official">✓ 공식</span></div></div>
+          <div class="mv-tl-item"><div class="mv-tl-date">2027.06 (예정)</div><div class="mv-tl-text">기아 화성 EVO Plant West 완공 후 가동 예정 — PV7·PV9 연 15만 대. <span class="mv-tag mv-tag--official">✓ 공식</span></div></div>
+          <div class="mv-tl-item mv-tl-item--concept"><div class="mv-tl-date">이후 (미정)</div><div class="mv-tl-text">국가 사전타당성 조사 → 후보지 확정 → 개항. 착공·개항 시점은 아직 정해지지 않았습니다. <span class="mv-tag mv-tag--concept">◇ 미확정</span></div></div>
+        </div>
+      </div>
+
+      <!-- Why western Hwaseong -->
+      <div class="mv-reason-grid">
+        <div class="mv-card mv-reason reveal">
+          <div class="mv-big">53만 대</div>
+          <h4>🏭 제조 기반</h4>
+          <p>기아 오토랜드 화성의 연간 생산능력(2024). PBV 전용 EVO Plant 연 25만 대 목표까지 더해져 서부 화성은 국내 최대 전동화·PBV 클러스터가 됩니다.</p>
+        </div>
+        <div class="mv-card mv-reason reveal delay-1">
+          <div class="mv-big">36%</div>
+          <h4>📦 항공화물 수요</h4>
+          <p>2023년 경기도 항공화물은 금액 기준 전국의 36%(중량 28%). 반도체·바이오·모빌리티 수출이 화성·평택·이천에 밀집해 있습니다.</p>
+        </div>
+        <div class="mv-card mv-reason reveal delay-2">
+          <div class="mv-big">1시간 22분</div>
+          <h4>⏱️ 접근성 공백</h4>
+          <p>경기도민이 국제공항까지 가는 평균 시간(서울 40분·인천 38분 대비). 서부 화성에 공항이 생기면 이 공백이 곧 경쟁력이 됩니다.</p>
+        </div>
+        <div class="mv-card mv-reason reveal delay-3">
+          <div class="mv-big">4,482 ha</div>
+          <h4>🗺️ 토지·확장성</h4>
+          <p>화옹지구 육지부 간척지 면적(담수호 1,730ha 별도). 경기도 후보지 기준 부지 270만㎡·활주로 3,200m 1본이 검토되고 있습니다.</p>
+        </div>
+      </div>
+      <p class="mv-note reveal">
+        출처 · 기아 지속가능경영보고서 2024 · 현대자동차그룹 2025.11.14 · 이코노미세계 2026.12.14 · 국립식량과학원 간척지 영농정보 · 인천일보 2024.12.11. 연결선은 이해를 돕기 위한 개념도이며, 물류 경로·시설의 최종 입지는 확정되지 않았습니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════ 04 · 과제와 전제조건 ═══════════ -->
+  <section class="mv-section mv-section--alt" id="challenges">
+    <div class="container">
+      <div class="mv-head reveal">
+        <div class="section-tag light">04 · 균형 잡힌 시각</div>
+        <h2 class="mv-title">비전은 <span class="mv-gold">과제를 정면으로 볼 때</span> 완성됩니다</h2>
+        <p class="mv-desc">
+          화서협은 공항이 만능 해법이라고 말하지 않습니다.
+          아래는 공개 자료에서 확인되는 과제와 전제조건입니다. 이 조건들이 해결될 때 공항은 화성 서부의 비전이 됩니다.
+        </p>
+      </div>
+
+      <div class="mv-chal-grid">
+        <div class="mv-card mv-chal reveal">
+          <div class="mv-chal-ico" aria-hidden="true">🔊</div>
+          <h4>소음·비행안전구역</h4>
+          <p>매향리 일대의 장기간 군사시설 피해 경험과 추가 항공기 소음, 비행안전구역 확대에 따른 개발 제한 우려가 화성시·시의회 반대의 핵심 이유입니다. 완충지·이격거리·바다 방향 운항 등 설계 단계의 대책이 전제되어야 합니다.</p>
+          <span class="mv-chal-ref">출처 · OBC 더원방송 2026.10.21</span>
+        </div>
+        <div class="mv-card mv-chal reveal delay-1">
+          <div class="mv-chal-ico" aria-hidden="true">🌿</div>
+          <h4>생태·화성호</h4>
+          <p>경기연구원(2024.2)은 경기만 갯벌 훼손을 우려하며 ESG 고려와 일부 복원 등 대책 적용이 필요하다고 제시했습니다. 화성습지는 생태적 가치가 높아 철새·생태 영향 검증이 필수입니다.</p>
+          <span class="mv-chal-ref">출처 · 인천투데이 2024.06.08 · 경인일보 2024.03.28</span>
+        </div>
+        <div class="mv-card mv-chal reveal delay-2">
+          <div class="mv-chal-ico" aria-hidden="true">✈️</div>
+          <h4>공역·수요</h4>
+          <p>인천공항 5단계 확장과의 중복 투자 우려, ‘잠재수요’와 ‘실현수요’의 차이, 항공사 노선 개설의 불확실성이 지적됩니다. 국가 차원의 항공수요·공역 검토가 남아 있습니다.</p>
+          <span class="mv-chal-ref">출처 · 이코노미세계 2026.12.14 · 인천투데이 2024.06.08</span>
+        </div>
+        <div class="mv-card mv-chal reveal">
+          <div class="mv-chal-ico" aria-hidden="true">💰</div>
+          <h4>재원·총사업비</h4>
+          <p>확정된 총사업비는 아직 없습니다. 제7차 종합계획안은 예비타당성조사 이전 신규 공항사업에 지자체의 지분 투자·부지 제공 등 참여 방향을 제시했습니다.</p>
+          <span class="mv-chal-ref">출처 · 이코노미세계 2026.12.14</span>
+        </div>
+        <div class="mv-card mv-chal reveal delay-1">
+          <div class="mv-chal-ico" aria-hidden="true">🧭</div>
+          <h4>일정·절차</h4>
+          <p>착공·개항 연도는 확정되지 않았습니다. 후보지는 화성 화옹지구·평택 서탄면·이천 모가면 3곳이며, 경기도의 후보지·배후지 연구용역이 2027년 2월까지 진행됩니다.</p>
+          <span class="mv-chal-ref">출처 · 데일리안 2026.12.30 · 이코노미세계 2026.12.14</span>
+        </div>
+        <div class="mv-card mv-chal reveal delay-2">
+          <div class="mv-chal-ico" aria-hidden="true">🤝</div>
+          <h4>주민 수용성·지역 협의</h4>
+          <p>화성시와 시의회는 후보지 선정 철회를 요구하고, 화서협 등 서부 주민은 ‘객관적인 타당성 조사와 주민 의견 수렴’을 요구합니다. 국토부도 주민 수용성·지역 간 협의를 검토 조건으로 명시했습니다.</p>
+          <span class="mv-chal-ref">출처 · OBC 더원방송 2026.10.21 · 인천일보 2026.11.27</span>
+        </div>
+      </div>
+
+      <blockquote class="mv-quote reveal">
+        <p>“화성 서부지역 주민들은 오랜 세월 각종 개발에서 소외된 채 지역발전의 기회를 기다려 왔습니다. 국가와 경기도, 화성시가 함께 객관적인 타당성 조사와 주민 의견 수렴을 진행하고, 지역 주민과 상생할 수 있는 합리적인 개발 방안을 마련해야 합니다.”</p>
+        <cite>— 김애화 화성 화옹지구 서부발전협의회장, 2026 경기국제공항 전문가 포럼 (2026.11.27 · 인천일보)</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ═══════════ 05 · 검증된 근거 자료 ═══════════ -->
+  <section class="mv-section" id="sources">
+    <div class="container">
+      <div class="mv-head reveal">
+        <div class="section-tag light">05 · 검증된 근거 자료</div>
+        <h2 class="mv-title">모든 숫자에는 <span class="mv-gold">출처</span>가 있습니다</h2>
+        <p class="mv-desc">
+          이 페이지에서 인용한 정부·지자체·언론·학술 자료를 한곳에 모았습니다.
+          아래 필터로 분류해 보고, 원문 링크를 눌러 직접 확인하세요.
+        </p>
+      </div>
+
+      <div class="mv-filters reveal" role="group" aria-label="자료 분류 필터">
+        <button type="button" class="mv-chip is-active" data-filter="all">전체 (29)</button>
+        <button type="button" class="mv-chip" data-filter="gov">정부·공공</button>
+        <button type="button" class="mv-chip" data-filter="plan">지자체·계획자료</button>
+        <button type="button" class="mv-chip" data-filter="press">언론·보도</button>
+        <button type="button" class="mv-chip" data-filter="academic">학술·연구</button>
+      </div>
+      <p class="mv-empty" id="mvSrcEmpty">해당 분류의 자료가 없습니다.</p>
+
+      <div class="mv-src-grid" id="mvSrcGrid">
+        <article class="mv-src-card reveal" data-cat="gov">
+          <div class="mv-src-meta"><span class="mv-src-id">S01</span><span class="mv-tag mv-tag--official">정부·공공</span><span>2025.12.22</span><span class="mv-src-pub">행정안전부</span></div>
+          <h3 class="mv-src-title">행정기관(행정동) 및 관할구역 변경내역 알림(2026.2.1. 시행)</h3>
+          <p class="mv-src-find">화성시 <b>만세구·효행구·병점구·동탄구</b> 4개 일반구 신설에 따른 행정동·법정동 코드 변경 공고.</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000052&amp;nttId=122595" target="_blank" rel="noopener noreferrer">mois.go.kr 원문 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="press">
+          <div class="mv-src-meta"><span class="mv-src-id">S02</span><span class="mv-tag mv-tag--press">언론·보도</span><span>2026.01.20</span><span class="mv-src-pub">연합뉴스</span></div>
+          <h3 class="mv-src-title">화성시 4개 구청 체제 내달 1일 공식 출범…개청 준비 박차</h3>
+          <p class="mv-src-find">구별 관할구역과 <b>2025년 말 인구</b>(만세 23.5만·23.8%, 효행 15.9만·16.0%, 병점 17.2만·17.5%, 동탄 42.2만·42.7%), <b>면적</b>(466.5·153.5·24.3·56.3㎢) 보도.</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://www.yna.co.kr/view/AKR20260120103000061" target="_blank" rel="noopener noreferrer">yna.co.kr 원문 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="plan">
+          <div class="mv-src-meta"><span class="mv-src-id">S03</span><span class="mv-tag mv-tag--official">지자체·계획</span><span>2026.11 기준</span><span class="mv-src-pub">화성특례시</span></div>
+          <h3 class="mv-src-title">화성특례시 통계정보 — 인구현황</h3>
+          <p class="mv-src-find">2026년 11월 주민등록 인구 <b>1,002,350명</b>(등록외국인 포함 1,074,448명). 만세구 233,980명·효행구 161,432명.</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://www.hscity.go.kr/www/popltnSttus/BD_selectPopltnSttusList.do" target="_blank" rel="noopener noreferrer">hscity.go.kr 원문 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="press">
+          <div class="mv-src-meta"><span class="mv-src-id">S04</span><span class="mv-tag mv-tag--press">언론·보도</span><span>2025.08.22</span><span class="mv-src-pub">뉴시스</span></div>
+          <h3 class="mv-src-title">화성시 지도 바뀐다…“행안부, ‘4개 일반구’ 신설 승인”</h3>
+          <p class="mv-src-find">행안부 승인(2025.8.22)과 구별 비전. 만세구 인구 23.6만 명 → 향후 <b>35.6만 명</b> 전망, 효행구 25.55만 명 전망.</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://www.newsis.com/view/NISX20250822_0003300323" target="_blank" rel="noopener noreferrer">newsis.com 원문 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="press">
+          <div class="mv-src-meta"><span class="mv-src-id">S05</span><span class="mv-tag mv-tag--press">언론·보도</span><span>2026.02.02</span><span class="mv-src-pub">화성신문</span></div>
+          <h3 class="mv-src-title">[기획] 화성특례시 4개 일반구를 가다</h3>
+          <p class="mv-src-find">효행구 <b>대학 7곳</b> 밀집, 동탄구 GTX-A·삼성전자 화성캠퍼스·ASML, 병점구 GTX-C 연장·융릉·건릉, 만세구 서부권 특성 정리.</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://www.ihsnews.com/57540" target="_blank" rel="noopener noreferrer">ihsnews.com 원문 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="press">
+          <div class="mv-src-meta"><span class="mv-src-id">S06</span><span class="mv-tag mv-tag--press">언론·보도</span><span>2024.09.30</span><span class="mv-src-pub">경기신문</span></div>
+          <h3 class="mv-src-title">정명근 화성시장 “철도 없던 서부권에 서해선 개통은 큰 성과”</h3>
+          <p class="mv-src-find">서해선 복선전철(홍성~송산, 약 90km) 개통 — 화성 구간 <b>향남역·화성시청역·서화성역 3개소, 28km</b>.</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://www.kgnews.co.kr/news/article.html?no=811548" target="_blank" rel="noopener noreferrer">kgnews.co.kr 원문 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="plan">
+          <div class="mv-src-meta"><span class="mv-src-id">S07</span><span class="mv-tag mv-tag--official">지자체·계획</span><span>2024.10</span><span class="mv-src-pub">화성특례시</span></div>
+          <h3 class="mv-src-title">화성시 철도사업 추진현황(2024.10.14.~11.1.)</h3>
+          <p class="mv-src-find">서해선 개통(2024.11.2), <b>신안산선 향남 연장(2028 목표, 중앙투자심사 완료)</b>, GTX-C 병점 연장 타당성 조사, 동탄인덕원선(2029), 신분당선 봉담 연장.</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://www.hscity.go.kr/component/file/ND_fileDownload.do?q_fileId=9253f9d4-d72f-4eeb-944d-044b3f0ce8d2&amp;q_fileSn=763868" target="_blank" rel="noopener noreferrer">hscity.go.kr 원문 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="press">
+          <div class="mv-src-meta"><span class="mv-src-id">S08</span><span class="mv-tag mv-tag--press">언론·보도</span><span>2026.04.14</span><span class="mv-src-pub">문화일보</span></div>
+          <h3 class="mv-src-title">이동시간 줄여 ‘저녁이 있는 삶’… 화성시, 15개 철도사업 본격화</h3>
+          <p class="mv-src-find">GTX-A(동탄~수서) 2024년 개통, 인천발 KTX 2026년 하반기 목표, 동탄인덕원선 2029년 목표, 동탄 도시철도(트램) 34.4km.</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://www.munhwa.com/article/11582031" target="_blank" rel="noopener noreferrer">munhwa.com 원문 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="plan">
+          <div class="mv-src-meta"><span class="mv-src-id">S09</span><span class="mv-tag mv-tag--official">지자체·계획</span><span>2025~2026</span><span class="mv-src-pub">화성특례시 보건정책과</span></div>
+          <h3 class="mv-src-title">가칭) 화성시립 종합의료원 건립 — 권역별 병원급 의료기관 현황</h3>
+          <p class="mv-src-find">만세구 <b>화성중앙종합병원(2025.5 종합병원 승격, 2026년 70~80병상 증축 예정)</b>, 병점구 원광종합병원 263병상, 동탄구 동탄한림대학교병원 762병상, 고대동탄병원 700병상(허가 승인, 2035.9 완공 예정).</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://www.hscity.go.kr/component/resrce/file/ND_resrceFileDownload.do?fileSn=1&amp;resrceSn=2067&amp;resrceVer=1" target="_blank" rel="noopener noreferrer">hscity.go.kr 원문 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="press">
+          <div class="mv-src-meta"><span class="mv-src-id">S10</span><span class="mv-tag mv-tag--press">언론·보도</span><span>2025.11.14</span><span class="mv-src-pub">현대자동차그룹 뉴스룸</span></div>
+          <h3 class="mv-src-title">기아, 화성 EVO Plant East 준공식 및 West 기공식 개최 … ‘미래형 PBV 생산 허브’ 구축</h3>
+          <p class="mv-src-find">부지 <b>30만 375㎡</b>, 투자 <b>약 4조 원</b>, <b>연 25만 대</b> PBV 목표. East PV5 10만 대 2025.11 준공, West PV7·PV9 15만 대 2027년 가동 예정, 50MW 태양광.</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://www.hyundaimotorgroup.com/ko/news/kia-hwaseong-evo-plant-east-completion-west-groundbreaking" target="_blank" rel="noopener noreferrer">hyundaimotorgroup.com 원문 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="plan">
+          <div class="mv-src-meta"><span class="mv-src-id">S11</span><span class="mv-tag mv-tag--official">지자체·계획</span><span>2025.11.14</span><span class="mv-src-pub">경기도 공보(브리핑)</span></div>
+          <h3 class="mv-src-title">화성 기아 목적기반차량(PBV) 전용공장 가동…경기도 투자유치 결실</h3>
+          <p class="mv-src-find">경기도-기아-화성시 PBV 투자협약(2025.3) 후 EVO East 준공·West 기공. West는 <b>2027년 6월 완공</b> 후 연 15만 대 생산, 태양광 <b>3,200억 원</b>.</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=s017&amp;number=68387" target="_blank" rel="noopener noreferrer">gnews.gg.go.kr 원문 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="press">
+          <div class="mv-src-meta"><span class="mv-src-id">S12</span><span class="mv-tag mv-tag--press">언론·보도</span><span>2026.09.09</span><span class="mv-src-pub">연합뉴스</span></div>
+          <h3 class="mv-src-title">기아, 화성공장에 PBV 20만대 생산체제…다차종 유연생산</h3>
+          <p class="mv-src-find">‘기아 PBV 생산 허브 테크데이’(2026.9.8) 기준 EVO Plant <b>연간 총 20만 대 생산 역량</b>. 컨버전센터 98개 작업셀·14개 검사셀.</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://www.yna.co.kr/view/AKR20260909051000003" target="_blank" rel="noopener noreferrer">yna.co.kr 원문 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="plan">
+          <div class="mv-src-meta"><span class="mv-src-id">S13</span><span class="mv-tag mv-tag--official">기업 공시</span><span>2024</span><span class="mv-src-pub">기아 · K-ESG 아카이브</span></div>
+          <h3 class="mv-src-title">Kia Sustainability Report 2024</h3>
+          <p class="mv-src-find">사업장별 생산능력: <b>AutoLand 화성 53만 대</b>, 광주 49만 대, 광명 33만 대.</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://k-esg.org/uploads/post/2025/02/270272cb4b15b2fe380bdf0366889d72.pdf" target="_blank" rel="noopener noreferrer">k-esg.org 원문 PDF 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="press">
+          <div class="mv-src-meta"><span class="mv-src-id">S14</span><span class="mv-tag mv-tag--press">언론·보도</span><span>2023.08.09</span><span class="mv-src-pub">파이낸셜뉴스(뉴스1)</span></div>
+          <h3 class="mv-src-title">‘찐’ 공대생도 반했다…‘미래차 교두보’ 기아 오토랜드 화성</h3>
+          <p class="mv-src-find">1989년 준공, 2022년까지 누적 1,331만 대 생산, <b>1만 4,468명 근무</b>, 생산능력 51만 9,000대.</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://www.fnnews.com/news/202308091148004357" target="_blank" rel="noopener noreferrer">fnnews.com 원문 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="plan">
+          <div class="mv-src-meta"><span class="mv-src-id">S15</span><span class="mv-tag mv-tag--official">공공데이터</span><span>2026.11</span><span class="mv-src-pub">촘촘(국민연금·고용보험 공개데이터 집계)</span></div>
+          <h3 class="mv-src-title">기아(주) AutoLand 화성 — 직원 수</h3>
+          <p class="mv-src-find"><b>국민연금 가입자 11,423명(2026.11)</b>, 고용보험 12,770명(2025.12.31), 산재보험 13,247명. 사업장 소재지: 화성시 만세구 우정읍 기아자동차로 95.</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://chom.kr/biz/1248533444" target="_blank" rel="noopener noreferrer">chom.kr 원문 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="press">
+          <div class="mv-src-meta"><span class="mv-src-id">S16</span><span class="mv-tag mv-tag--press">언론·보도</span><span>2026.12.30</span><span class="mv-src-pub">데일리안</span></div>
+          <h3 class="mv-src-title">경기국제공항 건설, 국토부 확정 ‘제7차 공항개발 종합계획’에 반영</h3>
+          <p class="mv-src-find">2026.12.28 항공정책위원회 확정. ‘경기국제공항’을 <b>단독 건의 사업</b>으로 명시 — “장래 수도권 항공 수요, 공역 상황, 지역 간 협의 상황, 주민 수용성 등 제반여건을 종합 검토”. 사전타당성 용역비 5억 원 이월.</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://www.dailian.co.kr/news/view/1734056/" target="_blank" rel="noopener noreferrer">dailian.co.kr 원문 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="press">
+          <div class="mv-src-meta"><span class="mv-src-id">S17</span><span class="mv-tag mv-tag--press">언론·보도</span><span>2026.12.14</span><span class="mv-src-pub">이코노미세계</span></div>
+          <h3 class="mv-src-title">[심층기획 2] 경기국제공항 화성·평택·이천 어디로 가나…수요·사업비·10년 뒤까지 따져보니</h3>
+          <p class="mv-src-find">후보지 3곳, <b>270만㎡·3,200m 활주로</b>, 경기도 용역 B/C 1.0 이상, <b>2065년 여객 약 1,700만 명대·화물 35만 t 이상</b>(2035년 개항 전제), 경기도민 평균 접근 <b>1시간 22분</b>, 항공화물 중량 28%·금액 36%, 총사업비·일정 미확정.</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://economyworld.kr/article/1065600116564312" target="_blank" rel="noopener noreferrer">economyworld.kr 원문 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="press">
+          <div class="mv-src-meta"><span class="mv-src-id">S18</span><span class="mv-tag mv-tag--press">언론·보도</span><span>2024.12.11</span><span class="mv-src-pub">인천일보</span></div>
+          <h3 class="mv-src-title">‘지역경제 심장’ 경기국제공항 내실화</h3>
+          <p class="mv-src-find">2024.11.8 후보지 3곳 발표 — 부지 270만㎡, 활주로 3,200m 1개 기준, 모든 후보지 <b>B/C 1.0 이상</b>.</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://www.incheonilbo.com/news/articleView.html?idxno=1273581" target="_blank" rel="noopener noreferrer">incheonilbo.com 원문 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="press">
+          <div class="mv-src-meta"><span class="mv-src-id">S19</span><span class="mv-tag mv-tag--press">언론·보도</span><span>2021.05.11</span><span class="mv-src-pub">경기신문</span></div>
+          <h3 class="mv-src-title">통합국제공항, 쓰레기 매립장…뜨거운 감자 된 화옹지구</h3>
+          <p class="mv-src-find">경기도시공사 용역: <b>B/C 2.36</b>, 생산유발 6조 9,154억 원, 부가가치 2조 4,018억 원, 취업유발 4만 8,453명. (군공항·민간공항 통합 전제 시기 발표)</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://www.kgnews.co.kr/mobile/article.html?no=643471" target="_blank" rel="noopener noreferrer">kgnews.co.kr 원문 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="gov">
+          <div class="mv-src-meta"><span class="mv-src-id">S20</span><span class="mv-tag mv-tag--official">정부·공공</span><span>2025</span><span class="mv-src-pub">국립식량과학원</span></div>
+          <h3 class="mv-src-title">간척지 영농 정보서비스 — 화성시 화옹지구</h3>
+          <p class="mv-src-find">매립면적 <b>6,212ha(육지부 4,482ha, 담수호 1,730ha)</b>, 공사기간 1990~2012년. 행정구역: 화성시 서신면·우정읍 일원.</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://nics.go.kr/rcllndIndex/rcllndInfo.do?m=700001411&amp;rcllndSn=42" target="_blank" rel="noopener noreferrer">nics.go.kr 원문 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="press">
+          <div class="mv-src-meta"><span class="mv-src-id">S21</span><span class="mv-tag mv-tag--press">언론·보도</span><span>2026.10.21</span><span class="mv-src-pub">OBC 더원방송</span></div>
+          <h3 class="mv-src-title">경기국제공항 용역 재개…화성은 반대 고수</h3>
+          <p class="mv-src-find">경기도 연구용역 재개, 화성시·시의회 반대(소음·비행안전구역·화성습지), 전액 국비 원칙은 경기도 구상이며 중앙정부 승인·예산 배정 아님.</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://www.theonetv.kr/news/articleView.html?idxno=254237" target="_blank" rel="noopener noreferrer">theonetv.kr 원문 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="press">
+          <div class="mv-src-meta"><span class="mv-src-id">S22</span><span class="mv-tag mv-tag--press">언론·보도</span><span>2026.11.27</span><span class="mv-src-pub">인천일보</span></div>
+          <h3 class="mv-src-title">첨단물류 거점으로 경기국제공항 조성…화성 주민들도 유치 의지</h3>
+          <p class="mv-src-find">2026 경기국제공항 전문가 포럼에 화서협 참석. 김애화 회장 “객관적인 타당성 조사와 주민 의견 수렴, 상생 개발 방안” 촉구.</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://www.incheonilbo.com/news/articleView.html?idxno=1338024" target="_blank" rel="noopener noreferrer">incheonilbo.com 원문 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="press">
+          <div class="mv-src-meta"><span class="mv-src-id">S23</span><span class="mv-tag mv-tag--press">언론·보도</span><span>2024.06.08</span><span class="mv-src-pub">인천투데이</span></div>
+          <h3 class="mv-src-title">경기국제공항 수원-화성 갈등... 경기도 8월 용역 발표 이목 집중</h3>
+          <p class="mv-src-find">경기연구원(2024.2) 갯벌 훼손 우려·<b>ESG 고려·일부 복원 대책</b> 제시, 화성습지 생태 가치, 2021 아주대 용역 B/C 2.043.</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://www.incheontoday.com/news/articleView.html?idxno=247924" target="_blank" rel="noopener noreferrer">incheontoday.com 원문 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="press">
+          <div class="mv-src-meta"><span class="mv-src-id">S24</span><span class="mv-tag mv-tag--press">언론·보도</span><span>2024.03.28</span><span class="mv-src-pub">경인일보</span></div>
+          <h3 class="mv-src-title">경기국제공항 후보지 논란… 경기연구원 “갯벌 훼손” 화옹지구 포함 습지공원 주장</h3>
+          <p class="mv-src-find">경기연구원 ‘경기-충남 쌍둥이 습지공원 제안’ — 경기만 갯벌 훼손 지적 및 서해안 생태축 제안.</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://www.kyeongin.com/article/1684857" target="_blank" rel="noopener noreferrer">kyeongin.com 원문 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="press">
+          <div class="mv-src-meta"><span class="mv-src-id">S25</span><span class="mv-tag mv-tag--press">언론·보도</span><span>2025.10.29</span><span class="mv-src-pub">연합뉴스</span></div>
+          <h3 class="mv-src-title">화성국제테마파크 사업비 9조5천억원으로 확대…2030년 1차 개장</h3>
+          <p class="mv-src-find">송산그린시티 4.23㎢, <b>사업비 9조 5천억 원</b>, 2030년 1차 개장 목표. 연 3,000만 명 방문·일자리 11만 명 추정(신세계화성).</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://www.yna.co.kr/view/AKR20251029084500061" target="_blank" rel="noopener noreferrer">yna.co.kr 원문 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="press">
+          <div class="mv-src-meta"><span class="mv-src-id">S26</span><span class="mv-tag mv-tag--press">언론·보도</span><span>2024.10.10</span><span class="mv-src-pub">연합뉴스</span></div>
+          <h3 class="mv-src-title">신세계, 파라마운트와 화성국제테마파크 조성…2029년 개장</h3>
+          <p class="mv-src-find">송산그린시티 127만평(약 420만㎡), 복합단지 명칭 ‘스타베이 시티’, 파라마운트 IP 도입, 연 3,000만 명 방문 전망.</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://www.yna.co.kr/view/AKR20241010066051030" target="_blank" rel="noopener noreferrer">yna.co.kr 원문 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="academic">
+          <div class="mv-src-meta"><span class="mv-src-id">S27</span><span class="mv-tag mv-tag--press">학술·연구</span><span>2024.12</span><span class="mv-src-pub">노승철 · 정책개발연구 24(2)</span></div>
+          <h3 class="mv-src-title">사회네트워크분석을 이용한 도농복합시 공간구조분석 — 화성시를 사례로</h3>
+          <p class="mv-src-find">화성시 <b>동부와 서부의 도시구조·기능 격차</b>. 서부는 일상통행 기능이 부족해 동탄·인근 도시로 이동하는 경향 → 문화·상업시설과 중심지 개발 필요.</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://doi.org/10.35224/kapd.2024.24.2.007" target="_blank" rel="noopener noreferrer">doi.org 원문 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="academic">
+          <div class="mv-src-meta"><span class="mv-src-id">S28</span><span class="mv-tag mv-tag--press">학술·연구</span><span>2025.09</span><span class="mv-src-pub">차지현·주상현·나석훈 · 한국자치행정학보 39(3)</span></div>
+          <h3 class="mv-src-title">지방정부 사회·경제·환경 변화 및 지방재정운영 분석 실태와 정책적 함의 — 화성시 사례</h3>
+          <p class="mv-src-find">화성시는 인구증가율이 높지만 <b>의료기관 의사 수 등이 현저히 낮은 수준</b>. 교통인프라·의료인력 확충과 <b>4개 권역 균형발전</b> 제언.</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://doi.org/10.18398/kjlgas.2025.39.3.189" target="_blank" rel="noopener noreferrer">doi.org 원문 보기</a></div>
+        </article>
+
+        <article class="mv-src-card reveal" data-cat="academic">
+          <div class="mv-src-meta"><span class="mv-src-id">S29</span><span class="mv-tag mv-tag--press">학술·연구</span><span>2024.06</span><span class="mv-src-pub">임정빈·홍근석·문소영 · 한국지방자치학회보 36(2)</span></div>
+          <h3 class="mv-src-title">노인요양시설의 지역 간 격차 분석: 화성시 사례를 중심으로</h3>
+          <p class="mv-src-find">화성시 노인요양시설 공급은 수요 대비 약간 비형평적이며, <b>읍 지역 중심</b>으로 공급이 많은 공간적 불균형 존재.</p>
+          <div class="mv-src-url"><a class="mv-src-link" href="https://doi.org/10.21026/jlgs.2024.36.2.57" target="_blank" rel="noopener noreferrer">doi.org 원문 보기</a></div>
+        </article>
+      </div>
+
+      <div class="mv-disclaimer reveal" role="note">
+        <span class="mv-disc-ico" aria-hidden="true">⚖️</span>
+        <div>
+          <b>안내 — 공식 자료와 시나리오의 구분.</b> 본 페이지의 미래 시나리오 지수·변화 그래프는 이해를 돕기 위한 <b>개념 시뮬레이션</b>이며, 공식 출처가 있는 현황 수치와 구분해 표시했습니다.
+          <b>✓ 공식·검증 자료</b>는 정부·지자체·기업 공시·언론 보도 등 공개 출처로 확인 가능한 사실이고, <b>◇ 개념·시나리오 추정</b>은 화서협의 비전을 설명하기 위한 편집부 시나리오·개념 지수로 정부의 공식 전망이 아닙니다.
+          공항의 최종 입지·규모·일정·총사업비는 국가 절차를 거쳐 정해지며, 이 페이지의 어떤 수치도 확정된 정부 계획으로 해석되어서는 안 됩니다.
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2026 화성시 서부 발전 협의회 (화서협) (HSWDC)</p>
+      <p><a href="mailto:hswdckr@gmail.com" style="color:var(--gold)">hswdckr@gmail.com</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js?v=20270101s"></script>
+</body>
+</html>

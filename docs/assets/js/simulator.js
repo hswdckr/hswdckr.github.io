@@ -595,7 +595,7 @@
 
   function renderCity(flash) {
     const p = SC_PHASES[city.phase];
-    const svg = $('#scSvg');
+    const chips = Array.from(city.toggles);
 
     $$('#phaseBtns .sc-phase').forEach(function (b) {
       const on = parseInt(b.dataset.phase, 10) === city.phase;
@@ -624,12 +624,14 @@
     const pill = $('#scPhasePill');
     if (pill) pill.textContent = p.pill;
 
-    // SVG 레이어
-    if (svg) {
-      svg.dataset.phase = String(city.phase);
-      SC_CHIPS.forEach(function (c) {
-        svg.classList.toggle('chip-' + c.id, city.toggles.has(c.id));
-      });
+    // 3D 다이오라마 싱크: 현재 단계·도시 타일 상태를 dataset과 3D 엔진에 전달
+    const mapWrap = $('#scMapWrap');
+    if (mapWrap) {
+      mapWrap.dataset.phase = String(city.phase);
+      mapWrap.dataset.chips = chips.join(',');
+    }
+    if (window.HwaseongSim3D && typeof window.HwaseongSim3D.update === 'function') {
+      window.HwaseongSim3D.update(city.phase, chips);
     }
 
     // 토글 상태
@@ -706,10 +708,6 @@
     if ($('#citySim')) {
       buildCityControls();
       renderCity(false);
-      const svg = $('#scSvg');
-      if (svg && REDUCED_MOTION && typeof svg.pauseAnimations === 'function') {
-        svg.pauseAnimations();
-      }
     }
   }
 

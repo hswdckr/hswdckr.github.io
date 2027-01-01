@@ -415,15 +415,17 @@
 .sc-svg .sc-halo { stroke: #071a33; stroke-width: 4.5px; }
 .sim-route-svg .trip-route-label {
   font-family: 'Noto Sans KR', sans-serif;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 800;
   fill: #bae6fd;
   paint-order: stroke;
   stroke: #06152b;
-  stroke-width: 4.5px;
+  stroke-width: 4px;
   stroke-linejoin: round;
   pointer-events: none;
 }
+.sim-route-svg .trip-route-label .trl-time { font-size: 15px; }
+.sim-route-svg .trip-route-label .trl-dist { font-size: 11px; font-weight: 700; stroke-width: 3px; }
 #tripLabelHwa { fill: #ffe2a0; }
 .sim-route-svg .trip-city { cursor: pointer; outline: none; }
 .sim-route-svg .trip-city-dot {

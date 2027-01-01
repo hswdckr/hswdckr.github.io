@@ -13,18 +13,50 @@
      ═══════════════════════════════════════════════════════════════════ */
   const ARRIVE_EARLY = 120; // 국제선 권장 도착: 출국 2시간 전
 
+  // 실제 위경도(WGS84) 등거리 투영 — X/Y 픽셀당 km 동일
+  //   x = (lon - lon0) * cos(37.3°) * K,  y = (lat0 - lat) * K   (K = 430 px/deg ≈ 3.863 px/km)
+  const MAP_PROJ = { latRef: 37.3, lat0: 37.578, lon0: 126.255, k: 430 };
+  const MAP_COS = Math.cos(MAP_PROJ.latRef * Math.PI / 180);
+  function mapProject(lat, lon) {
+    return {
+      x: (lon - MAP_PROJ.lon0) * MAP_COS * MAP_PROJ.k,
+      y: (MAP_PROJ.lat0 - lat) * MAP_PROJ.k
+    };
+  }
+  function haversineKm(lat1, lon1, lat2, lon2) {
+    const R = 6371.0088, toRad = Math.PI / 180;
+    const dLat = (lat2 - lat1) * toRad, dLon = (lon2 - lon1) * toRad;
+    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+  }
+
+  // 공항 위치(위경도): 인천국제공항 제1여객터미널 / 화옹지구 후보지 일원(사이트 데이터 기준)
+  const ICN_GEO = { lat: 37.4602, lon: 126.4407 };
+  const HWA_GEO = { lat: 37.1195, lon: 126.7760 };
+
   // 도로 거리·시간: 주요 도로 기준 대략적 추정치 (km / 분)
-  const CITIES = [
-    { id: 'hw-nam',    name: '화성(향남·봉담)', mapLabel: '향남·봉담', x: 204, y: 168, lx: 204, ly: 192, anchor: 'middle', kmICN: 68, minICN: 72, kmHWA: 32, minHWA: 38 },
-    { id: 'hw-dong',   name: '화성(동탄)',      mapLabel: '동탄',      x: 310, y: 156, lx: 320, ly: 152, anchor: 'start',  kmICN: 82, minICN: 88, kmHWA: 46, minHWA: 52 },
-    { id: 'suwon',     name: '수원',           mapLabel: '수원',      x: 266, y: 112, lx: 276, ly: 108, anchor: 'start',  kmICN: 72, minICN: 78, kmHWA: 40, minHWA: 46 },
-    { id: 'osan',      name: '오산',           mapLabel: '오산',      x: 306, y: 206, lx: 316, ly: 202, anchor: 'start',  kmICN: 78, minICN: 82, kmHWA: 34, minHWA: 40 },
-    { id: 'pyeongtaek',name: '평택',           mapLabel: '평택',      x: 382, y: 224, lx: 392, ly: 220, anchor: 'start',  kmICN: 98, minICN: 96, kmHWA: 32, minHWA: 36 },
-    { id: 'yongin',    name: '용인',           mapLabel: '용인',      x: 366, y: 112, lx: 376, ly: 108, anchor: 'start',  kmICN: 92, minICN: 94, kmHWA: 54, minHWA: 58 },
-    { id: 'seongnam',  name: '성남(판교)',      mapLabel: '판교',      x: 352, y: 60,  lx: 352, ly: 42,  anchor: 'middle', kmICN: 94, minICN: 98, kmHWA: 62, minHWA: 66 },
-    { id: 'anyang',    name: '안양',           mapLabel: '안양',      x: 222, y: 46,  lx: 232, ly: 42,  anchor: 'start',  kmICN: 68, minICN: 74, kmHWA: 52, minHWA: 56 },
-    { id: 'ansan',     name: '안산',           mapLabel: '안산',      x: 166, y: 108, lx: 176, ly: 104, anchor: 'start',  kmICN: 52, minICN: 54, kmHWA: 34, minHWA: 38 }
+  // 지도 좌표(x,y)는 실제 위경도에서 등거리 투영으로 계산하고, 라벨은 (dx,dy) 오프셋으로 배치
+  const CITY_GEO = [
+    { id: 'hw-nam',     name: '화성(향남·봉담)', mapLabel: '향남·봉담', lat: 37.1750, lon: 126.9270, dx: -14, dy: -6, anchor: 'end',   kmICN: 68, minICN: 72, kmHWA: 32, minHWA: 38 },
+    { id: 'hw-dong',    name: '화성(동탄)',      mapLabel: '동탄',      lat: 37.2005, lon: 127.0998, dx: 10,  dy: 14, anchor: 'start', kmICN: 82, minICN: 88, kmHWA: 46, minHWA: 52 },
+    { id: 'suwon',      name: '수원',           mapLabel: '수원',      lat: 37.2636, lon: 127.0286, dx: 10,  dy: 14, anchor: 'start', kmICN: 72, minICN: 78, kmHWA: 40, minHWA: 46 },
+    { id: 'osan',       name: '오산',           mapLabel: '오산',      lat: 37.1499, lon: 127.0774, dx: 10,  dy: 14, anchor: 'start', kmICN: 78, minICN: 82, kmHWA: 34, minHWA: 40 },
+    { id: 'pyeongtaek', name: '평택',           mapLabel: '평택',      lat: 36.9921, lon: 127.1129, dx: 10,  dy: -4, anchor: 'start', kmICN: 98, minICN: 96, kmHWA: 32, minHWA: 36 },
+    { id: 'yongin',     name: '용인',           mapLabel: '용인',      lat: 37.2411, lon: 127.1776, dx: 10,  dy: -4, anchor: 'start', kmICN: 92, minICN: 94, kmHWA: 54, minHWA: 58 },
+    { id: 'seongnam',   name: '성남(판교)',      mapLabel: '판교',      lat: 37.3945, lon: 127.1112, dx: 10,  dy: -4, anchor: 'start', kmICN: 94, minICN: 98, kmHWA: 62, minHWA: 66 },
+    { id: 'anyang',     name: '안양',           mapLabel: '안양',      lat: 37.3943, lon: 126.9568, dx: 12,  dy: 8,  anchor: 'start', kmICN: 68, minICN: 74, kmHWA: 52, minHWA: 56 },
+    { id: 'ansan',      name: '안산',           mapLabel: '안산',      lat: 37.3219, lon: 126.8309, dx: -10, dy: 22, anchor: 'end',   kmICN: 52, minICN: 54, kmHWA: 34, minHWA: 38 }
   ];
+  const CITIES = CITY_GEO.map(function (c) {
+    const p = mapProject(c.lat, c.lon);
+    const o = Object.assign({}, c);
+    o.x = Math.round(p.x * 10) / 10;
+    o.y = Math.round(p.y * 10) / 10;
+    o.lx = Math.round((o.x + c.dx) * 10) / 10;
+    o.ly = Math.round((o.y + c.dy) * 10) / 10;
+    return o;
+  });
 
   const PROFILES = [
     { id: 'family',   icon: '👨‍👩‍👧', label: '가족 여행', sub: '왕복',       buffer: 20, prep: 40, word: '연간 왕복 여행 횟수' },
@@ -39,8 +71,10 @@
     { id: '2300',  label: '밤 11:00',   mins: 23 * 60 }
   ];
 
-  const ICN = { x: 64, y: 86 };
-  const HWA = { x: 104, y: 232 };
+  const _pICN = mapProject(ICN_GEO.lat, ICN_GEO.lon);
+  const _pHWA = mapProject(HWA_GEO.lat, HWA_GEO.lon);
+  const ICN = { x: Math.round(_pICN.x * 10) / 10, y: Math.round(_pICN.y * 10) / 10 };
+  const HWA = { x: Math.round(_pHWA.x * 10) / 10, y: Math.round(_pHWA.y * 10) / 10 };
 
   const trip = {
     cityId: 'hw-nam',
@@ -247,6 +281,7 @@
       const ch = str[i];
       if (ch === ' ') w += size * 0.3;
       else if (ch >= '0' && ch <= '9') w += size * 0.6;
+      else if ((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z')) w += size * 0.62;
       else w += size;
     }
     return w;
@@ -260,16 +295,16 @@
       let cx = c.lx;
       if (c.anchor === 'start') cx = c.lx + w / 2;
       else if (c.anchor === 'end') cx = c.lx - w / 2;
-      obs.push({ x: cx, y: c.ly - 5, hw: w / 2 + 4, hh: 10 });
+      obs.push({ x: cx, y: c.ly - 4.3, hw: w / 2 + 3, hh: 8.9 });
     });
-    // 인천국제공항 노드 + 라벨
+    // 인천국제공항 노드 + 라벨(영종도 위 중앙 정렬)
     obs.push({ x: ICN.x, y: ICN.y, hw: 14, hh: 14 });
     const icnW = textWidthSvg('인천국제공항', 16);
-    obs.push({ x: 24 + icnW / 2, y: 45, hw: icnW / 2 + 4, hh: 10 });
+    obs.push({ x: ICN.x, y: 21.3, hw: icnW / 2 + 3, hh: 9.3 });
     // 화옹지구 노드 + 두 줄 라벨(아래쪽 중앙)
     obs.push({ x: HWA.x, y: HWA.y, hw: 15, hh: 15 });
     const hwW = Math.max(textWidthSvg('화옹지구', 18), textWidthSvg('경기국제공항(가상)', 12.5));
-    obs.push({ x: HWA.x, y: 273, hw: hwW / 2 + 4, hh: 21 });
+    obs.push({ x: HWA.x, y: 243.7, hw: hwW / 2 + 3, hh: 21.6 });
     return obs;
   }
 
@@ -279,44 +314,73 @@
     return Math.max(gx, gy);
   }
 
-  function placeRouteLabelAuto(el, pathEl, len, ctrl, text, obstacles) {
+  // 경로 라벨: 1행 "약 78분" + 2행 "직선 ~56km" 두 줄 블록을 장애물 없는 위치에 자동 배치
+  const ROUTE_LABEL_LINE_H = 13;
+  function placeRouteLabelAuto(el, pathEl, len, ctrl, lines, obstacles) {
     if (!el) return;
-    const halfW = textWidthSvg(text, 16) / 2;
-    const halfH = 9;
+    const tsp = el.querySelectorAll('tspan');
+    if (tsp.length >= 2) {
+      tsp[0].textContent = lines[0].text;
+      tsp[1].textContent = lines[1].text;
+      tsp[1].setAttribute('dy', String(ROUTE_LABEL_LINE_H));
+    } else {
+      el.textContent = lines[0].text;
+    }
+    let maxW = 0;
+    lines.forEach(function (l) { maxW = Math.max(maxW, textWidthSvg(l.text, l.size)); });
+    const halfW = maxW / 2 + 2;
+    // y 속성(=1행 기준선) 기준 실제 글자 잉크 영역: 위로 약 11.7px, 아래로 약 15.2px(2행 끝)
+    // 여백을 더한 박스 중심은 기준선 + 1.75px, 반높이 약 15px
+    const boxCy = 1.75, halfH = 14.95;
     const ox0 = ctrl.cx - ctrl.mx, oy0 = ctrl.cy - ctrl.my;
     const ol = Math.hypot(ox0, oy0) || 1;
     const ux = ox0 / ol, uy = oy0 / ol;
     let best = null;
     const sides = [1, -1];
-    const dists = [13, 20, 28, 36];
+    const dists = [20, 28, 36, 46, 58, 72, 88];
+    const shifts = [0, -16, 16, -32, 32, -48, 48];
     for (let k = 0; k < sides.length; k++) {
       for (let d = 0; d < dists.length; d++) {
         const off = dists[d] * sides[k];
-        for (let t = 0.15; t <= 0.88; t += 0.025) {
+        for (let t = 0.10; t <= 0.92; t += 0.02) {
           const p = pathEl.getPointAtLength(len * t);
-          const cand = { x: p.x + ux * off, y: p.y + uy * off, hw: halfW, hh: halfH };
-          let clearance = 999;
-          for (let i = 0; i < obstacles.length; i++) {
-            const c = boxClearance(cand, obstacles[i]);
-            if (c < clearance) clearance = c;
-          }
-          // 지도 밖으로 나가면 제외
-          if (cand.x - halfW < 6 || cand.x + halfW > 434 || cand.y - halfH < 6 || cand.y + halfH > 294) {
-            clearance -= 200;
-          }
-          // 가장자리보다 가운데 부근을 약간 선호
-          clearance -= Math.abs(t - 0.5) * 9;
-          if (!best || clearance > best.clearance) {
-            best = { x: cand.x, y: cand.y, hw: halfW, hh: halfH, clearance: clearance };
+          const pa = pathEl.getPointAtLength(Math.max(0, len * (t - 0.015)));
+          const pb = pathEl.getPointAtLength(Math.min(len, len * (t + 0.015)));
+          const tl = Math.hypot(pb.x - pa.x, pb.y - pa.y) || 1;
+          const tx = (pb.x - pa.x) / tl, ty = (pb.y - pa.y) / tl;
+          for (let sh = 0; sh < shifts.length; sh++) {
+            const along = shifts[sh];
+            const cx = p.x + ux * off + tx * along;
+            const cy = p.y + uy * off + ty * along;
+            const cand = { x: cx, y: cy + boxCy, hw: halfW, hh: halfH };
+            let clearance = 999;
+            for (let i = 0; i < obstacles.length; i++) {
+              const c = boxClearance(cand, obstacles[i]);
+              if (c < clearance) clearance = c;
+            }
+            // 지도 밖으로 나가면 제외
+            if (cx - halfW < 5 || cx + halfW > 435 || cy - 12 < 3 || cy + 16 > 297) {
+              clearance -= 200;
+            }
+            // 겹침은 크게 감점, 충분한 여백(9px) 이상은 동일하게 보고 경로·가운데에 가까운 위치 선호
+            let score = (clearance < 0 ? clearance * 40 : Math.min(clearance, 9)) -
+              dists[d] * 0.8 - Math.abs(t - 0.5) * 10 - Math.abs(along) * 0.2;
+            if (!best || score > best.score) {
+              best = { x: cx, y: cy, hw: halfW, hh: halfH, score: score };
+            }
           }
         }
       }
     }
     if (!best) return;
     el.setAttribute('x', best.x.toFixed(1));
-    el.setAttribute('y', (best.y + 5.5).toFixed(1));
-    el.textContent = text;
-    obstacles.push({ x: best.x, y: best.y, hw: best.hw + 3, hh: best.hh + 3 });
+    el.setAttribute('y', best.y.toFixed(1));
+    // 두 줄 각각 같은 x에서 가운데 정렬 (tspan이 이어지지 않고 새 줄로 시작하도록 x 지정)
+    if (tsp.length >= 2) {
+      tsp[0].setAttribute('x', best.x.toFixed(1));
+      tsp[1].setAttribute('x', best.x.toFixed(1));
+    }
+    obstacles.push({ x: best.x, y: best.y + boxCy, hw: best.hw + 2, hh: best.hh + 2 });
   }
 
   function updateRoutes(s) {
@@ -340,10 +404,18 @@
     trip.paths.lenIcn = lenIcn;
     trip.paths.lenHwa = lenHwa;
 
-    // 경로 라벨: 도시·공항 라벨과 겹치지 않는 위치를 자동 선택
-    if (!trip.obstacles) trip.obstacles = buildTripObstacles();
-    placeRouteLabelAuto($('#tripLabelIcn'), pathIcn, lenIcn, dIcn, '약 ' + city.minICN + '분', trip.obstacles);
-    placeRouteLabelAuto($('#tripLabelHwa'), pathHwa, lenHwa, dHwa, '약 ' + city.minHWA + '분', trip.obstacles);
+    // 경로 라벨: 도시·공항 라벨과 겹치지 않는 위치를 자동 선택 (예상 시간 + Haversine 직선거리)
+    trip.obstacles = buildTripObstacles();
+    const icnStraightKm = Math.round(haversineKm(city.lat, city.lon, ICN_GEO.lat, ICN_GEO.lon));
+    const hwaStraightKm = Math.round(haversineKm(city.lat, city.lon, HWA_GEO.lat, HWA_GEO.lon));
+    placeRouteLabelAuto($('#tripLabelIcn'), pathIcn, lenIcn, dIcn, [
+      { text: '약 ' + city.minICN + '분', size: 15 },
+      { text: '직선 ~' + icnStraightKm + 'km', size: 11 }
+    ], trip.obstacles);
+    placeRouteLabelAuto($('#tripLabelHwa'), pathHwa, lenHwa, dHwa, [
+      { text: '약 ' + city.minHWA + '분', size: 15 },
+      { text: '직선 ~' + hwaStraightKm + 'km', size: 11 }
+    ], trip.obstacles);
 
     // 비행 속도: 이동 시간에 비례
     trip.anim.durIcn = 1.9 + city.minICN * 0.017;

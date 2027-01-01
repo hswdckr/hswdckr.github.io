@@ -4504,6 +4504,8 @@
     }
 
     // helper: path orientation quaternion (nose +Z, wings +/-X)
+    // 모델의 기수는 로컬 +Z. makeBasis(X, Y, Z)가 순수 회전(오른손 좌표계, det=+1)이 되려면
+    // X = up × fwd 여야 한다 (fwd × up 을 쓰면 반사가 되어 기수가 진행 방향을 벗어남).
     const _qBase = new THREE.Quaternion();
     const _mBasis = new THREE.Matrix4();
     const _vFwd = new THREE.Vector3();
@@ -4511,14 +4513,14 @@
     const _vUp = new THREE.Vector3();
     const _vUpW = new THREE.Vector3(0, 1, 0);
     const _qRoll = new THREE.Quaternion();
-    const _vSide = new THREE.Vector3(1, 0, 0);
+    const _vSide = new THREE.Vector3(0, 0, 1); // 기수(+Z) 축 롤
     function orientAlong(holder, curve, u, bank) {
       const p = curve.getPointAt(clamp(u, 0, 1));
       const fwd = curve.getTangentAt(clamp(u, 0, 1)).normalize();
-      _vRight.crossVectors(fwd, _vUpW);
+      _vRight.crossVectors(_vUpW, fwd);
       if (_vRight.lengthSq() < 1e-6) _vRight.set(1, 0, 0);
       _vRight.normalize();
-      _vUp.crossVectors(_vRight, fwd).normalize();
+      _vUp.crossVectors(fwd, _vRight).normalize();
       _mBasis.makeBasis(_vRight, _vUp, fwd);
       _qBase.setFromRotationMatrix(_mBasis);
       holder.quaternion.copy(_qBase);
@@ -4551,10 +4553,10 @@
         const pc = clamp(p, 0.001, 0.999);
         const pos = sampleAt(f.samples, pc);
         _vFwd.copy(_st);
-        _vRight.crossVectors(_vFwd, _vUpW);
+        _vRight.crossVectors(_vUpW, _vFwd);
         if (_vRight.lengthSq() < 1e-6) _vRight.set(1, 0, 0);
         _vRight.normalize();
-        _vUp.crossVectors(_vRight, _vFwd).normalize();
+        _vUp.crossVectors(_vFwd, _vRight).normalize();
         _mBasis.makeBasis(_vRight, _vUp, _vFwd);
         _qBase.setFromRotationMatrix(_mBasis);
         f.holder.quaternion.copy(_qBase);

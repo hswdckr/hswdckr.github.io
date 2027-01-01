@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#081B36" />
+  <title>공항 체험 시뮬레이터 | HSWDC 화서협</title>
+  <meta name="description" content="우리 동네에서 인천국제공항과 화옹지구 경기국제공항까지의 출국·귀국 시간을 체험하고, 단계별 미니 심시티로 화성 서부의 미래를 직접 그려보는 인터랙티브 시뮬레이터." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20270101m" />
+  <link rel="stylesheet" href="../assets/css/simulator.css?v=20270101a" />
+</head>
+<body class="sim-page">
+<div id="nav-overlay" class="nav-overlay"></div>
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo" aria-label="화서협 홈으로">
+      <img src="../assets/img/logo.png?v=20270101g" alt="HSWDC 로고" class="logo-stamp" />
+      <div class="logo-text">
+        <span class="logo-ko">화서협</span>
+        <span class="logo-en">HSWDC</span>
+      </div>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="메뉴 열기" aria-controls="navLinks" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="intro.html"><span class="nav-ico" aria-hidden="true">🏛️</span>협의회 소개</a></li>
+      <li><a href="why.html"><span class="nav-ico" aria-hidden="true">📍</span>화옹지구 당위성</a></li>
+      <li><a href="impact.html"><span class="nav-ico" aria-hidden="true">📈</span>경제적 효과</a></li>
+      <li><a href="noise.html"><span class="nav-ico" aria-hidden="true">🌿</span>소음·생태 공존</a></li>
+      <li><a href="winwin.html"><span class="nav-ico" aria-hidden="true">🤝</span>상생 윈윈 방안</a></li>
+      <li><a href="policy.html"><span class="nav-ico" aria-hidden="true">📋</span>정책 제안</a></li>
+      <li><a href="press.html"><span class="nav-ico" aria-hidden="true">📰</span>언론 및 연구</a></li>
+      <li><a href="documents.html"><span class="nav-ico" aria-hidden="true">📂</span>자료실</a></li>
+      <li><a href="gallery.html"><span class="nav-ico" aria-hidden="true">📷</span>갤러리</a></li>
+      <li><a href="calendar.html"><span class="nav-ico" aria-hidden="true">📅</span>협회일정</a></li>
+      <li><a href="contact.html"><span class="nav-ico" aria-hidden="true">✉️</span>문의하기</a></li>
+      <li><a href="petition.html" class="nav-cta"><span class="nav-ico" aria-hidden="true">✍️</span>청원 참여</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="page-hero page-hero-dark sim-hero">
+  <svg class="sim-hero-art" viewBox="0 0 420 300" aria-hidden="true">
+    <g fill="none" stroke-width="1.6">
+      <path d="M 10 250 C 110 130, 250 78, 400 64" stroke="rgba(227,197,122,.55)" stroke-dasharray="3 9"/>
+      <path d="M 50 290 C 160 200, 290 160, 412 158" stroke="rgba(125,211,252,.42)" stroke-dasharray="3 9"/>
+    </g>
+    <g fill="rgba(243,215,138,.92)" transform="translate(300 86) rotate(-20) scale(1.35)">
+      <path d="M -9 0 L -2 -1.3 L 4 -6 L 6.4 -6 L 3.2 -1.3 L 10 0 L 10 1.9 L 3.2 3.2 L 6.4 7.9 L 4 7.9 L -2 3.2 L -9 4.5 Z"/>
+    </g>
+    <g fill="rgba(186,230,253,.85)" transform="translate(196 186) rotate(-12) scale(1)">
+      <path d="M -9 0 L -2 -1.3 L 4 -6 L 6.4 -6 L 3.2 -1.3 L 10 0 L 10 1.9 L 3.2 3.2 L 6.4 7.9 L 4 7.9 L -2 3.2 L -9 4.5 Z"/>
+    </g>
+    <circle cx="400" cy="64" r="5" fill="#e3c57a"/>
+    <circle cx="412" cy="158" r="4" fill="#7dd3fc"/>
+  </svg>
+  <div class="page-hero-content">
+    <div class="section-tag light">인터랙티브 체험</div>
+    <h1>내 도시에서 출국하고,<br/>도시의 내일을 그려보세요</h1>
+    <p>우리 동네에서 공항까지 몇 시에 일어나야 할지 직접 체험해 보고, 단계별 미니 심시티로 화성 서부의 미래를 손끝으로 그려보세요.</p>
+    <div class="sim-hero-actions">
+      <a class="sim-hero-jump" href="#trip">✈️ 출국·귀국 체험기</a>
+      <a class="sim-hero-jump alt" href="#city">🏙️ 미니 심시티</a>
+    </div>
+    <p class="sim-hero-note"><span class="ico" aria-hidden="true">ℹ️</span><span>모든 수치와 단계는 이해를 돕기 위한 <strong>개념·추정 시뮬레이션</strong>이며, 확정된 정부 계획이나 공식 예측이 아닙니다.</span></p>
+  </div>
+</section>
+
+<!-- ══ 1. 출국/귀국 체험기 ══ -->
+<section class="sim-section sim-trip-section" id="trip">
+  <div class="container">
+    <div class="section-header sim-header">
+      <div class="section-tag">체험 1 · 출국 / 귀국</div>
+      <h2 class="section-title">내 도시에서 출국/귀국 체험기</h2>
+      <p class="section-desc">도시와 여행 스타일, 출국 시각을 고르면 인천국제공항과 화옹지구 경기국제공항(가상)까지의 하루가 나란히 비교됩니다.</p>
+    </div>
+
+    <div class="sim-shell" id="tripSim">
+      <div class="sim-trip-grid">
+        <!-- ── 조작 패널 ── -->
+        <div class="sim-controls">
+          <fieldset class="sim-field">
+            <legend class="sim-legend"><span class="sim-step">1</span>우리 동네는 어디인가요?</legend>
+            <div class="sim-chips" id="cityChips" role="group" aria-label="도시 선택"></div>
+          </fieldset>
+
+          <fieldset class="sim-field">
+            <legend class="sim-legend"><span class="sim-step">2</span>어떤 여행인가요?</legend>
+            <div class="sim-seg" id="tripTypeBtns" role="group" aria-label="여행 유형 선택"></div>
+          </fieldset>
+
+          <fieldset class="sim-field">
+            <legend class="sim-legend"><span class="sim-step">3</span>출국 시각은 언제인가요?</legend>
+            <div class="sim-seg sim-seg-2 sim-seg-4" id="depBtns" role="group" aria-label="출국 시각 선택"></div>
+          </fieldset>
+
+          <div class="sim-slider-field">
+            <div class="sim-slider-head">
+              <label class="sim-legend" for="tripsRange" id="tripsLabel"><span class="sim-step" aria-hidden="true">4</span>연간 왕복 여행 횟수</label>
+              <output class="sim-trips-out" id="tripsOut" for="tripsRange">연 3회</output>
+            </div>
+            <input type="range" class="sim-range" id="tripsRange" min="1" max="6" step="1" value="3" aria-valuetext="연 3회" />
+            <div class="sim-range-ticks" id="tripsTicks" aria-hidden="true">
+              <span>1회</span><span>2회</span><span class="on">3회</span><span>4회</span><span>5회</span><span>6회</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── 경로 개념도 ── -->
+        <div class="sim-map-card">
+          <div class="sim-map-head">
+            <div class="sim-map-title">🗺️ 우리 동네 → 공항 경로 개념도</div>
+            <span class="sim-map-live" id="simMapSummary">화성(향남·봉담)</span>
+          </div>
+          <svg class="sim-route-svg" id="routeMap" viewBox="0 0 440 300" role="img" aria-labelledby="routeMapTitle routeMapDesc">
+            <title id="routeMapTitle">선택한 도시에서 인천국제공항과 화옹지구 경기국제공항까지의 개념 경로도</title>
+            <desc id="routeMapDesc">도시를 선택하면 두 공항까지의 예상 이동 시간이 경로와 함께 표시됩니다. 실제 도로 선형과 다른 개념도입니다.</desc>
+            <defs>
+              <linearGradient id="tripBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#0d2c56"/>
+                <stop offset="1" stop-color="#051326"/>
+              </linearGradient>
+              <linearGradient id="tripSea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#12508c" stop-opacity=".62"/>
+                <stop offset="1" stop-color="#0a2c55" stop-opacity=".18"/>
+              </linearGradient>
+              <linearGradient id="tripLand" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#112c50"/>
+                <stop offset="1" stop-color="#0a1f3b"/>
+              </linearGradient>
+              <radialGradient id="tripGoldGlow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#e3c57a" stop-opacity=".5"/>
+                <stop offset="1" stop-color="#e3c57a" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="tripSkyGlow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#38bdf8" stop-opacity=".36"/>
+                <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+              </radialGradient>
+              <pattern id="tripDots" width="18" height="18" patternUnits="userSpaceOnUse">
+                <circle cx="1.5" cy="1.5" r="1" fill="rgba(255,255,255,.075)"/>
+              </pattern>
+              <filter id="tripGlow" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="2.4" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <path id="tripPlaneShape" d="M -9 0 L -2 -1.3 L 4 -6 L 6.4 -6 L 3.2 -1.3 L 10 0 L 10 1.9 L 3.2 3.2 L 6.4 7.9 L 4 7.9 L -2 3.2 L -9 4.5 Z"/>
+            </defs>
+            <rect width="440" height="300" fill="url(#tripBg)"/>
+            <rect width="440" height="300" fill="url(#tripDots)"/>
+            <!-- 바다 -->
+            <path d="M0 0 L92 0 C 122 36, 76 72, 92 108 C 106 140, 58 178, 82 214 C 104 246, 88 276, 104 300 L 0 300 Z" fill="url(#tripSea)"/>
+            <!-- 육지 -->
+            <path d="M92 0 C 122 36, 76 72, 92 108 C 106 140, 58 178, 82 214 C 104 246, 88 276, 104 300 L 440 300 L 440 0 Z" fill="url(#tripLand)" stroke="rgba(125,211,252,.22)" stroke-width="1.4"/>
+            <!-- 파도 -->
+            <g fill="none" stroke="#bae6fd" stroke-linecap="round" stroke-width="1.6">
+              <path class="trip-wave" d="M 22 46 q 8 -5 16 0 t 16 0" opacity=".35"/>
+              <path class="trip-wave w2" d="M 16 128 q 9 -6 18 0 t 18 0" opacity=".4"/>
+              <path class="trip-wave w3" d="M 30 186 q 9 -6 18 0 t 18 0" opacity=".4"/>
+              <path class="trip-wave w2" d="M 14 256 q 9 -6 18 0 t 18 0" opacity=".4"/>
+            </g>
+            <text x="16" y="288" font-size="12.5" fill="rgba(125,211,252,.6)" font-family="'Noto Sans KR', sans-serif" font-weight="600">서해</text>
+
+            <!-- 공항 글로우 -->
+            <ellipse cx="64" cy="86" rx="52" ry="38" fill="url(#tripSkyGlow)"/>
+            <ellipse cx="106" cy="232" rx="58" ry="40" fill="url(#tripGoldGlow)"/>
+
+            <!-- 경로 (JS가 갱신) -->
+            <g fill="none" stroke-linecap="round">
+              <path id="tripPathIcn" d="" stroke="#7dd3fc" stroke-width="2.2" stroke-dasharray="5 7" opacity=".85"/>
+              <path id="tripPathIcnFlow" class="route-flow" d="" stroke="#e0f2fe" stroke-width="2.4" stroke-dasharray="2 12" opacity=".9"/>
+              <path id="tripPathHwa" d="" stroke="#e3c57a" stroke-width="2.8" filter="url(#tripGlow)"/>
+              <path id="tripPathHwaFlow" class="route-flow" d="" stroke="#fff7e0" stroke-width="2.4" stroke-dasharray="2 12" opacity=".9"/>
+            </g>
+            <text id="tripLabelIcn" class="trip-route-label" x="0" y="0" text-anchor="middle">약 72분</text>
+            <text id="tripLabelHwa" class="trip-route-label" x="0" y="0" text-anchor="middle">약 38분</text>
+
+            <!-- 도시 점 (JS가 생성) -->
+            <g id="tripCityLayer"></g>
+
+            <!-- 인천국제공항 -->
+            <g>
+              <circle class="trip-pulse" cx="64" cy="86" r="11" fill="none" stroke="#7dd3fc" stroke-width="1.6"/>
+              <circle cx="64" cy="86" r="9" fill="#0b3a66" stroke="#7dd3fc" stroke-width="2"/>
+              <circle cx="64" cy="86" r="3.4" fill="#e0f2fe"/>
+              <text x="24" y="50" text-anchor="start" font-size="16" font-weight="800" fill="#e2e8f0" font-family="'Noto Sans KR', sans-serif" class="trip-halo">인천국제공항</text>
+            </g>
+            <!-- 화옹지구 경기국제공항 (가상) -->
+            <g>
+              <circle class="trip-pulse d2" cx="104" cy="232" r="14" fill="none" stroke="#e3c57a" stroke-width="1.8"/>
+              <circle cx="104" cy="232" r="11" fill="#3b2f12" stroke="#e3c57a" stroke-width="2.2"/>
+              <use xlink:href="#tripPlaneShape" transform="translate(104 232) rotate(-32) scale(.6)" fill="#f3d78a"/>
+              <text x="104" y="270" text-anchor="middle" font-size="18" font-weight="800" fill="#f3d78a" font-family="'Noto Sans KR', sans-serif" class="trip-halo">화옹지구</text>
+              <text x="104" y="287" text-anchor="middle" font-size="12.5" font-weight="600" fill="#f6ecd3" font-family="'Noto Sans KR', sans-serif" class="trip-halo">경기국제공항(가상)</text>
+            </g>
+
+            <!-- 비행기 (JS가 경로 위를 이동) -->
+            <g id="tripPlaneIcn" class="trip-plane">
+              <use xlink:href="#tripPlaneShape" fill="#e0f2fe" filter="url(#tripGlow)"/>
+            </g>
+            <g id="tripPlaneHwa" class="trip-plane">
+              <use xlink:href="#tripPlaneShape" fill="#fbe7ac" filter="url(#tripGlow)"/>
+            </g>
+          </svg>
+          <div class="sim-map-legend">
+            <span class="lg-icn"><i></i>인천국제공항 경로(현재)</span>
+            <span class="lg-hwa"><i></i>화옹지구 경기국제공항(가상)</span>
+            <span class="lg-note">개념도 · 실제 도로 선형과 다름</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 결과 ── -->
+      <div class="sim-results">
+        <div class="sim-results-head">
+          <h3 class="sim-results-title">📊 출국 당일, 이렇게 달라집니다</h3>
+          <span class="sim-est-badge">추정 시뮬레이션 · 도로/철도 여건 기준</span>
+        </div>
+
+        <div class="sim-compare">
+          <article class="sim-card sim-card-icn">
+            <span class="sim-card-tag">현재 기준</span>
+            <h4 class="sim-card-name">인천국제공항 출발</h4>
+            <div class="sim-card-wake">
+              <span class="sim-card-wake-label">기상 시간</span>
+              <strong class="sim-card-wake-val" id="simWakeIcn">오전 3:22</strong>
+            </div>
+            <dl class="sim-card-rows">
+              <div><dt>집에서 출발</dt><dd id="simLeaveIcn">오전 4:02</dd></div>
+              <div><dt>이동 거리</dt><dd id="simKmIcn">약 68 km</dd></div>
+              <div><dt>이동 시간</dt><dd id="simMinIcn">약 72분</dd></div>
+              <div><dt>도착 목표</dt><dd id="simArrIcn">오전 6:00</dd></div>
+            </dl>
+          </article>
+          <article class="sim-card sim-card-hwa">
+            <span class="sim-card-tag">가상 시나리오</span>
+            <h4 class="sim-card-name">화옹지구 경기국제공항 출발</h4>
+            <div class="sim-card-wake">
+              <span class="sim-card-wake-label">기상 시간</span>
+              <strong class="sim-card-wake-val" id="simWakeHwa">오전 3:56</strong>
+            </div>
+            <dl class="sim-card-rows">
+              <div><dt>집에서 출발</dt><dd id="simLeaveHwa">오전 4:36</dd></div>
+              <div><dt>이동 거리</dt><dd id="simKmHwa">약 32 km</dd></div>
+              <div><dt>이동 시간</dt><dd id="simMinHwa">약 38분</dd></div>
+              <div><dt>도착 목표</dt><dd id="simArrHwa">오전 6:00</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <div class="sim-delta" id="simDelta" aria-live="polite">
+          <span class="ico" aria-hidden="true">✈️</span>
+          <span id="simDeltaText">도시를 선택하면 차이가 여기에 표시됩니다.</span>
+        </div>
+
+        <!-- 타임라인 -->
+        <div class="sim-timeline">
+          <div class="sim-tl-top">
+            <div class="sim-tl-title">⏱️ 문에서 게이트까지, 출국 당일 타임라인</div>
+            <div class="sim-tl-target" id="simTlTarget">국제선 권장 도착 2시간 전 기준</div>
+          </div>
+          <div class="sim-tl-row is-icn">
+            <div class="sim-tl-head">
+              <span class="sim-tl-name"><i class="sim-tl-dot" aria-hidden="true"></i>인천국제공항</span>
+              <span class="sim-tl-wake" id="simTlWakeIcn">기상 오전 3:22</span>
+            </div>
+            <div class="sim-tl-track" id="simTrackIcn">
+              <span class="sim-tl-gap empty" id="simGapIcn"></span>
+              <span class="sim-tl-bar" id="simBarIcn">
+                <span class="sim-tl-seg seg-prep" id="simSegPrepIcn">준비</span>
+                <span class="sim-tl-seg seg-move" id="simSegMoveIcn">이동+여유</span>
+                <span class="sim-tl-seg seg-gate" id="simSegGateIcn">공항 대기</span>
+              </span>
+            </div>
+          </div>
+          <div class="sim-tl-row is-hwa">
+            <div class="sim-tl-head">
+              <span class="sim-tl-name"><i class="sim-tl-dot" aria-hidden="true"></i>화옹지구 경기국제공항(가상)</span>
+              <span class="sim-tl-wake" id="simTlWakeHwa">기상 오전 3:56</span>
+            </div>
+            <div class="sim-tl-track" id="simTrackHwa">
+              <span class="sim-tl-gap" id="simGapHwa">+34분</span>
+              <span class="sim-tl-bar" id="simBarHwa">
+                <span class="sim-tl-seg seg-prep" id="simSegPrepHwa">준비</span>
+                <span class="sim-tl-seg seg-move" id="simSegMoveHwa">이동+여유</span>
+                <span class="sim-tl-seg seg-gate" id="simSegGateHwa">공항 대기</span>
+              </span>
+            </div>
+          </div>
+          <div class="sim-tl-legend">
+            <span><i class="lg-prep"></i>집에서 준비</span>
+            <span><i class="lg-move"></i>이동 + 여유(파랑: 인천 / 초록: 화옹)</span>
+            <span><i class="lg-gate"></i>공항 도착 후 대기(2시간)</span>
+            <span><i class="lg-gap"></i>빗금 = 더 늦게 일어나도 되는 시간</span>
+          </div>
+        </div>
+
+        <!-- KPI -->
+        <div class="sim-kpis">
+          <div class="sim-kpi">
+            <span class="sim-kpi-label"><span aria-hidden="true">⏱️</span>왕복 1회 절약</span>
+            <strong class="sim-kpi-val" id="simKpiTrip">1시간 8분</strong>
+          </div>
+          <div class="sim-kpi max">
+            <span class="sim-kpi-label"><span aria-hidden="true">🛏️</span><span id="simKpiAnnualLabel">연간 3회 절약</span></span>
+            <strong class="sim-kpi-val" id="simKpiAnnual">3시간 24분</strong>
+          </div>
+          <div class="sim-kpi">
+            <span class="sim-kpi-label"><span aria-hidden="true">🛣️</span>연간 덜 달리는 거리</span>
+            <strong class="sim-kpi-val" id="simKpiKm">216 km</strong>
+          </div>
+        </div>
+
+        <p class="sim-footnote">※ 이동 거리·시간은 주요 도로 기준 대략적 추정치이며 실제 교통 상황·출발지·노선에 따라 달라집니다. 국제선 출국 수속을 위해 공항 도착 목표는 출국 2시간 전으로 두었고, 여행 유형별 여유 시간(가족 +20분·비즈니스 +10분·유학 +40분)과 준비 시간(40·25·50분)을 반영했습니다. <strong>귀국 편도에도 같은 이동 시간 절약이 적용됩니다.</strong> 화옹지구 경기국제공항은 가상 시나리오입니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 2. 미니 심시티 ══ -->
+<section class="sim-section sc-section" id="city">
+  <div class="container">
+    <div class="section-header sim-header">
+      <div class="section-tag light">체험 2 · 도시 건설</div>
+      <h2 class="section-title light">화성 서부 발전 미니 심시티</h2>
+      <p class="section-desc light">단계를 움직이고 타일을 켜고 끄며, 철도·공항·친환경 도시가 함께 자라는 과정을 직접 그려보세요.</p>
+    </div>
+
+    <div class="sc-shell" id="citySim">
+      <!-- 단계 버튼 -->
+      <div class="sc-phases" id="phaseBtns" role="group" aria-label="발전 단계 선택"></div>
+
+      <!-- 단계 슬라이더 -->
+      <div class="sc-range-wrap">
+        <label class="sim-sr" for="phaseRange">발전 단계 슬라이더 (0단계부터 3단계까지)</label>
+        <input type="range" class="sc-range" id="phaseRange" min="0" max="3" step="1" value="0" aria-valuetext="0단계 현재" />
+        <div class="sc-range-ticks" id="phaseTicks" aria-hidden="true">
+          <span class="on">0 · 현재</span><span>1 · 철도</span><span>2 · 공항</span><span>3 · 통합</span>
+        </div>
+      </div>
+
+      <!-- 단계 설명 -->
+      <div class="sc-stage-info" aria-live="polite">
+        <span class="sc-stage-badge" id="scStageBadge">현재 (2027)</span>
+        <div class="sc-stage-body">
+          <h3 class="sc-stage-title" id="scStageTitle">0단계 · 현재의 화성 서부</h3>
+          <p class="sc-stage-desc" id="scStageDesc">서해안 화옹지구는 농어촌·간척지 중심의 조용한 지역입니다.</p>
+          <ul class="sc-stage-points" id="scStagePoints"></ul>
+        </div>
+      </div>
+
+      <div class="sc-main">
+        <!-- 지도 -->
+        <div class="sc-map-col">
+          <div class="sc-map-wrap" id="scMapWrap">
+            <div class="sc-map-head">
+              <div class="sc-map-title">🗺️ 화옹지구 미니 심시티 지도</div>
+              <span class="sc-phase-pill" id="scPhasePill">0단계 · 현재 (2027)</span>
+            </div>
+            <svg class="sc-svg" id="scSvg" data-phase="0" viewBox="0 0 640 440" role="img" aria-labelledby="scSvgTitle scSvgDesc" xmlns:xlink="http://www.w3.org/1999/xlink">
+              <title id="scSvgTitle">화성 서부 화옹지구 미니 심시티 개념도</title>
+              <desc id="scSvgDesc">서해안 화옹지구에 광역철도, 공항, 친환경 배후도시, 산업허브, 문화관광, 급행철도가 단계별로 더해지는 개념 지도입니다.</desc>
+              <defs>
+                <linearGradient id="scBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#0a2444"/>
+                  <stop offset="1" stop-color="#04101f"/>
+                </linearGradient>
+                <linearGradient id="scSea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#0c4f83"/>
+                  <stop offset="1" stop-color="#072a4f"/>
+                </linearGradient>
+                <linearGradient id="scLand" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#12384a"/>
+                  <stop offset="1" stop-color="#0a2135"/>
+                </linearGradient>
+                <linearGradient id="scRunway" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#2a3f5c"/>
+                  <stop offset="1" stop-color="#172a44"/>
+                </linearGradient>
+                <radialGradient id="scAirportGlow" cx=".5" cy=".5" r=".5">
+                  <stop offset="0" stop-color="#38bdf8" stop-opacity=".2"/>
+                  <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+                </radialGradient>
+                <pattern id="scIso" width="38" height="22" patternUnits="userSpaceOnUse" patternTransform="skewX(-26)">
+                  <path d="M0 0 H38 M0 22 H38" stroke="rgba(125,211,252,.09)" stroke-width="1"/>
+                </pattern>
+                <filter id="scGlow" x="-60%" y="-60%" width="220%" height="220%">
+                  <feGaussianBlur stdDeviation="2.6" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <filter id="scGlowStrong" x="-80%" y="-80%" width="260%" height="260%">
+                  <feGaussianBlur stdDeviation="5" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <marker id="scArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 Z" fill="rgba(203,213,225,.8)"/>
+                </marker>
+                <clipPath id="scLandClip">
+                  <path d="M150 0 C 168 46, 126 88, 150 132 C 172 172, 116 206, 146 248 C 176 286, 132 330, 164 372 C 182 398, 168 422, 186 440 L 640 440 L 640 0 Z"/>
+                </clipPath>
+                <!-- 나무 -->
+                <symbol id="scTree" viewBox="0 0 18 24">
+                  <rect x="7.8" y="15" width="2.4" height="8" rx="1" fill="#6b4a2a"/>
+                  <circle cx="9" cy="11" r="6.6" fill="#0f8a63"/>
+                  <circle cx="6" cy="8.6" r="4.6" fill="#34d399" opacity=".85"/>
+                  <circle cx="12" cy="8.2" r="4" fill="#10b981" opacity=".8"/>
+                </symbol>
+                <!-- 집 -->
+                <symbol id="scHouse" viewBox="0 0 24 28">
+                  <rect x="4" y="12" width="16" height="14" rx="1.5" fill="#1d3a5f" stroke="#3b608c" stroke-width="1"/>
+                  <path d="M2 13 L12 3 L22 13 Z" fill="#2a4d78" stroke="#4a76a8" stroke-width="1"/>
+                  <rect x="7.5" y="17" width="4" height="4" fill="#fde68a" opacity=".9"/>
+                  <rect x="14" y="17" width="4" height="4" fill="#fde68a" opacity=".55"/>
+                </symbol>
+                <!-- 타워 -->
+                <symbol id="scTower" viewBox="0 0 28 80">
+                  <rect x="3" y="8" width="22" height="70" rx="3" fill="#1c3a66" stroke="#5b7fc0" stroke-width="1.2"/>
+                  <rect x="3" y="7" width="22" height="5" rx="2" fill="#34d399" opacity=".9"/>
+                  <line x1="14" y1="0" x2="14" y2="8" stroke="#93c5fd" stroke-width="1.2"/>
+                  <g opacity=".92">
+                    <rect x="6.5" y="17" width="5" height="4.4" fill="#fde68a"/>
+                    <rect x="16.5" y="17" width="5" height="4.4" fill="#a5b4fc" opacity=".85"/>
+                    <rect x="6.5" y="26" width="5" height="4.4" fill="#a5b4fc" opacity=".6"/>
+                    <rect x="16.5" y="26" width="5" height="4.4" fill="#fde68a"/>
+                    <rect x="6.5" y="35" width="5" height="4.4" fill="#fde68a"/>
+                    <rect x="16.5" y="35" width="5" height="4.4" fill="#fde68a" opacity=".55"/>
+                    <rect x="6.5" y="44" width="5" height="4.4" fill="#fde68a" opacity=".6"/>
+                    <rect x="16.5" y="44" width="5" height="4.4" fill="#a5b4fc" opacity=".8"/>
+                    <rect x="6.5" y="53" width="5" height="4.4" fill="#a5b4fc" opacity=".75"/>
+                    <rect x="16.5" y="53" width="5" height="4.4" fill="#fde68a" opacity=".85"/>
+                    <rect x="6.5" y="62" width="5" height="4.4" fill="#fde68a" opacity=".8"/>
+                    <rect x="16.5" y="62" width="5" height="4.4" fill="#fde68a" opacity=".5"/>
+                  </g>
+                </symbol>
+                <!-- 보트 -->
+                <symbol id="scBoat" viewBox="0 0 28 30">
+                  <path d="M4 24 H24 L20 28 H8 Z" fill="#cbd5e1"/>
+                  <rect x="13" y="4" width="1.8" height="20" fill="#e2e8f0"/>
+                  <path d="M15 5 L24 22 H15 Z" fill="#f8fafc"/>
+                  <path d="M12 8 L4 22 H12 Z" fill="#e2e8f0" opacity=".85"/>
+                </symbol>
+                <!-- 비행기 -->
+                <symbol id="scPlane" viewBox="0 0 26 12">
+                  <path d="M0 5 L8 4 L13 0 H15.5 L12.4 4 L22 5 L24 5.6 L22 6.4 L12.4 7.2 L15.5 11.2 H13 L8 7.6 L0 7.2 Z" fill="#f1f5f9"/>
+                </symbol>
+                <!-- 갈대 -->
+                <symbol id="scReed" viewBox="0 0 30 26">
+                  <g fill="none" stroke="#a7c78a" stroke-width="1.6" stroke-linecap="round" opacity=".8">
+                    <path d="M4 26 C 4 18, 2 12, 1 7"/>
+                    <path d="M8 26 C 8 19, 9 14, 10 9"/>
+                    <path d="M13 26 C 13 18, 14 12, 16 6"/>
+                    <path d="M18 26 C 18 20, 20 15, 22 11"/>
+                    <path d="M23 26 C 23 19, 25 15, 28 12"/>
+                    <path d="M27 26 C 27 22, 28 18, 30 16"/>
+                  </g>
+                </symbol>
+              </defs>
+
+              <!-- 배경 -->
+              <rect width="640" height="440" fill="url(#scBg)"/>
+
+              <!-- 바다 -->
+              <path d="M0 0 L150 0 C 168 46, 126 88, 150 132 C 172 172, 116 206, 146 248 C 176 286, 132 330, 164 372 C 182 398, 168 422, 186 440 L 0 440 Z" fill="url(#scSea)"/>
+              <path d="M150 0 C 168 46, 126 88, 150 132 C 172 172, 116 206, 146 248 C 176 286, 132 330, 164 372 C 182 398, 168 422, 186 440" fill="none" stroke="rgba(125,211,252,.4)" stroke-width="2" opacity=".7"/>
+              <g fill="none" stroke="#bae6fd" stroke-linecap="round" stroke-width="1.8">
+                <path class="sc-wave" d="M 20 74 q 11 -7 22 0 t 22 0" opacity=".35"/>
+                <path class="sc-wave w2" d="M 48 134 q 11 -7 22 0 t 22 0" opacity=".35"/>
+                <path class="sc-wave w3" d="M 16 200 q 11 -7 22 0 t 22 0" opacity=".35"/>
+                <path class="sc-wave w2" d="M 44 268 q 11 -7 22 0 t 22 0" opacity=".35"/>
+                <path class="sc-wave" d="M 22 336 q 11 -7 22 0 t 22 0" opacity=".35"/>
+                <path class="sc-wave w3" d="M 58 412 q 11 -7 22 0 t 22 0" opacity=".35"/>
+              </g>
+              <g fill="#e0f2fe">
+                <circle class="sc-spark" cx="52" cy="50" r="2"/>
+                <circle class="sc-spark s2" cx="92" cy="108" r="1.7"/>
+                <circle class="sc-spark s3" cx="34" cy="166" r="2.2"/>
+                <circle class="sc-spark s2" cx="76" cy="232" r="1.8"/>
+                <circle class="sc-spark" cx="30" cy="300" r="2"/>
+                <circle class="sc-spark s3" cx="64" cy="354" r="1.6"/>
+                <circle class="sc-spark s2" cx="98" cy="416" r="2"/>
+                <circle class="sc-spark" cx="40" cy="428" r="1.7"/>
+              </g>
+              <text x="20" y="36" font-size="24" font-weight="800" fill="rgba(125,211,252,.78)" font-family="'Noto Serif KR', serif">서해</text>
+
+              <!-- 육지 -->
+              <path d="M150 0 C 168 46, 126 88, 150 132 C 172 172, 116 206, 146 248 C 176 286, 132 330, 164 372 C 182 398, 168 422, 186 440 L 640 440 L 640 0 Z" fill="url(#scLand)"/>
+              <g clip-path="url(#scLandClip)" opacity=".8">
+                <rect x="100" y="0" width="560" height="460" fill="url(#scIso)"/>
+              </g>
+              <text x="300" y="32" text-anchor="middle" font-size="23" font-weight="800" fill="rgba(255,255,255,.42)" font-family="'Noto Serif KR', serif" letter-spacing="1">화옹지구</text>
+
+              <!-- ══ 0. 현재: 농어촌·간척지 (기본) ══ -->
+              <g class="sc-layer layer-farm">
+                <g opacity=".95">
+                  <use xlink:href="#scReed" x="166" y="236" width="30" height="26"/>
+                  <use xlink:href="#scReed" x="188" y="252" width="26" height="23"/>
+                  <use xlink:href="#scReed" x="208" y="238" width="30" height="26"/>
+                  <use xlink:href="#scReed" x="226" y="262" width="26" height="23"/>
+                  <use xlink:href="#scReed" x="180" y="276" width="30" height="26"/>
+                  <use xlink:href="#scReed" x="204" y="288" width="26" height="23"/>
+                </g>
+                <!-- 논/밭 둑 -->
+                <g fill="none" stroke="rgba(167,199,138,.28)" stroke-width="1.6" stroke-linecap="round">
+                  <path d="M 236 282 C 258 286, 280 292, 300 300"/>
+                  <path d="M 232 294 C 256 300, 278 306, 296 316"/>
+                  <path d="M 230 308 C 252 314, 272 322, 288 332"/>
+                </g>
+                <!-- 농가 -->
+                <use xlink:href="#scHouse" x="190" y="298" width="24" height="28"/>
+                <use xlink:href="#scHouse" x="214" y="308" width="26" height="30"/>
+                <use xlink:href="#scHouse" x="172" y="306" width="20" height="24"/>
+                <!-- 비닐하우스 -->
+                <path d="M 250 328 A 15 12 0 0 1 280 328 Z" fill="rgba(125,211,252,.22)" stroke="rgba(186,230,253,.55)" stroke-width="1.3"/>
+                <path d="M 262 340 A 12 10 0 0 1 286 340 Z" fill="rgba(125,211,252,.18)" stroke="rgba(186,230,253,.45)" stroke-width="1.2"/>
+                <!-- 어선 -->
+                <g class="sc-boat">
+                  <use xlink:href="#scBoat" x="42" y="286" width="30" height="32"/>
+                </g>
+              </g>
+
+              <!-- ══ 인천공항 장거리 이동 (0단계) ══ -->
+              <g class="sc-layer layer-legacy">
+                <path d="M 206 334 C 160 354, 108 380, 56 400" fill="none" stroke="rgba(203,213,225,.7)" stroke-width="1.8" stroke-dasharray="5 6" marker-end="url(#scArrow)"/>
+                <text x="28" y="424" font-size="20" font-weight="800" fill="rgba(203,213,225,.78)" font-family="'Noto Sans KR', sans-serif">ICN</text>
+                <text x="74" y="424" font-size="15" font-weight="600" fill="rgba(203,213,225,.58)" font-family="'Noto Sans KR', sans-serif">장거리 이동</text>
+              </g>
+
+              <!-- ══ 2. 공항 개항 (가상) ══ -->
+              <g class="sc-layer layer-airport">
+                <ellipse cx="452" cy="312" rx="215" ry="86" fill="url(#scAirportGlow)"/>
+                <g transform="rotate(-12 450 315)">
+                  <rect x="276" y="250" width="348" height="130" rx="30" fill="rgba(56,189,248,.05)" stroke="rgba(56,189,248,.22)" stroke-width="1.4" stroke-dasharray="7 6"/>
+                  <rect x="300" y="293" width="300" height="44" rx="8" fill="url(#scRunway)" stroke="#3f6089" stroke-width="1.5"/>
+                  <rect x="306" y="297" width="288" height="36" rx="5" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+                  <line x1="332" y1="315" x2="568" y2="315" stroke="#e2e8f0" stroke-width="2.4" stroke-dasharray="20 16" opacity=".85"/>
+                  <!-- threshold stripes -->
+                  <g stroke="#e2e8f0" stroke-width="1.8" opacity=".75">
+                    <line x1="311" y1="299" x2="311" y2="309"/><line x1="317" y1="299" x2="317" y2="309"/><line x1="323" y1="299" x2="323" y2="309"/>
+                    <line x1="311" y1="321" x2="311" y2="331"/><line x1="317" y1="321" x2="317" y2="331"/><line x1="323" y1="321" x2="323" y2="331"/>
+                    <line x1="577" y1="299" x2="577" y2="309"/><line x1="583" y1="299" x2="583" y2="309"/><line x1="589" y1="299" x2="589" y2="309"/>
+                    <line x1="577" y1="321" x2="577" y2="331"/><line x1="583" y1="321" x2="583" y2="331"/><line x1="589" y1="321" x2="589" y2="331"/>
+                  </g>
+                  <rect x="356" y="311" width="14" height="8" rx="1.5" fill="none" stroke="#e2e8f0" stroke-width="1.6" opacity=".7"/>
+                  <rect x="530" y="311" width="14" height="8" rx="1.5" fill="none" stroke="#e2e8f0" stroke-width="1.6" opacity=".7"/>
+                  <!-- runway lights -->
+                  <g fill="#fde68a">
+                    <circle cx="312" cy="290" r="1.7"/><circle cx="350" cy="290" r="1.7"/><circle cx="388" cy="290" r="1.7"/><circle cx="426" cy="290" r="1.7"/><circle cx="464" cy="290" r="1.7"/><circle cx="502" cy="290" r="1.7"/><circle cx="540" cy="290" r="1.7"/><circle cx="578" cy="290" r="1.7"/>
+                    <circle cx="312" cy="340" r="1.7"/><circle cx="350" cy="340" r="1.7"/><circle cx="388" cy="340" r="1.7"/><circle cx="426" cy="340" r="1.7"/><circle cx="464" cy="340" r="1.7"/><circle cx="502" cy="340" r="1.7"/><circle cx="540" cy="340" r="1.7"/><circle cx="578" cy="340" r="1.7"/>
+                  </g>
+                  <!-- 여객터미널 -->
+                  <g>
+                    <rect x="392" y="244" width="156" height="38" rx="10" fill="#17335c" stroke="#4c7bb0" stroke-width="1.4"/>
+                    <rect x="392" y="244" width="156" height="10" rx="5" fill="#22497a"/>
+                    <rect x="448" y="248.5" width="44" height="3" rx="1.5" fill="#e3c57a" opacity=".85"/>
+                    <g fill="#7dd3fc" opacity=".6">
+                      <rect x="400" y="259" width="14" height="14" rx="2"/><rect x="420" y="259" width="14" height="14" rx="2"/>
+                      <rect x="440" y="259" width="14" height="14" rx="2"/><rect x="460" y="259" width="14" height="14" rx="2"/>
+                      <rect x="480" y="259" width="14" height="14" rx="2"/><rect x="500" y="259" width="14" height="14" rx="2"/>
+                      <rect x="520" y="259" width="14" height="14" rx="2"/>
+                    </g>
+                    <rect x="422" y="282" width="8" height="16" rx="2" fill="#4c7bb0"/>
+                    <rect x="478" y="282" width="8" height="16" rx="2" fill="#4c7bb0"/>
+                  </g>
+                  <!-- 계류 비행기 -->
+                  <use xlink:href="#scPlane" x="346" y="322" width="26" height="12" opacity=".8"/>
+                  <rect x="362" y="330" width="10" height="5" rx="1.5" fill="#fbbf24" opacity=".8"/>
+                </g>
+                <!-- 관제탑 -->
+                <g>
+                  <rect x="559" y="262" width="11" height="44" rx="2" fill="#1c3a63" stroke="#4c7bb0" stroke-width="1.2"/>
+                  <rect x="552" y="250" width="25" height="13" rx="4" fill="#7dd3fc" opacity=".82"/>
+                  <path d="M 552 250 L 564.5 240 L 577 250 Z" fill="#2b568a"/>
+                  <line x1="564.5" y1="232" x2="564.5" y2="242" stroke="#93c5fd" stroke-width="1.6"/>
+                  <circle class="sc-beacon" cx="564.5" cy="230" r="3" fill="#f87171"/>
+                </g>
+                <!-- 터미널 연결 철도 -->
+                <path d="M 300 192 C 320 220, 340 242, 374 262" fill="none" stroke="rgba(227,197,122,.6)" stroke-width="1.8" stroke-dasharray="3 5"/>
+                <!-- 이륙 비행기 -->
+                <g>
+                  <use xlink:href="#scPlane" x="-13" y="-6" width="26" height="12"/>
+                  <animateMotion dur="6s" repeatCount="indefinite" rotate="auto" begin="0.8s" path="M 572 296 C 608 274, 624 224, 630 112"/>
+                </g>
+                <text x="452" y="216" text-anchor="middle" font-size="22" font-weight="800" fill="#dbeafe" font-family="'Noto Serif KR', serif" class="sc-halo">경기국제공항</text>
+              </g>
+
+              <!-- ══ 생태완충공원 (토글) ══ -->
+              <g class="sc-layer layer-eco">
+                <path d="M 288 404 L 610 336 L 624 372 L 312 438 Z" fill="rgba(16,185,129,.16)" stroke="rgba(52,211,153,.4)" stroke-width="1.3"/>
+                <path d="M 304 420 C 380 410, 452 390, 522 376 C 560 368, 590 358, 616 350" fill="none" stroke="rgba(253,230,138,.5)" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 6"/>
+                <g>
+                  <use xlink:href="#scTree" x="312" y="400" width="20" height="26"/>
+                  <use xlink:href="#scTree" x="340" y="390" width="22" height="28"/>
+                  <use xlink:href="#scTree" x="370" y="382" width="19" height="25"/>
+                  <use xlink:href="#scTree" x="398" y="374" width="23" height="29"/>
+                  <use xlink:href="#scTree" x="428" y="366" width="20" height="26"/>
+                  <use xlink:href="#scTree" x="456" y="360" width="22" height="28"/>
+                  <use xlink:href="#scTree" x="486" y="352" width="19" height="25"/>
+                  <use xlink:href="#scTree" x="514" y="344" width="23" height="29"/>
+                  <use xlink:href="#scTree" x="544" y="338" width="20" height="26"/>
+                  <use xlink:href="#scTree" x="572" y="330" width="22" height="28"/>
+                  <use xlink:href="#scTree" x="598" y="324" width="19" height="25"/>
+                  <use xlink:href="#scTree" x="328" y="416" width="18" height="24"/>
+                  <use xlink:href="#scTree" x="358" y="408" width="20" height="26"/>
+                  <use xlink:href="#scTree" x="388" y="400" width="18" height="24"/>
+                  <use xlink:href="#scTree" x="418" y="392" width="20" height="26"/>
+                  <use xlink:href="#scTree" x="448" y="384" width="18" height="24"/>
+                  <use xlink:href="#scTree" x="478" y="376" width="20" height="26"/>
+                  <use xlink:href="#scTree" x="508" y="368" width="18" height="24"/>
+                  <use xlink:href="#scTree" x="538" y="360" width="20" height="26"/>
+                  <use xlink:href="#scTree" x="568" y="352" width="18" height="24"/>
+                  <use xlink:href="#scTree" x="596" y="344" width="20" height="26"/>
+                  <use xlink:href="#scTree" x="612" y="366" width="18" height="24"/>
+                </g>
+                <!-- 해안 생태공원 -->
+                <g>
+                  <use xlink:href="#scTree" x="170" y="88" width="18" height="24"/>
+                  <use xlink:href="#scTree" x="186" y="104" width="20" height="26"/>
+                  <use xlink:href="#scTree" x="164" y="122" width="17" height="23"/>
+                  <use xlink:href="#scTree" x="192" y="132" width="18" height="24"/>
+                </g>
+              </g>
+
+              <!-- ══ 1. 역세권 마을 (1단계~) ══ -->
+              <g class="sc-layer layer-town">
+                <circle cx="300" cy="192" r="30" fill="rgba(227,197,122,.08)" stroke="rgba(227,197,122,.28)" stroke-width="1.2" stroke-dasharray="4 4"/>
+                <use xlink:href="#scHouse" x="186" y="148" width="20" height="24"/>
+                <use xlink:href="#scHouse" x="208" y="156" width="22" height="26"/>
+                <use xlink:href="#scHouse" x="230" y="146" width="22" height="26"/>
+                <use xlink:href="#scHouse" x="194" y="178" width="22" height="26"/>
+                <use xlink:href="#scHouse" x="218" y="184" width="24" height="28"/>
+                <use xlink:href="#scHouse" x="242" y="174" width="18" height="22"/>
+              </g>
+
+              <!-- ══ 반도체·물류 허브 (토글) ══ -->
+              <g class="sc-layer layer-hub">
+                <path d="M 224 118 L 292 70 L 392 100 L 324 150 Z" fill="rgba(251,146,60,.09)" stroke="rgba(251,146,60,.38)" stroke-width="1.3" stroke-dasharray="4 4"/>
+                <!-- Fab A -->
+                <g>
+                  <path d="M 244 90 L 254 82 L 302 82 L 292 90 Z" fill="#33415f"/>
+                  <rect x="244" y="90" width="48" height="30" rx="1.5" fill="#1b3153" stroke="#fb923c" stroke-width="1.4"/>
+                  <rect x="250" y="96" width="36" height="6" rx="1" fill="#38bdf8" opacity=".65"/>
+                  <rect x="250" y="106" width="16" height="9" rx="1" fill="#fb923c" opacity=".5"/>
+                  <rect x="270" y="106" width="16" height="9" rx="1" fill="#fb923c" opacity=".3"/>
+                  <path d="M 256 82 V 74 M 264 82 V 78 M 284 82 V 74" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round"/>
+                </g>
+                <!-- Fab B -->
+                <g>
+                  <path d="M 310 92 L 319 84 L 363 84 L 354 92 Z" fill="#33415f"/>
+                  <rect x="310" y="92" width="44" height="34" rx="1.5" fill="#1d3457" stroke="#fb923c" stroke-width="1.4"/>
+                  <rect x="316" y="98" width="32" height="6" rx="1" fill="#38bdf8" opacity=".55"/>
+                  <rect x="316" y="108" width="12" height="10" rx="1" fill="#fb923c" opacity=".45"/>
+                  <rect x="332" y="108" width="16" height="10" rx="1" fill="#fb923c" opacity=".3"/>
+                  <circle class="sc-beacon" cx="337" cy="80" r="2.4" fill="#fb923c"/>
+                </g>
+                <!-- 물류 창고 -->
+                <g>
+                  <path d="M 268 120 L 276 113 L 324 113 L 316 120 Z" fill="#3a4a68"/>
+                  <rect x="268" y="120" width="48" height="18" rx="1.5" fill="#1c3355" stroke="#fb923c" stroke-width="1.2"/>
+                  <g fill="#fbbf24" opacity=".7">
+                    <rect x="274" y="126" width="8" height="7"/><rect x="286" y="126" width="8" height="7"/><rect x="298" y="126" width="8" height="7"/>
+                  </g>
+                </g>
+                <text x="300" y="62" text-anchor="middle" font-size="18" font-weight="800" fill="#fdba74" font-family="'Noto Sans KR', sans-serif" class="sc-halo">산업허브</text>
+              </g>
+
+              <!-- ══ 3. 친환경 배후도시 (3단계) ══ -->
+              <g class="sc-layer layer-skyline">
+                <ellipse cx="574" cy="198" rx="74" ry="11" fill="rgba(0,0,0,.28)"/>
+                <use xlink:href="#scTower" x="512" y="148" width="24" height="52"/>
+                <use xlink:href="#scTower" x="534" y="116" width="28" height="84"/>
+                <use xlink:href="#scTower" x="562" y="94" width="30" height="106"/>
+                <use xlink:href="#scTower" x="592" y="122" width="26" height="78"/>
+                <use xlink:href="#scTower" x="614" y="140" width="22" height="60"/>
+              </g>
+
+              <!-- ══ 복합문화·해양관광 (토글) ══ -->
+              <g class="sc-layer layer-culture">
+                <!-- 문화 돔 -->
+                <path d="M 190 398 A 24 24 0 0 1 238 398 Z" fill="#3b2c5e" stroke="#f472b6" stroke-width="1.8"/>
+                <rect x="206" y="386" width="16" height="12" rx="2" fill="#fde68a" opacity=".8"/>
+                <g fill="#f472b6" opacity=".75">
+                  <circle cx="199" cy="390" r="2"/><circle cx="229" cy="390" r="2"/>
+                </g>
+                <!-- 관람차 -->
+                <g>
+                  <line x1="258" y1="378" x2="246" y2="400" stroke="#f472b6" stroke-width="2"/>
+                  <line x1="258" y1="378" x2="270" y2="400" stroke="#f472b6" stroke-width="2"/>
+                  <g transform="translate(258 376)">
+                    <g class="sc-ferris">
+                      <circle cx="0" cy="0" r="16" fill="none" stroke="#f472b6" stroke-width="2"/>
+                      <line x1="-16" y1="0" x2="16" y2="0" stroke="#fda4d4" stroke-width="1.2"/>
+                      <line x1="0" y1="-16" x2="0" y2="16" stroke="#fda4d4" stroke-width="1.2"/>
+                      <line x1="-11.3" y1="-11.3" x2="11.3" y2="11.3" stroke="#fda4d4" stroke-width="1.2"/>
+                      <line x1="-11.3" y1="11.3" x2="11.3" y2="-11.3" stroke="#fda4d4" stroke-width="1.2"/>
+                      <circle cx="0" cy="-16" r="3" fill="#fde68a"/>
+                      <circle cx="16" cy="0" r="3" fill="#fde68a"/>
+                      <circle cx="0" cy="16" r="3" fill="#fde68a"/>
+                      <circle cx="-16" cy="0" r="3" fill="#fde68a"/>
+                    </g>
+                    <circle cx="0" cy="0" r="3.4" fill="#f472b6"/>
+                  </g>
+                </g>
+                <!-- 마리나 부두 -->
+                <path d="M 158 390 L 96 406" stroke="#c9a26b" stroke-width="5" stroke-linecap="round"/>
+                <g stroke="#e6c690" stroke-width="1.4" opacity=".8">
+                  <line x1="142" y1="392" x2="146" y2="400"/>
+                  <line x1="126" y1="396" x2="130" y2="404"/>
+                  <line x1="110" y1="400" x2="114" y2="408"/>
+                </g>
+                <g class="sc-boat">
+                  <use xlink:href="#scBoat" x="56" y="332" width="26" height="28"/>
+                </g>
+                <g class="sc-boat b2">
+                  <use xlink:href="#scBoat" x="88" y="414" width="24" height="26"/>
+                </g>
+                <g fill="#fbbf24">
+                  <circle cx="160" cy="362" r="2"/><circle cx="156" cy="374" r="2"/><circle cx="152" cy="386" r="2"/>
+                </g>
+              </g>
+
+              <!-- ══ 1. 광역철도 (1단계~) ══ -->
+              <g class="sc-layer layer-rail">
+                <path d="M 612 48 C 572 62, 550 84, 524 108 L 432 142 C 384 158, 344 172, 300 192" fill="none" stroke="rgba(227,197,122,.24)" stroke-width="11" stroke-linecap="round" filter="url(#scGlowStrong)"/>
+                <path id="scRailPath" d="M 612 48 C 572 62, 550 84, 524 108 L 432 142 C 384 158, 344 172, 300 192" fill="none" stroke="#f3d78a" stroke-width="3.4" stroke-linecap="round"/>
+                <path class="sc-flow" d="M 612 48 C 572 62, 550 84, 524 108 L 432 142 C 384 158, 344 172, 300 192" fill="none" stroke="#fff7e0" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 17"/>
+                <!-- 봉담역 -->
+                <circle cx="524" cy="108" r="8.5" fill="#0b2547" stroke="#f3d78a" stroke-width="2.6"/>
+                <circle cx="524" cy="108" r="3.2" fill="#f3d78a"/>
+                <text x="500" y="92" text-anchor="end" font-size="21" font-weight="800" fill="#f3d78a" font-family="'Noto Sans KR', sans-serif" class="sc-halo">봉담역</text>
+                <!-- 화옹지구역 -->
+                <circle cx="300" cy="192" r="8.5" fill="#0b2547" stroke="#f3d78a" stroke-width="2.6"/>
+                <circle cx="300" cy="192" r="3.2" fill="#f3d78a"/>
+                <text x="300" y="238" text-anchor="middle" font-size="21" font-weight="800" fill="#f3d78a" font-family="'Noto Sans KR', sans-serif" class="sc-halo">화옹지구역</text>
+                <!-- 열차 -->
+                <g>
+                  <rect x="-10" y="-4" width="20" height="8" rx="4" fill="#f8fafc" stroke="#e3c57a" stroke-width="1.4"/>
+                  <rect x="2.5" y="-3" width="6" height="6" rx="2" fill="#e3c57a"/>
+                  <animateMotion dur="4.6s" repeatCount="indefinite" rotate="auto" begin="0s">
+                    <mpath xlink:href="#scRailPath"/>
+                  </animateMotion>
+                </g>
+              </g>
+
+              <!-- ══ 광역급행철도 직결 (토글) ══ -->
+              <g class="sc-layer layer-gtx">
+                <path d="M 622 18 C 580 38, 552 64, 518 88 L 420 120 C 368 138, 330 156, 286 176" fill="none" stroke="rgba(34,211,238,.26)" stroke-width="10" stroke-linecap="round" filter="url(#scGlowStrong)"/>
+                <path id="scGtxPath" d="M 622 18 C 580 38, 552 64, 518 88 L 420 120 C 368 138, 330 156, 286 176" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+                <path class="sc-flow" d="M 622 18 C 580 38, 552 64, 518 88 L 420 120 C 368 138, 330 156, 286 176" fill="none" stroke="#ecfeff" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 16"/>
+                <text x="452" y="34" text-anchor="start" font-size="19" font-weight="700" fill="rgba(125,211,252,.88)" font-family="'Noto Sans KR', sans-serif" class="sc-halo">서울 방면 →</text>
+                <g>
+                  <rect x="-11" y="-3.6" width="22" height="7.2" rx="3.6" fill="#e0f2fe" stroke="#22d3ee" stroke-width="1.4"/>
+                  <rect x="3" y="-2.6" width="6" height="5.2" rx="2" fill="#22d3ee"/>
+                  <animateMotion dur="3.3s" repeatCount="indefinite" rotate="auto" begin="0.3s">
+                    <mpath xlink:href="#scGtxPath"/>
+                  </animateMotion>
+                </g>
+              </g>
+            </svg>
+            <div class="sc-legend" id="scLegend">
+              <span data-leg="rail"><i style="background:#e3c57a"></i>광역철도</span>
+              <span data-leg="airport"><i style="background:#38bdf8"></i>공항·활주로</span>
+              <span data-leg="town"><i style="background:#fde68a"></i>역세권 마을</span>
+              <span data-leg="skyline"><i style="background:#a5b4fc"></i>친환경 배후도시</span>
+              <span data-leg="eco"><i style="background:#34d399"></i>생태완충공원</span>
+              <span data-leg="hub"><i style="background:#fb923c"></i>산업·물류 허브</span>
+              <span data-leg="culture"><i style="background:#f472b6"></i>복합문화·해양관광</span>
+              <span data-leg="gtx"><i style="background:#22d3ee"></i>광역급행철도</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 사이드: 토글 + 대시보드 -->
+        <div class="sc-side">
+          <div class="sc-panel">
+            <div class="sc-panel-head">
+              <h3 class="sc-panel-title">🧩 도시 타일 켜고 끄기</h3>
+              <span class="sc-panel-hint">단계 프리셋 위에 자유롭게 추가·조정</span>
+            </div>
+            <div class="sc-toggles" id="scToggles" role="group" aria-label="도시 타일 토글"></div>
+          </div>
+
+          <div class="sc-dash">
+            <div class="sc-dash-head">
+              <div>
+                <span class="sc-dash-eyebrow">BALANCED CITY INDEX</span>
+                <h3 class="sc-dash-title">균형 도시 대시보드</h3>
+              </div>
+              <div class="sc-ring" aria-hidden="true">
+                <svg viewBox="0 0 72 72">
+                  <circle class="ring-bg" cx="36" cy="36" r="29"></circle>
+                  <circle class="ring-fg" id="scRingFg" cx="36" cy="36" r="29" stroke-dasharray="182.21" stroke-dashoffset="182.21"></circle>
+                </svg>
+                <div class="sc-ring-val"><strong id="scOverall">35</strong><span>/ 100</span></div>
+              </div>
+            </div>
+            <p class="sc-verdict" id="scVerdict">🌱 출발선 — 이동·일자리 기반이 아직 부족한 상태예요.</p>
+            <div class="sc-bars">
+              <div class="sc-bar-row" data-k="move">
+                <div class="sc-bar-top"><span class="sc-bar-label">시민 이동 편의</span><span class="sc-bar-val" id="scValMove">22</span></div>
+                <div class="sc-bar-track"><div class="sc-bar-fill" id="scBarMove"></div></div>
+              </div>
+              <div class="sc-bar-row" data-k="econ">
+                <div class="sc-bar-top"><span class="sc-bar-label">지역 경제 활력</span><span class="sc-bar-val" id="scValEcon">18</span></div>
+                <div class="sc-bar-track"><div class="sc-bar-fill" id="scBarEcon"></div></div>
+              </div>
+              <div class="sc-bar-row" data-k="eco">
+                <div class="sc-bar-top"><span class="sc-bar-label">친환경·소음 균형</span><span class="sc-bar-val" id="scValEco">74</span></div>
+                <div class="sc-bar-track"><div class="sc-bar-fill" id="scBarEco"></div></div>
+              </div>
+              <div class="sc-bar-row" data-k="link">
+                <div class="sc-bar-top"><span class="sc-bar-label">서울–경기 연계성</span><span class="sc-bar-val" id="scValLink">24</span></div>
+                <div class="sc-bar-track"><div class="sc-bar-fill" id="scBarLink"></div></div>
+              </div>
+            </div>
+            <p class="sc-dash-note">막대는 단계별 기반에 선택한 타일 효과를 더해 0~100으로 환산한 <strong>개념 지수</strong>입니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-disclaimer">
+        <span class="ico" aria-hidden="true">ℹ️</span>
+        <span>본 시뮬레이터의 단계·연도·지수는 이해를 돕기 위한 <strong>개념 시뮬레이션</strong>이며, 확정된 정부 사업계획이나 공식 예측 수치가 아닙니다.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section class="sim-cta-section">
+  <div class="container">
+    <div class="sim-cta-box">
+      <div class="section-tag light">다음 단계</div>
+      <h2>체험을 넘어, 근거와 목소리로</h2>
+      <p>시뮬레이터에서 느낀 변화를 실제 데이터와 정책 제안으로 확인하고, 화성 서부의 미래를 위한 의견을 들려주세요.</p>
+      <div class="sim-cta-actions">
+        <a class="sim-btn sim-btn-gold" href="evidence.html">📊 데이터 근거 확인하기</a>
+        <a class="sim-btn sim-btn-ghost" href="contact.html">✉️ 의견 남기기 · 지지 표명</a>
+        <a class="sim-btn sim-btn-ghost" href="why.html">📍 화옹지구 당위성 보기</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2026 화성시 서부 발전 협의회 (화서협) (HSWDC) · 회장 송보현</p>
+      <p><a href="mailto:hswdckr@gmail.com" style="color:var(--gold)">hswdckr@gmail.com</a></p>
+      <p>고유번호 209-82-88778</p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/main.js?v=20270101m"></script>
+<script src="../assets/js/simulator.js?v=20270101a" defer></script>
+</body>
+</html>

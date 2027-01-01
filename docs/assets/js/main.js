@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════
-   HHWDC — Main JavaScript
+   HSWDC — Main JavaScript
    ═══════════════════════════════════════════ */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -164,8 +164,14 @@ document.addEventListener('DOMContentLoaded', () => {
         data[key] = value;
       });
 
-      // Send the request via FormSubmit AJAX endpoint
-      fetch("https://formsubmit.co/ajax/hwaongwest@gmail.com", {
+      // Send the request via FormSubmit AJAX endpoint.
+      // Official address is hswdckr@gmail.com; until FormSubmit activation for the new address is
+      // finished, automatically retry through the previous hwaongwest@gmail.com (which forwards to it).
+      const endpoints = [
+        "https://formsubmit.co/ajax/hswdckr@gmail.com",
+        "https://formsubmit.co/ajax/hwaongwest@gmail.com"
+      ];
+      const sendTo = (url) => fetch(url, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -179,6 +185,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         return response.json();
       })
+      .then(res => {
+        // FormSubmit can answer HTTP 200 with success:false while the address is not activated.
+        if (res && res.success !== undefined && String(res.success).toLowerCase() !== 'true') {
+          throw new Error(res.message || 'FormSubmit rejected the submission');
+        }
+        return res;
+      });
+      endpoints.reduce((chain, url) => chain.catch(() => sendTo(url)), Promise.reject())
       .then(resData => {
         // Success
         btn.textContent = '✅ 제출 완료! 감사합니다';
@@ -241,7 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
     el.textContent = new Date().getFullYear();
   });
 
-  console.log('🛫 HHWDC — 화성시 서부 발전 협의회 (화서협) 웹사이트 로드 완료');
+  console.log('🛫 HSWDC — 화성시 서부 발전 협의회 (화서협) 웹사이트 로드 완료');
 });
 
 /* ═══════════════════════════════════════════

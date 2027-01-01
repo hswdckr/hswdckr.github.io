@@ -1,8 +1,8 @@
 ﻿# 화성시 서부 발전 협의회 (화서협)
 
-**HHWDC — Hwaseong City Hwaong District Western Development Council**
+**HSWDC — Hwaseong City Western Development Council**
 
-🌐 https://hwaongwest.github.io
+🌐 https://hswdckr.github.io
 
 ## 소개
 
@@ -18,7 +18,7 @@
 
 ## 문의
 
-📧 hwaongwest@gmail.com
+📧 hswdckr@gmail.com
 
 ---
 

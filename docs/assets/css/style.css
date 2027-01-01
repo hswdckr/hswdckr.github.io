@@ -3048,9 +3048,9 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: rgba(200,162,7
 .doc-info { flex: 1 1 auto; min-width: 0; }
 .doc-card { width: 100%; max-width: 100%; }
 .doc-info p, .doc-info h3, .ci-value, .ci-org-dept, .sr-snippet, .sr-title,
-.as-src, .source-cite, .research-block, .cite-ref, .faq-a, .tl-body,
-.office-meta, .bl-doc p, .vtable-row span, .dist-row span, .step-link,
-.opposition-cite, .source-cite a { overflow-wrap: anywhere; }
+.opposition-cite, .source-cite a, .step-link, .as-src, .cite-ref,
+.office-meta, .bl-doc p { overflow-wrap: anywhere; }
+.faq-a, .tl-body, .research-block, .vtable-row span, .dist-row span, .source-cite { overflow-wrap: break-word; }
 
 /* Horizontally scrollable data tables (never break the page) */
 .table-scroll {
@@ -3260,6 +3260,19 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: rgba(200,162,7
   }
   .page-hero p { font-size: .96rem; line-height: 1.72; }
   .page-hero .section-tag { margin-bottom: 12px; }
+
+  /* ── 4.4b Head-to-head VS badge (no rotated block) ─────────────────── */
+  .noise-vs {
+    align-self: center;
+    width: 44px; height: 44px;
+    display: inline-flex; align-items: center; justify-content: center;
+    transform: none;
+    border-radius: 50%;
+    background: rgba(200, 162, 74, .14);
+    border: 1px solid rgba(200, 162, 74, .45);
+    font-size: 1rem; line-height: 1;
+    margin: 2px 0;
+  }
 
   /* ── 4.5 Article-style pages (vision · whitepaper · winwin · strategy · bylaws) */
   html body .doc-page { padding: calc(82px + env(safe-area-inset-top)) 20px 54px; }
@@ -3489,8 +3502,8 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: rgba(200,162,7
   html body .sc-header, html body .sc-row { grid-template-columns: 1.35fr .8fr .8fr .8fr; gap: 5px; padding: 9px 8px; font-size: .76rem; }
   html body .sc-bar { height: 20px; padding: 0 5px; font-size: .68rem; min-width: 24px; }
   .eco-impact { gap: 10px; }
-  .eco-card { padding: 16px 12px; }
-  .eco-num { font-size: 1.05rem; }
+  .eco-card { padding: 16px 10px; }
+  .eco-num { font-size: .95rem; letter-spacing: -0.02em; white-space: nowrap; overflow-wrap: normal; }
   .eco-label { font-size: .86rem; }
   .eco-note { font-size: 12px; }
   .noise-chart-html { gap: 8px; }
@@ -3556,6 +3569,9 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: rgba(200,162,7
   .stat-num { font-size: 1.55rem; }
   html body .gallery-grid { grid-template-columns: 1fr; }
   .tl-tab-btn { width: 100%; }
+  .eco-card { padding: 16px 8px; }
+  .eco-num { font-size: .92rem; }
+  .eco-label { font-size: .84rem; }
 }
 
 /* ══ 6. Desktop nav breathing room (every link + 청원 CTA visible) ══════ */
@@ -3626,6 +3642,7 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: rgba(200,162,7
 .contact-info .ci-org-name { color: #8a6420; }
 .contact-info .ci-org-dept, html body .ci-org-dept { color: #5b6b82; }
 html body .back-link { color: #8a6420; }
+html body .opinion-source a { word-break: keep-all; overflow-wrap: break-word; }
 html body .abstract-box h2 { color: #8a6420; }
 html body .kpi-num { font-size: clamp(1.35rem, 1.55vw, 1.8rem); letter-spacing: -0.02em; white-space: nowrap; }
 html body .kpi-item { padding: 24px 14px; }

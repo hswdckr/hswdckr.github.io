@@ -7,7 +7,9 @@
   <title>수원·병점 & 화성 윈윈 실현 방안 | 화성시 서부 발전 협의회 (화서협)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20270101e" />
+  <!-- 테마 조기 적용(FOUC 방지): 저장된 다크 테마를 CSS 로드 전에 반영 -->
+  <script>(function(){try{if(localStorage.getItem('hswdc-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20270101s" />
   <style>
     .doc-page { max-width: 1000px; margin: 0 auto; padding: 120px 24px 80px; }
     .doc-page-header { text-align: center; margin-bottom: 60px; padding-bottom: 40px; border-bottom: 2px solid var(--gold-pale); }
@@ -151,6 +153,48 @@
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
   <script src="../assets/js/charts.js?v=20270101e" defer></script>
+
+  <!-- 페이지 전용 다크 테마 보정 -->
+  <style id="dark-theme-page">
+    html[data-theme="dark"] .doc-page-header h1 { color: var(--dk-text); }
+    html[data-theme="dark"] .winwin-card { background: var(--dk-surface-alt); border: 1px solid rgba(238,242,247,.14); }
+    html[data-theme="dark"] .winwin-card h2 { color: var(--dk-text); }
+    html[data-theme="dark"] .winwin-card.hw h2 { color: hsl(224, 80%, 76%); }
+    html[data-theme="dark"] .winwin-card.sw h2 { color: var(--dk-text); }
+    html[data-theme="dark"] .item-box { background: var(--dk-surface); }
+    html[data-theme="dark"] .item-box h3 { color: var(--dk-text); }
+    html[data-theme="dark"] .objection-resolution h2 { color: var(--dk-text); }
+    html[data-theme="dark"] .faq-item { background: var(--dk-surface-alt); border: 1px solid rgba(238,242,247,.14); }
+    html[data-theme="dark"] .faq-q { color: var(--dk-text); }
+    html[data-theme="dark"] .distrust-box { background: var(--dk-surface-alt); }
+    html[data-theme="dark"] .distrust-box h2 { color: var(--dk-text); }
+    html[data-theme="dark"] .negotiation-box h2 { color: var(--dk-text); }
+    html[data-theme="dark"] .negotiation-quote { background: var(--dk-surface); color: var(--dk-text); }
+    html[data-theme="dark"] .req-section h2 { color: var(--dk-text); }
+    html[data-theme="dark"] .req-card { background: var(--dk-surface); border: 1px solid rgba(238,242,247,.14); }
+    html[data-theme="dark"] .req-card h3 { color: var(--dk-text); }
+    html[data-theme="dark"] .cases-section h2 { color: var(--dk-text); }
+    html[data-theme="dark"] .case-card { background: var(--dk-surface-alt); border: 1px solid rgba(238,242,247,.14); }
+    html[data-theme="dark"] .case-point strong { color: var(--dk-text); }
+    html[data-theme="dark"] .case-lesson strong { color: var(--dk-text); }
+    html[data-theme="dark"] .opinion-section > h2 { color: var(--dk-text); }
+    html[data-theme="dark"] .opinion-section > .lead strong { color: var(--dk-text); }
+    html[data-theme="dark"] .oh-card { background: var(--dk-surface-alt); border: 1px solid rgba(238,242,247,.14); }
+    html[data-theme="dark"] .oh-card.start { border-top: 4px solid rgba(238,242,247,.14); }
+    html[data-theme="dark"] .oh-num { color: var(--dk-text); }
+    html[data-theme="dark"] .oh-card.up .oh-num { color: hsl(142, 55%, 72%); }
+    html[data-theme="dark"] .oh-card.start .oh-num { color: hsl(215, 22%, 76%); }
+    html[data-theme="dark"] .trend-chart { background: var(--dk-surface); border: 1px solid rgba(238,242,247,.14); }
+    html[data-theme="dark"] .trend-chart .tc-title { color: var(--dk-text); }
+    html[data-theme="dark"] .tc-bars { border-bottom: 2px solid rgba(238,242,247,.14); }
+    html[data-theme="dark"] .tc-val { color: var(--dk-text); }
+    html[data-theme="dark"] .region-box { background: var(--dk-surface-alt); border: 1px solid rgba(238,242,247,.14); }
+    html[data-theme="dark"] .region-box h3 { color: var(--dk-text); }
+    html[data-theme="dark"] .rbar-head .name { color: var(--dk-text); }
+    html[data-theme="dark"] .rbar-track { background: var(--dk-surface-2); }
+    html[data-theme="dark"] .rbar-row.neg .rbar-head .pct { color: hsl(215, 22%, 76%); }
+    html[data-theme="dark"] .opinion-source { background: rgba(238,242,247,0.050); border-left: 3px solid rgba(238,242,247,.14); }
+  </style>
 </head>
 <body>
 <div id="nav-overlay" class="nav-overlay"></div>
@@ -179,6 +223,7 @@
       <li><a href="gallery.html"><span class="nav-ico" aria-hidden="true">📷</span>갤러리</a></li>
       <li><a href="calendar.html"><span class="nav-ico" aria-hidden="true">📅</span>협회일정</a></li>
       <li><a href="contact.html"><span class="nav-ico" aria-hidden="true">✉️</span>문의하기</a></li>
+      <li><a href="simulator.html"><span class="nav-ico" aria-hidden="true">✈️</span>공항 체험</a></li>
       <li><a href="petition.html" class="nav-cta"><span class="nav-ico" aria-hidden="true">✍️</span>청원 참여</a></li>
     </ul>
   </div>
@@ -651,7 +696,7 @@
     </div>
   </div>
 </footer>
-<script src="../assets/js/main.js?v=20270101e"></script>
+<script src="../assets/js/main.js?v=20270101s"></script>
 <script>
   /* 여론 그래프 진입 시 막대 애니메이션 */
   (function () {

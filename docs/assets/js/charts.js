@@ -7,7 +7,8 @@
   'use strict';
 
   var FONT = "'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif";
-  var C = {
+  /* Light palette (default) */
+  var LIGHT = {
     navy: '#1a3866',
     navyLight: '#4b6a9b',
     gold: '#c8a24a',
@@ -16,8 +17,34 @@
     amber: '#b45309',
     gray: '#64748b',
     pale: '#94a3b8',
-    ink: '#1a2332'
+    ink: '#1a2332',
+    tick: '#475569',
+    muted: '#64748b',
+    grid: 'rgba(8,27,54,0.07)',
+    border: 'rgba(8,27,54,0.14)',
+    tooltipBg: 'rgba(8,27,54,0.94)'
   };
+  /* Dark palette — deep navy card (#121f38) + gold accent */
+  var DARK = {
+    navy: '#7aa7e8',
+    navyLight: '#a9c1ea',
+    gold: '#d9b974',
+    goldDark: '#e6c988',
+    blue: '#6aa6f0',
+    amber: '#f0a35e',
+    gray: '#a9b8cf',
+    pale: '#7d93b5',
+    ink: '#eef2f7',
+    tick: '#c3d0e2',
+    muted: '#b3c1d6',
+    grid: 'rgba(238,242,247,0.11)',
+    border: 'rgba(238,242,247,0.24)',
+    tooltipBg: 'rgba(11,20,38,0.97)'
+  };
+  var C = LIGHT;
+  function themeMode() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
 
   function isSmall() { return window.matchMedia('(max-width: 640px)').matches; }
 
@@ -58,7 +85,9 @@
           }
         },
         tooltip: {
-          backgroundColor: 'rgba(8,27,54,0.94)',
+          backgroundColor: C.tooltipBg,
+          borderColor: C.border,
+          borderWidth: 1,
           titleFont: { family: FONT, size: small ? 11 : 12, weight: '700' },
           bodyFont: { family: FONT, size: small ? 11 : 12 },
           padding: 10,
@@ -74,14 +103,14 @@
         Object.keys(extra.scales).forEach(function (k) {
           extra.scales[k].ticks = extra.scales[k].ticks || {};
           extra.scales[k].ticks.font = extra.scales[k].ticks.font || { family: FONT, size: small ? 10 : 11.5 };
-          extra.scales[k].ticks.color = extra.scales[k].ticks.color || '#475569';
-          extra.scales[k].grid = extra.scales[k].grid || { color: 'rgba(8,27,54,0.07)' };
-          extra.scales[k].border = extra.scales[k].border || { color: 'rgba(8,27,54,0.14)' };
+          extra.scales[k].ticks.color = extra.scales[k].ticks.color || C.tick;
+          extra.scales[k].grid = extra.scales[k].grid || { color: C.grid };
+          extra.scales[k].border = extra.scales[k].border || { color: C.border };
         });
         Object.keys(extra.scales).forEach(function (k) {
           if (extra.scales[k].title) {
             extra.scales[k].title.font = { family: FONT, size: small ? 10 : 11, weight: '600' };
-            extra.scales[k].title.color = '#64748b';
+            extra.scales[k].title.color = C.muted;
           }
         });
       }
@@ -344,8 +373,10 @@
       return;
     }
 
+    C = themeMode() === 'dark' ? DARK : LIGHT;
     window.Chart.defaults.font.family = FONT;
     window.Chart.defaults.color = C.ink;
+    window.Chart.defaults.borderColor = C.grid;
 
     nodes.forEach(function (box) {
       var key = box.getAttribute('data-chart');
@@ -367,6 +398,9 @@
   } else {
     init();
   }
+
+  // Re-render charts when the light/dark theme is toggled
+  document.addEventListener('hswdc:themechange', function () { init(); });
 
   // Re-render only if crossing the small/large breakpoint (tick font sizes)
   var wasSmall = isSmall();

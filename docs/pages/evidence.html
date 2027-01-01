@@ -8,7 +8,9 @@
   <meta name="description" content="인천국제공항 포화 전망, 경기남부 이용 규모, 인구 감소와 항공 수요 역설, 접근성·경제 효과, 광역철도 연결 비전을 공식 통계와 연구·보도 출처로 검증한 데이터 대시보드." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20270101e" />
+  <!-- 테마 조기 적용(FOUC 방지): 저장된 다크 테마를 CSS 로드 전에 반영 -->
+  <script>(function(){try{if(localStorage.getItem('hswdc-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20270101s" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
   <script src="../assets/js/charts.js?v=20270101e" defer></script>
 </head>
@@ -39,6 +41,7 @@
       <li><a href="gallery.html"><span class="nav-ico" aria-hidden="true">📷</span>갤러리</a></li>
       <li><a href="calendar.html"><span class="nav-ico" aria-hidden="true">📅</span>협회일정</a></li>
       <li><a href="contact.html"><span class="nav-ico" aria-hidden="true">✉️</span>문의하기</a></li>
+      <li><a href="simulator.html"><span class="nav-ico" aria-hidden="true">✈️</span>공항 체험</a></li>
       <li><a href="petition.html" class="nav-cta"><span class="nav-ico" aria-hidden="true">✍️</span>청원 참여</a></li>
     </ul>
   </div>
@@ -1008,6 +1011,6 @@
   </div>
 </footer>
 
-<script src="../assets/js/main.js?v=20270101e"></script>
+<script src="../assets/js/main.js?v=20270101s"></script>
 </body>
 </html>

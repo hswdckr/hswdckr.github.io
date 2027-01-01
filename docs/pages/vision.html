@@ -7,7 +7,9 @@
   <title>화성 서부의 위기와 비전 | 화성시 서부 발전 협의회 (화서협)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20270101e" />
+  <!-- 테마 조기 적용(FOUC 방지): 저장된 다크 테마를 CSS 로드 전에 반영 -->
+  <script>(function(){try{if(localStorage.getItem('hswdc-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20270101s" />
   <style>
     .doc-page { max-width: 900px; margin: 0 auto; padding: 120px 24px 80px; }
     .doc-page-header { text-align: center; margin-bottom: 60px; padding-bottom: 40px; border-bottom: 2px solid var(--gold-pale); }
@@ -28,6 +30,14 @@
     @media (max-width: 600px) {
       .stat-grid-local { grid-template-columns: 1fr; }
     }
+  </style>
+
+  <!-- 페이지 전용 다크 테마 보정 -->
+  <style id="dark-theme-page">
+    html[data-theme="dark"] .doc-page-header h1 { color: var(--dk-text); }
+    html[data-theme="dark"] .vision-section h2 { color: var(--dk-text); }
+    html[data-theme="dark"] .highlight-box { background: var(--dk-surface-alt); }
+    html[data-theme="dark"] .highlight-box h3 { color: var(--dk-text); }
   </style>
 </head>
 <body>
@@ -57,6 +67,7 @@
       <li><a href="gallery.html"><span class="nav-ico" aria-hidden="true">📷</span>갤러리</a></li>
       <li><a href="calendar.html"><span class="nav-ico" aria-hidden="true">📅</span>협회일정</a></li>
       <li><a href="contact.html"><span class="nav-ico" aria-hidden="true">✉️</span>문의하기</a></li>
+      <li><a href="simulator.html"><span class="nav-ico" aria-hidden="true">✈️</span>공항 체험</a></li>
       <li><a href="petition.html" class="nav-cta"><span class="nav-ico" aria-hidden="true">✍️</span>청원 참여</a></li>
     </ul>
   </div>
@@ -136,7 +147,7 @@
     </div>
   </div>
 </footer>
-<script src="../assets/js/main.js?v=20270101e"></script>
+<script src="../assets/js/main.js?v=20270101s"></script>
 </body>
 </html>
 

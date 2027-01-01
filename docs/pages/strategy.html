@@ -8,7 +8,9 @@
   <meta name="description" content="정명근 화성시장의 6대 반대 논거에 대한 논리적 반박과 합리적 공론화 설득 전략 상세 분석." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20270101e" />
+  <!-- 테마 조기 적용(FOUC 방지): 저장된 다크 테마를 CSS 로드 전에 반영 -->
+  <script>(function(){try{if(localStorage.getItem('hswdc-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20270101s" />
   <style>
     .strategy-intro { background: var(--navy); color: var(--white); border-radius: var(--radius-lg); padding: 40px; margin-bottom: 60px; border-left: 5px solid var(--gold); }
     .strategy-intro h2 { color: var(--gold-light); font-size: 1.4rem; margin-bottom: 16px; }
@@ -54,6 +56,15 @@
     .tag-item { background: rgba(200,150,42,0.15); border: 1px solid rgba(200,150,42,0.3); color: var(--gold-light); border-radius: 100px; padding: 6px 16px; font-size: 13px; font-weight: 600; }
     .tag-item.green { background: rgba(22,163,74,0.15); border-color: rgba(22,163,74,0.3); color: #4ade80; }
   </style>
+
+  <!-- 페이지 전용 다크 테마 보정 -->
+  <style id="dark-theme-page">
+    html[data-theme="dark"] .objection-block { background: var(--dk-surface-alt); }
+    html[data-theme="dark"] .objection-block.response { background: var(--dk-surface-alt); }
+    html[data-theme="dark"] .objection-block h3 { color: var(--dk-text); }
+    html[data-theme="dark"] .objection-block .source-cite { border-top: 1px solid rgba(238,242,247,.14); }
+    html[data-theme="dark"] .strategy-section h2 { color: var(--dk-text); }
+  </style>
 </head>
 <body>
 <div id="nav-overlay" class="nav-overlay"></div>
@@ -82,6 +93,7 @@
       <li><a href="gallery.html"><span class="nav-ico" aria-hidden="true">📷</span>갤러리</a></li>
       <li><a href="calendar.html"><span class="nav-ico" aria-hidden="true">📅</span>협회일정</a></li>
       <li><a href="contact.html"><span class="nav-ico" aria-hidden="true">✉️</span>문의하기</a></li>
+      <li><a href="simulator.html"><span class="nav-ico" aria-hidden="true">✈️</span>공항 체험</a></li>
       <li><a href="petition.html" class="nav-cta"><span class="nav-ico" aria-hidden="true">✍️</span>청원 참여</a></li>
     </ul>
   </div>
@@ -554,7 +566,7 @@
     </div>
   </div>
 </footer>
-<script src="../assets/js/main.js?v=20270101e"></script>
+<script src="../assets/js/main.js?v=20270101s"></script>
 </body>
 </html>
 

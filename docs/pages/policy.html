@@ -8,7 +8,9 @@
   <meta name="description" content="국토교통부·경기도에 촉구하는 4가지 정책 조치 — 경기국제공항 화옹지구 추진 로드맵." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20270101e" />
+  <!-- 테마 조기 적용(FOUC 방지): 저장된 다크 테마를 CSS 로드 전에 반영 -->
+  <script>(function(){try{if(localStorage.getItem('hswdc-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20270101s" />
 </head>
 <body>
 <div id="nav-overlay" class="nav-overlay"></div>
@@ -37,6 +39,7 @@
       <li><a href="gallery.html"><span class="nav-ico" aria-hidden="true">📷</span>갤러리</a></li>
       <li><a href="calendar.html"><span class="nav-ico" aria-hidden="true">📅</span>협회일정</a></li>
       <li><a href="contact.html"><span class="nav-ico" aria-hidden="true">✉️</span>문의하기</a></li>
+      <li><a href="simulator.html"><span class="nav-ico" aria-hidden="true">✈️</span>공항 체험</a></li>
       <li><a href="petition.html" class="nav-cta"><span class="nav-ico" aria-hidden="true">✍️</span>청원 참여</a></li>
     </ul>
   </div>
@@ -194,7 +197,7 @@
     </div>
   </div>
 </footer>
-<script src="../assets/js/main.js?v=20270101e"></script>
+<script src="../assets/js/main.js?v=20270101s"></script>
 </body>
 </html>
 

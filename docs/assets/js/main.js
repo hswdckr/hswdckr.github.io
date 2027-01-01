@@ -385,7 +385,8 @@ document.addEventListener('DOMContentLoaded', () => {
     '/pages/gallery.html': '갤러리', '/pages/calendar.html': '협회일정',
     '/pages/contact.html': '문의하기', '/pages/petition.html': '청원 참여',
     '/pages/vision.html': '위기와 비전', '/pages/whitepaper.html': '정책 백서',
-    '/pages/strategy.html': '설득 전략', '/pages/evidence.html': '데이터 근거'
+    '/pages/strategy.html': '설득 전략', '/pages/evidence.html': '데이터 근거',
+    '/pages/simulator.html': '공항 체험'
   };
 
   function render(q) {
@@ -515,5 +516,78 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('DOMContentLoaded', buildUI);
   } else {
     buildUI();
+  }
+})();
+
+/* ═══════════════════════════════════════════
+   THEME TOGGLE — 라이트(기본) / 다크 테마 (우측 상단 🌙/☀️)
+   ═══════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  var KEY = 'hswdc-theme';
+  var root = document.documentElement;
+  var EVENT = 'hswdc:themechange';
+
+  function current() {
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function sync() {
+    var dark = current() === 'dark';
+    var btns = document.querySelectorAll('.nav-theme-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      b.setAttribute('aria-label', dark ? '라이트 테마로 전환' : '다크 테마로 전환');
+      b.setAttribute('title', dark ? '라이트 테마로 전환' : '다크 테마로 전환');
+      var ico = b.querySelector('.theme-ico');
+      if (ico) ico.textContent = dark ? '☀️' : '🌙';
+    }
+  }
+
+  function apply(mode, persist) {
+    if (mode === 'dark') root.setAttribute('data-theme', 'dark');
+    else root.removeAttribute('data-theme');
+    if (persist) {
+      try { localStorage.setItem(KEY, mode); } catch (e) { /* private mode */ }
+    }
+    sync();
+    try {
+      document.dispatchEvent(new CustomEvent(EVENT, { detail: { theme: mode } }));
+    } catch (e) {
+      var ev = document.createEvent('Event');
+      ev.initEvent(EVENT, true, true);
+      ev.detail = { theme: mode };
+      document.dispatchEvent(ev);
+    }
+  }
+
+  function toggle() {
+    apply(current() === 'dark' ? 'light' : 'dark', true);
+  }
+
+  function buildBtn() {
+    var navInner = document.querySelector('.nav-inner');
+    if (!navInner || document.querySelector('.nav-theme-btn')) { sync(); return; }
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'themeToggle';
+    btn.className = 'nav-theme-btn';
+    btn.setAttribute('aria-pressed', 'false');
+    btn.innerHTML = '<span class="theme-ico" aria-hidden="true">🌙</span>';
+    var search = navInner.querySelector('.nav-search-btn');
+    var ham = navInner.querySelector('.hamburger');
+    if (search) navInner.insertBefore(btn, search);
+    else if (ham && ham.nextSibling) navInner.insertBefore(btn, ham.nextSibling);
+    else navInner.appendChild(btn);
+    btn.addEventListener('click', toggle);
+    sync();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', buildBtn);
+  } else {
+    buildBtn();
   }
 })();

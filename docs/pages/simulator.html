@@ -8,7 +8,9 @@
   <meta name="description" content="우리 동네에서 인천국제공항과 화옹지구 경기국제공항까지의 출국·귀국 시간을 체험하고, 단계별 미니 심시티로 화성 서부의 미래를 직접 그려보는 인터랙티브 시뮬레이터." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20270101m" />
+  <!-- 테마 조기 적용(FOUC 방지): 저장된 다크 테마를 CSS 로드 전에 반영 -->
+  <script>(function(){try{if(localStorage.getItem('hswdc-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20270101s" />
   <link rel="stylesheet" href="../assets/css/simulator.css?v=20270101a" />
 </head>
 <body class="sim-page">
@@ -28,6 +30,7 @@
     <ul class="nav-links" id="navLinks">
       <li><a href="intro.html"><span class="nav-ico" aria-hidden="true">🏛️</span>협의회 소개</a></li>
       <li><a href="why.html"><span class="nav-ico" aria-hidden="true">📍</span>화옹지구 당위성</a></li>
+      <li><a href="evidence.html"><span class="nav-ico" aria-hidden="true">📊</span>데이터 근거</a></li>
       <li><a href="impact.html"><span class="nav-ico" aria-hidden="true">📈</span>경제적 효과</a></li>
       <li><a href="noise.html"><span class="nav-ico" aria-hidden="true">🌿</span>소음·생태 공존</a></li>
       <li><a href="winwin.html"><span class="nav-ico" aria-hidden="true">🤝</span>상생 윈윈 방안</a></li>
@@ -37,6 +40,7 @@
       <li><a href="gallery.html"><span class="nav-ico" aria-hidden="true">📷</span>갤러리</a></li>
       <li><a href="calendar.html"><span class="nav-ico" aria-hidden="true">📅</span>협회일정</a></li>
       <li><a href="contact.html"><span class="nav-ico" aria-hidden="true">✉️</span>문의하기</a></li>
+      <li><a href="simulator.html" class="nav-active" aria-current="page"><span class="nav-ico" aria-hidden="true">✈️</span>공항 체험</a></li>
       <li><a href="petition.html" class="nav-cta"><span class="nav-ico" aria-hidden="true">✍️</span>청원 참여</a></li>
     </ul>
   </div>
@@ -853,7 +857,7 @@
     </div>
   </div>
 </footer>
-<script src="../assets/js/main.js?v=20270101m"></script>
+<script src="../assets/js/main.js?v=20270101s"></script>
 <script src="../assets/js/simulator.js?v=20270101a" defer></script>
 </body>
 </html>

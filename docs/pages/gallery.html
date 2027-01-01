@@ -8,7 +8,9 @@
   <meta name="description" content="화성시 서부 발전 협의회(화서협)의 다양한 오프라인 활동, 세미나, 집회, 그리고 현장 기록 사진 갤러리" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20270101e" />
+  <!-- 테마 조기 적용(FOUC 방지): 저장된 다크 테마를 CSS 로드 전에 반영 -->
+  <script>(function(){try{if(localStorage.getItem('hswdc-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20270101s" />
 <style>
   .gallery-tabs{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 18px}
   .gallery-tab{flex:1 1 280px;display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border:2px solid #e3e0d8;background:#fff;border-radius:14px;cursor:pointer;font-family:inherit;color:var(--text,#1a2332);transition:all .2s}
@@ -24,6 +26,16 @@
   .gallery-empty .ge-icon{font-size:2.6rem;margin-bottom:6px}
   .gallery-empty strong{color:var(--navy,#0a1628);font-size:1.1rem}
 </style>
+
+  <!-- 페이지 전용 다크 테마 보정 -->
+  <style id="dark-theme-page">
+    html[data-theme="dark"] .gallery-tab { border: 2px solid rgba(238,242,247,.14); background: var(--dk-surface); color: var(--text,var(--dk-text)); }
+    html[data-theme="dark"] .gallery-tab.active { background: var(--gold-pale,hsl(43, 44%, 20%)); }
+    html[data-theme="dark"] .gt-text small { color: var(--text-light,hsl(215, 22%, 76%)); }
+    html[data-theme="dark"] .gallery-cat-desc { color: var(--text-light,hsl(215, 22%, 76%)); }
+    html[data-theme="dark"] .gallery-empty { border: 2px dashed rgba(238,242,247,.14); background: var(--dk-surface-alt); color: var(--text-light,hsl(215, 22%, 76%)); }
+    html[data-theme="dark"] .gallery-empty strong { color: var(--dk-text); }
+  </style>
 </head>
 <body>
 <div id="nav-overlay" class="nav-overlay"></div>
@@ -52,6 +64,7 @@
       <li><a href="gallery.html" class="nav-active" aria-current="page"><span class="nav-ico" aria-hidden="true">📷</span>갤러리</a></li>
       <li><a href="calendar.html"><span class="nav-ico" aria-hidden="true">📅</span>협회일정</a></li>
       <li><a href="contact.html"><span class="nav-ico" aria-hidden="true">✉️</span>문의하기</a></li>
+      <li><a href="simulator.html"><span class="nav-ico" aria-hidden="true">✈️</span>공항 체험</a></li>
       <li><a href="petition.html" class="nav-cta"><span class="nav-ico" aria-hidden="true">✍️</span>청원 참여</a></li>
     </ul>
   </div>
@@ -298,7 +311,7 @@
   </div>
 </footer>
 
-<script src="../assets/js/main.js?v=20270101e"></script>
+<script src="../assets/js/main.js?v=20270101s"></script>
 <script>
   // Lightbox JavaScript Functions
   function openLightbox(imgSrc, captionText) {
